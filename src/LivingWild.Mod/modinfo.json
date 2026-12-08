@@ -1,0 +1,14 @@
+{
+  "type": "code",
+  "modid": "livingwild",
+  "name": "Living Wild",
+  "version": "0.1.0",
+  "description": "Wild animals become a living population: herds, packs and dens that live, breed, age, starve, hunt each other, spread and migrate with the seasons, even where no player is. Every vanilla animal follows its real natural history (litters, seasons, group life, diet, range). Off-screen herds are simulated as records and become real animals when their land loads. No population caps: food, cold, predators and room balance the numbers. Server-side; clients don't need it.",
+  "authors": [ "Bill" ],
+  "side": "Server",
+  "requiredOnClient": false,
+  "requiredOnServer": true,
+  "dependencies": {
+    "game": "1.22.0"
+  }
+}

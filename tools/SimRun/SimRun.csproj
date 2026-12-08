@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Offline run of the ecology: a patch of temperate land for N years, printing the census. Used to tune the numbers. -->
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><Nullable>disable</Nullable></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../src/LivingWild.Core/LivingWild.Core.csproj" /></ItemGroup>
+</Project>
