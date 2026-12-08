@@ -97,13 +97,13 @@ namespace LivingWild.Core
             // Sun bear: tropical, no season, no hibernation.
             list.Add(new SpeciesProfile
             {
-                Key = "bear", Name = "Bear", AdultCode = "bear-{type}-adult-{sex}", BabyCode = null,
+                Key = "bear", Name = "Bear", AdultCode = "bear-{type}-adult-{sex}", BabyCode = "livingwild:bear-{type}-cub-{sex}",
                 Social = Social.Solitary, GroupMin = 1, GroupMax = 4, Diet = "omnivore", Predator = true, BodyKg = 200,
                 DensityPerChunk = 0.004, HomeRange = 420, BreedFrom = M(5), BreedTo = M(7.5), GestationDays = 220,
                 LitterMin = 1, LitterMax = 3, WeaningDays = 540, WaitsForYoung = true, MaturityDays = 1600, LifespanYears = 22, AdultSurvival = 0.92, JuvenileSurvival = 0.6,
                 Den = DenKind.Cave, DenFrom = M(11), DenTo = M(4.3), Hibernates = true, HibernateBelowC = 0, Activity = Activity.Cathemeral,
                 DailyMeatKg = 1.5, MaxKillsPerDay = 0.15, Disperses = "m", DispersalDays = 700, DispersalRange = 900,
-                Prey = new() { new("deer", 2, true), new("deer-moose", 1, true), new("pig", 1), new("sheep", 0.6), new("goat", 0.6), new("hare", 0.4), new("raccoon", 0.3), new("chicken", 0.2) },
+                Prey = new() { new("deer", 2, true), new("deer-moose", 1, true), new("pig", 1), new("sheep", 0.6), new("goat", 0.6), new("hare", 0.4), new("raccoon", 0.3), new("chicken", 0.2), new("fish-freshwater-salmon", 4), new("fish-saltwater-salmon", 4), new("fish-saltwater-sturgeon", 0.3), new("fish-freshwater-trout", 0.5) },
                 ByType = new()
                 {
                     ["polar"] = new TypeOverride { BreedFrom = M(4), BreedTo = M(5.5), GestationDays = 240, Hibernates = false, DenFrom = M(11), DenTo = M(3.5), HomeRange = 900, Migration = Core.Migration.Nomadic, MigrationRange = 1500, DailyMeatKg = 6, Prey = new() { new("goat-muskox", 1), new("deer-caribou", 1), new("hare", 0.5), new("fox", 0.2) } },
@@ -269,6 +269,7 @@ namespace LivingWild.Core
                 Migration = Migration.Nomadic, MigrationRange = 600, Den = DenKind.None, Activity = Activity.Diurnal, Disperses = "both", DispersalDays = 800, DispersalRange = 700,
             });
 
+            list.AddRange(Fish.Defaults());
             return list;
         }
     }

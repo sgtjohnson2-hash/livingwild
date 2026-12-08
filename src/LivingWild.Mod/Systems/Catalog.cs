@@ -57,7 +57,7 @@ namespace LivingWild.Mod.Systems
                     string type = m.Groups["type"].Success ? m.Groups["type"].Value : "";
                     if (p.Types.Count > 0 && !p.Types.Contains(type)) continue;
                     types.Add(type);
-                    ByCode[code] = new CodeInfo { Sp = p.Key, Type = type, Male = m.Groups["sex"].Value == p.MaleWord };
+                    ByCode[code] = new CodeInfo { Sp = p.Key, Type = type, Male = m.Groups["sex"].Success ? m.Groups["sex"].Value == p.MaleWord : null };
                 }
                 foreach (var type in types)
                 {
@@ -81,7 +81,7 @@ namespace LivingWild.Mod.Systems
                         }
 
                     // Habitat from the game's own spawn conditions (adult male first, then any adult of the type).
-                    var hab = new Habitat();
+                    var hab = new Habitat { Water = p.Water };
                     var et = new[] { Fill(p.AdultCode, type, true, tp), Fill(p.AdultCode, type, false, tp) }.Select(c => all.TryGetValue(c, out var e) ? e : null).FirstOrDefault(e => e?.Server?.SpawnConditions != null);
                     var sc = et?.Server?.SpawnConditions;
                     ClimateSpawnCondition cc = (ClimateSpawnCondition)sc?.Runtime ?? (ClimateSpawnCondition)sc?.Worldgen ?? sc?.Climate;
@@ -90,6 +90,8 @@ namespace LivingWild.Mod.Systems
                         hab.MinTemp = cc.MinTemp; hab.MaxTemp = cc.MaxTemp; hab.MinRain = cc.MinRain; hab.MaxRain = cc.MaxRain;
                         hab.MinForest = cc.MinForest; hab.MaxForest = cc.MaxForest; hab.MinShrubs = cc.MinShrubs; hab.MaxShrubs = cc.MaxShrubs;
                         hab.MinForestOrShrubs = cc.MinForestOrShrubs; hab.MinY = cc.MinY; hab.MaxY = cc.MaxY;
+                        // The game spreads fish types in patches (randomMapCodePool); a stable seed per type gives the same.
+                        if (cc.RandomMapCodePool != null && cc.RandomMapCodePool.Length > 0) hab.PatchSeed = StableHash(p.Key + "-" + type) | 1;
                     }
                     var wg = sc?.Worldgen;
                     if (wg?.TriesPerChunk != null) hab.WorldgenPerChunk = wg.TriesPerChunk.avg * Math.Max(1, wg.GroupSize?.avg ?? 1);
@@ -111,6 +113,8 @@ namespace LivingWild.Mod.Systems
             // Habitats of species no longer installed are dropped so nothing seeds them.
             foreach (var k in eco.Habitats.Keys.ToList()) if (!known.Contains(k)) eco.Habitats.Remove(k);
         }
+
+        static int StableHash(string s) { unchecked { int h = 23; foreach (char c in s) h = h * 31 + c; return h; } }
 
         public bool Has(string sp, string type) => known.Contains(sp + "/" + type);
 

@@ -138,7 +138,32 @@ namespace LivingWild.Core
             return p.DensityPerChunk * ChunksPerRegion * Suit(p.Key, type, r) * S.Abundance;
         }
 
-        public bool Matches(string prey, Herd h) => prey == h.Sp || prey == h.Sp + "-" + h.Type;
+        public bool Matches(string prey, Herd h) => prey == h.Sp || prey == h.Sp + "-" + h.Type
+            || prey.EndsWith("*") && (h.Sp + "-" + h.Type).StartsWith(prey.Substring(0, prey.Length - 1), StringComparison.Ordinal);
+
+        // ---------------- water ----------------
+        /// <summary>Known open-water spots of a kind within range (sampled columns), nearest regions first.</summary>
+        public IEnumerable<WaterSpot> SpotsWithin(double x, double z, double range, string kind)
+        {
+            foreach (var r in RegionsWithin(x, z, range))
+                foreach (var sp in r.Spots)
+                    if (sp.Is(kind) && (sp.X - x) * (sp.X - x) + (sp.Z - z) * (sp.Z - z) <= range * range) yield return sp;
+        }
+
+        /// <summary>A spot this fish type can live at (right water, depth range) near (x,z), or null.</summary>
+        public WaterSpot PickSpot(Herd h, SpeciesProfile p, double x, double z, double range, string kind = null)
+        {
+            var hab = HabitatOf(h.Sp, h.Type);
+            kind ??= p.Water;
+            WaterSpot best = null; double bs = double.MinValue;
+            foreach (var sp in SpotsWithin(x, z, range, kind))
+            {
+                if (hab != null && (sp.BottomRel > hab.MaxY + 0.03 || sp.TopRel < hab.MinY - 0.05)) continue;
+                double s = Rng.NextDouble();
+                if (s > bs) { bs = s; best = sp; }
+            }
+            return best;
+        }
 
         double DefaultTemp(Region r, double yf, double day)
         {
@@ -167,11 +192,17 @@ namespace LivingWild.Core
                 double group = Math.Max(1, (p.GroupMin + p.GroupMax) / 2.0);
                 if (want < group) { if (Rng.NextDouble() > want / group) continue; want = group; }
                 int guard = 0;
+                var hab = HabitatOf(sp, type);
+                var spots = p.Aquatic ? r.Spots.FindAll(w => w.Is(p.Water) && (hab == null || w.BottomRel <= hab.MaxY + 0.03 && w.TopRel >= hab.MinY - 0.05)) : null;
+                if (p.Aquatic && spots.Count == 0) continue;
                 while (want > 0.5 && guard++ < 200)
                 {
                     double x = (r.RX + Rng.NextDouble()) * S.RegionSize, z = (r.RZ + Rng.NextDouble()) * S.RegionSize;
-                    if (onLand != null && !onLand(x, z)) continue;
+                    double wy = 0;
+                    if (p.Aquatic) { var w = spots[Rng.Next(spots.Count)]; x = w.X; z = w.Z; wy = w.TopY; }
+                    else if (onLand != null && !onLand(x, z)) continue;
                     var h = AddHerd(sp, type, x, z, today);
+                    if (p.Aquatic) { h.BaseX = x; h.BaseZ = z; h.Y = wy; }
                     Populate(h, p, today);
                     want -= h.M.Count;
                     made++;
@@ -183,7 +214,9 @@ namespace LivingWild.Core
         /// <summary>Fills a new herd with a natural group for its species. Returns how many adults it got.</summary>
         public int Populate(Herd h, SpeciesProfile p, double today)
         {
-            double adultAge() => Days(p.MaturityDays) + Rng.NextDouble() * Days(p.LifespanYears * 365) * 0.45;
+            double lifeD = p.LifespanYears * S.DaysPerYear, matD = Days(p.MaturityDays);
+            // Grown animals of all ages, but never already past their span (short-lived fish mature close to the end).
+            double adultAge() => matD + Rng.NextDouble() * Math.Min(lifeD * 0.45, Math.Max(0, lifeD * 0.85 - matD));
             double cond() => 0.55 + Rng.NextDouble() * 0.3;
             int adults = 0;
             switch (p.Social)
@@ -209,6 +242,15 @@ namespace LivingWild.Core
                     adults = 1;
                     if (!male && p.WeaningDays > 30 && Rng.NextDouble() < 0.35)
                         for (int i = Rng.Next(1, Math.Max(2, p.LitterMax)); i > 0; i--) h.Add(Rng.NextDouble() < 0.5, today - Days(Rng.NextDouble() * p.WeaningDays * 0.8), 0.6).Mother = m.Id;
+                    break;
+                }
+                case Social.Shoal:
+                {
+                    int n = Rng.Next(Math.Max(1, p.GroupMin), Math.Max(p.GroupMin + 1, (int)Math.Ceiling(p.GroupMax * 0.7)));
+                    for (int i = 0; i < n; i++) h.Add(Rng.NextDouble() < 0.5, today - adultAge(), cond());
+                    adults = n;
+                    int young = Rng.Next(0, Math.Max(1, n / 2));
+                    for (int i = 0; i < young; i++) h.Add(Rng.NextDouble() < 0.5, today - Days(Rng.NextDouble() * p.MaturityDays * 0.9), 0.6);
                     break;
                 }
                 case Social.Harem:
@@ -269,7 +311,9 @@ namespace LivingWild.Core
                 var p = Profile(h);
                 if (p == null) continue;
                 double adults = 0;
-                foreach (var m in h.M) adults += m.AgeDays(day) >= Days(p.MaturityDays) * 0.5 ? 1 : 0.4;
+                // Young eat less; fish fry hardly anything next to an adult.
+                double youngW = p.Aquatic ? 0.03 : 0.4;
+                foreach (var m in h.M) adults += m.AgeDays(day) >= Days(p.MaturityDays) * 0.5 ? 1 : youngW;
                 var key = (RegionKey(h.X, h.Z), h.Sp);
                 t[key] = (t.TryGetValue(key, out var v) ? v : 0) + adults;
             }
@@ -278,7 +322,7 @@ namespace LivingWild.Core
 
         double Crowd(Herd h, SpeciesProfile p, Region r, double day)
         {
-            if (p.Predator || p.Social is Social.Pack or Social.Pair or Social.Clan)
+            if (!p.Aquatic && (p.Predator || p.Social is Social.Pack or Social.Pair or Social.Clan))
             {
                 // Territorial: how many of its kind share its home range, against what that much land would hold.
                 double share = 0;
@@ -290,6 +334,20 @@ namespace LivingWild.Core
                 return share / kr;
             }
             Tally(day);
+            if (p.Aquatic && p.Predator && r != null)
+            {
+                // Fish-eaters are few and roam: count them over the surrounding 3x3 regions so one spawning gathering
+                // doesn't read as a crowd.
+                double nn = 0, kk = 0;
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dz = -1; dz <= 1; dz++)
+                    {
+                        if (!Regions.TryGetValue(RegionKey(r.RX + dx, r.RZ + dz), out var rr) || rr.Samples == 0) continue;
+                        nn += tally.TryGetValue((RegionKey(rr.RX, rr.RZ), h.Sp), out var vv) ? vv : 0;
+                        kk += Capacity(p, h.Type, rr);
+                    }
+                return Math.Max(nn, 1) / Math.Max(0.4, kk);
+            }
             double n = tally.TryGetValue((RegionKey(h.X, h.Z), h.Sp), out var v) ? v : h.M.Count;
             double k = Math.Max(0.4, Capacity(p, h.Type, r));
             return n / k;
@@ -299,6 +357,13 @@ namespace LivingWild.Core
         public static double Forage(SpeciesProfile p, Region r, double tempNow, Habitat hab = null)
         {
             // Measured against the cold the animal is built for: a caribou finds lichen at -15 where a whitetail would starve.
+            if (p.Aquatic)
+            {
+                // Water food (plankton, insects, small fry) follows the warmth of the season, against what the fish is built for.
+                double lo = (hab?.MinTemp ?? 0) - 2, hi = (hab?.MaxTemp ?? 30) + 2;
+                double g = Math.Clamp((tempNow - lo) / Math.Max(6, (hi - lo) * 0.5), 0, 1);
+                return Math.Max(0.55, g) * 1.0;
+            }
             double cold = Math.Min(0, (hab?.MinTemp ?? 0) + 5);
             double growth = Math.Clamp((tempNow - cold) / 12.0, 0, 1);
             double rain = Math.Clamp(0.35 + (r?.Rain ?? 0.5) * 1.1, 0.35, 1.1);
@@ -340,15 +405,22 @@ namespace LivingWild.Core
             // Food per head falls as the region fills: about break-even over a year at capacity, plenty below it, hunger above it.
             double crowdFactor = Math.Min(1.1, 1.25 / (1 + 0.3 * crowd * crowd));
             double plant = p.Diet == "carnivore" ? 0 : Forage(p, r, temp, HabitatOf(h.Sp, h.Type)) * crowdFactor;
+            // Fish-eaters get only a little from insects, frogs and crayfish; mostly they live on fish.
+            double plantYoung = plant;
+            if (p.Diet == "piscivore") plant *= 0.5;
             if (p.Predator && p.DailyMeatKg > 0 && !hibernating) Hunt(h, p, day, dt);
             double meatNeed = Math.Max(0.01, p.DailyMeatKg * Hunters(h, p, day).Count * dt);
             double eaten = Math.Min(h.Larder, meatNeed);
-            h.Larder = Math.Max(0, h.Larder - eaten) * Math.Pow(0.75, dt);
+            // Meat spoils on land; a fish swallows its prey whole and simply digests it.
+            h.Larder = Math.Max(0, h.Larder - eaten) * (p.Aquatic ? 1 : Math.Pow(0.75, dt));
             double fed = p.DailyMeatKg > 0 ? eaten / meatNeed : 0;
             double intake = p.Diet == "carnivore" ? fed * 1.1 : p.Predator && p.DailyMeatKg > 0 ? Math.Max(plant, 0.5 * plant + 0.6 * fed) : plant;
             if (hibernating) intake = 0;
+            // Young fish-eaters live on insects and plankton until they are big enough to hunt.
+            double youngIntake = p.Diet == "piscivore" ? Math.Max(intake, plantYoung) : intake;
 
-            bool territorial = p.Predator || p.Social is Social.Pack or Social.Pair or Social.Clan;
+            // Predatory fish hold their numbers down the same way: big pike eat small pike.
+            bool territorial = p.Aquatic ? p.Diet == "piscivore" : p.Predator || p.Social is Social.Pack or Social.Pair or Social.Clan;
             var dead = new List<(Member, string)>();
             double weanD = Days(p.WeaningDays), matureD = Days(p.MaturityDays), lifeD = p.LifespanYears * dpy;
             foreach (var m in h.M)
@@ -360,14 +432,18 @@ namespace LivingWild.Core
                 {
                     double need = hibernating ? 0.1 : age < matureD ? 0.47 : 0.55;
                     double comfort = (HabitatOf(h.Sp, h.Type)?.MinTemp ?? -10) - 4;
-                    if (!hibernating && temp < comfort) need += Math.Min(0.4, (comfort - temp) * 0.02);
-                    // Wild animals slow their metabolism through the cold months (deer and elk burn ~30% less in winter).
-                    if (!hibernating && temp < 0) need *= 0.8;
+                    if (p.Aquatic) need *= 0.85; // cold-blooded: water under ice stays near 4 C and needs drop with it
+                    else
+                    {
+                        if (!hibernating && temp < comfort) need += Math.Min(0.4, (comfort - temp) * 0.02);
+                        // Wild animals slow their metabolism through the cold months (deer and elk burn ~30% less in winter).
+                        if (!hibernating && temp < 0) need *= 0.8;
+                    }
                     if (!m.Male && h.M.Any(x => x.Mother == m.Id && x.AgeDays(day) < weanD)) need += 0.15;
                     if (m.DueDay > 0) need += 0.08;
                     // Not everyone eats alike: prime adults push the yearlings aside, and some are simply better foragers.
                     double share = (age < matureD ? 0.88 : 1.0) * (0.92 + 0.16 * ((m.Id * 7919 + (int)(h.Id % 1000)) % 101) / 100.0);
-                    double gain = young && mother != null ? (mother.Cond - 0.3) * 0.8 + 0.4 : intake * share;
+                    double gain = young && mother != null ? (mother.Cond - 0.3) * 0.8 + 0.4 : (age < matureD ? youngIntake : intake) * share;
                     m.Cond = Math.Clamp(m.Cond + (gain - need) * dt * 6.0 / dpy, 0, 1);
                 }
 
@@ -375,7 +451,9 @@ namespace LivingWild.Core
                 if (m.Active) continue;
                 double surv = age < dpy ? p.JuvenileSurvival : p.AdultSurvival;
                 double hz = -Math.Log(Math.Clamp(surv, 0.01, 0.999)) / dpy;
-                if (age > lifeD * 0.7) hz *= Math.Exp((age - lifeD * 0.7) / (lifeD * 0.1));
+                // Senescence; salmon don't age out before their one spawning, they die of it.
+                double oldFrom = p.Semelparous ? lifeD : lifeD * 0.7;
+                if (age > oldFrom) hz *= Math.Exp((age - oldFrom) / (lifeD * 0.1));
                 if (m.Cond < 0.15) hz += (0.15 - m.Cond) * 25 / dpy;
                 if (young && mother == null && age < weanD * 0.7 && p.Social is not (Social.Pack or Social.Clan)) hz += 0.08;
                 // Territorial animals packed past what the land holds fight over ground: wolves kill trespassing wolves.
@@ -402,6 +480,7 @@ namespace LivingWild.Core
         {
             int year = (int)Math.Floor(day / S.DaysPerYear);
             var born = new List<(Member mother, List<Member> young)>();
+            var spent = new List<Member>();
             foreach (var f in h.M.ToList())
             {
                 if (f.Male) continue;
@@ -410,10 +489,11 @@ namespace LivingWild.Core
                 {
                     var litter = new List<Member>();
                     int n = Math.Max(1, f.LitterDue);
-                    for (int i = 0; i < n; i++) { var c = h.Add(Rng.NextDouble() < 0.5, f.DueDay, 0.55 + f.Cond * 0.2); c.Mother = f.Id; litter.Add(c); }
+                    for (int i = 0; i < n; i++) { var c = h.Add(Rng.NextDouble() < 0.5, f.DueDay, 0.55 + f.Cond * 0.2); c.Mother = p.Aquatic ? 0 : f.Id; litter.Add(c); }
                     f.DueDay = -1; f.LastBirth = day;
                     h.Born += n;
                     born.Add((f, litter));
+                    if (p.Semelparous) spent.Add(f);
                     continue;
                 }
                 if (birthsOnly || f.DueDay > 0 || hibernating && !p.InBreedingWindow(yf)) continue;
@@ -436,9 +516,17 @@ namespace LivingWild.Core
             }
             foreach (var (mother, young) in born)
             {
-                string what = young.Count == 1 ? "a young one" : young.Count + " young";
-                h.Note(day, $"{what} born");
+                string what = p.Aquatic ? young.Count + " fry hatched" : young.Count == 1 ? "a young one born" : young.Count + " young born";
+                h.Note(day, what);
                 Events.Born(h, mother, young);
+            }
+            // Pacific salmon spawn once and die, the males with them.
+            foreach (var f in spent)
+            {
+                if (!h.M.Contains(f) || f.Active) continue;
+                var male = h.M.FirstOrDefault(x => x.Male && !x.Active && x.AgeDays(day) >= matureD);
+                Kill(h, f, "died after spawning", null, day);
+                if (male != null) Kill(h, male, "died after spawning", null, day);
             }
         }
 
@@ -446,7 +534,8 @@ namespace LivingWild.Core
         {
             if (h.M.Any(m => m.Male && m.AgeDays(day) >= matureD && (p.Social != Social.Pack || m.Breeder))) return true;
             if (p.Social is Social.Pack or Social.Pair) return false;
-            double range = Math.Max(400, p.HomeRange * 2.5);
+            // Fish shoals and lone fish gather on spawning grounds from far around.
+            double range = p.Aquatic ? Math.Max(700, p.HomeRange * 4) : Math.Max(400, p.HomeRange * 2.5);
             foreach (var o in HerdsNear(h.X, h.Z, range))
                 if (o.Id != h.Id && o.Sp == h.Sp && o.Type == h.Type && o.M.Any(m => m.Male && m.AgeDays(day) >= matureD)) return true;
             return false;
@@ -497,12 +586,15 @@ namespace LivingWild.Core
                 if (pref == null) continue;
                 var op = Profile(o);
                 if (op == null) continue;
+                // Bears fish the salmon runs; out in open water fish are beyond them.
+                if (op.Aquatic && !p.Aquatic && o.MigSeason != "spawn") continue;
                 double dist = Math.Sqrt((o.X - h.X) * (o.X - h.X) + (o.Z - h.Z) * (o.Z - h.Z));
                 double near = 1 - 0.6 * dist / range;
                 // Big, healthy herds defend themselves (muskox rings, moose); stragglers, the young and old go first.
                 double groupDefence = o.M.Count >= 6 ? 0.7 : 1;
                 // Thin prey is hard to find: below what the land holds it hides in the best cover (a refuge).
-                double thin = Math.Clamp(Crowd(o, op, RegionAt(o.X, o.Z), day), 0.05, 1.3);
+                double oc = Crowd(o, op, RegionAt(o.X, o.Z), day);
+                double thin = Math.Clamp(op.Aquatic ? Math.Pow(oc, 1.5) : oc, 0.05, 1.3);
                 groupDefence *= thin;
                 foreach (var m in o.M)
                 {
@@ -510,7 +602,9 @@ namespace LivingWild.Core
                     double age = m.AgeDays(day);
                     bool young = age < Days(op.MaturityDays) * 0.5;
                     if (pref.YoungOnly && !young) continue;
-                    double vul = young ? 2.5 : age > op.LifespanYears * S.DaysPerYear * 0.75 ? 1.6 : 1;
+                    // Fry are too small to be worth a pike's while (and the record doesn't track the plankton-sized ones).
+                    if (op.Aquatic && age < Days(op.MaturityDays) * 0.2) continue;
+                    double vul = young ? (op.Aquatic ? 1.2 : 2.5) : age > op.LifespanYears * S.DaysPerYear * 0.75 ? 1.6 : 1;
                     if (m.Cond < 0.3) vul *= 1.6;
                     double sizeRatio = op.BodyKg / Math.Max(1, p.BodyKg * hunters.Count);
                     if (!young && sizeRatio > 1.5) vul *= 1.5 / sizeRatio;
@@ -522,7 +616,8 @@ namespace LivingWild.Core
             }
             if (E <= 0) return;
             // Search gets slow when prey is thin: half the top kill rate at roughly half the prey the range would hold.
-            double a = 0.012 * S.Predation * Math.Sqrt(hunters.Count);
+            // Fish meet their prey far more often than a wolf meets a deer: they share one body of water and shoals are easy to find.
+            double a = (p.Aquatic ? 0.15 : 0.012) * S.Predation * Math.Sqrt(hunters.Count);
             // Type III response: hunters switch to other food when a prey gets scarce, which leaves the last few a refuge.
             double aE2 = a * E * a * E;
             double expected = p.MaxKillsPerDay * dt * (aE2 / (1 + aE2));
@@ -539,7 +634,7 @@ namespace LivingWild.Core
                     if (!herd.M.Contains(m)) break;
                     var op = Profile(herd);
                     double age = m.AgeDays(day);
-                    double mass = op.BodyKg * (age < Days(op.MaturityDays) * 0.5 ? 0.25 : 1);
+                    double mass = op.BodyKg * (op.Aquatic ? Math.Clamp(age / Days(op.MaturityDays), 0.1, 1) : age < Days(op.MaturityDays) * 0.5 ? 0.25 : 1);
                     h.Larder += mass * 0.6;
                     h.Kills++;
                     h.LastKill = day;
@@ -570,6 +665,7 @@ namespace LivingWild.Core
                     Social.Clan => sexLeaves && m.Male,
                     Social.Harem => sexLeaves && m.Male && h.M.Count(x => x.Male) > 1,
                     Social.Herd => sexLeaves && m.Male && h.M.Any(x => !x.Male),
+                    Social.Shoal => false,
                     _ => m.Mother != 0 || h.M.Count > 1 && sexLeaves,
                 };
                 if (!mustGo) continue;
@@ -592,6 +688,11 @@ namespace LivingWild.Core
         /// <summary>Somewhere within range with land that suits the type and room left on it (known regions only).</summary>
         public (double x, double z) FindRoom(Herd h, SpeciesProfile p, double range)
         {
+            if (p.Aquatic)
+            {
+                var w = PickSpot(h, p, h.X, h.Z, Math.Max(range, 64));
+                return w != null ? (w.X, w.Z) : (h.X, h.Z);
+            }
             double bestScore = double.MinValue, bx = h.X, bz = h.Z;
             for (int i = 0; i < 12; i++)
             {
@@ -660,7 +761,8 @@ namespace LivingWild.Core
             if (h.M.Count > Math.Max(3, cap) && !h.AnyActive && p.Social is not Social.Solitary)
             {
                 var split = new List<Member>();
-                foreach (var f in h.M.Where(m => !m.Male && !m.Breeder).OrderBy(_ => Rng.Next()))
+                if (p.Social == Social.Shoal) split.AddRange(h.M.Where(m => !m.Active).OrderBy(_ => Rng.Next()).Take(h.M.Count / 2));
+                else foreach (var f in h.M.Where(m => !m.Male && !m.Breeder).OrderBy(_ => Rng.Next()))
                 {
                     if (split.Count >= h.M.Count / 2) break;
                     split.Add(f);
@@ -697,8 +799,18 @@ namespace LivingWild.Core
                 if (StepToward(h, h.TX, h.TZ, speed))
                 {
                     h.HasTarget = false; h.HomeX = h.TX; h.HomeZ = h.TZ;
-                    if (h.MigSeason != null) h.Note(day, h.MigSeason == "summer" ? "reached its summer range" : "reached its winter range");
+                    if (h.MigSeason != null) h.Note(day, h.MigSeason switch { "summer" => "reached its summer range", "winter" => "reached its winter range", "spawn" => "reached its spawning water", _ => "was back in its home water" });
                     if (p.Den != DenKind.None && p.Den is not DenKind.Communal) h.HasDen = false;
+                }
+                return;
+            }
+            if (p.Aquatic)
+            {
+                // Fish keep to known water: drift between spots near home, a little at a time.
+                if (Rng.NextDouble() < 0.3 * dt)
+                {
+                    var w = PickSpot(h, p, h.HomeX, h.HomeZ, p.HomeRange);
+                    if (w != null && StepToward(h, w.X + (Rng.NextDouble() - 0.5) * 6, w.Z + (Rng.NextDouble() - 0.5) * 6, p.HomeRange * 0.5 * dt)) h.Y = w.TopY;
                 }
                 return;
             }
@@ -719,6 +831,7 @@ namespace LivingWild.Core
         void Migrate(Herd h, SpeciesProfile p, double day, double yf)
         {
             if (p.Migration == Migration.None || p.MigrationRange <= 0) return;
+            if (p.Aquatic) { MigrateFish(h, p, day, yf); return; }
             if (p.Migration is Migration.Altitudinal or Migration.Seasonal)
             {
                 string season = SpeciesProfile.InWindow(yf, 4.5 / 12, 9.5 / 12) ? "summer" : "winter";
@@ -782,6 +895,62 @@ namespace LivingWild.Core
         }
 
         void SetTarget(Herd h, double x, double z) { h.TX = x; h.TZ = z; h.HasTarget = true; }
+
+        /// <summary>
+        /// Spawning runs: a little before the spawning season the shoal heads for its spawning water (upstream fresh water for
+        /// river fish; from the sea into a river for salmon and sturgeon) and goes back once the season is over. Seasonal sea
+        /// fish (tuna, mackerel, herring) follow the warm water: poleward in summer, back in winter.
+        /// </summary>
+        void MigrateFish(Herd h, SpeciesProfile p, double day, double yf)
+        {
+            if (p.Migration == Migration.Spawning)
+            {
+                bool run = SpeciesProfile.InWindow(yf, p.BreedFrom - 0.06, p.BreedTo);
+                string season = run ? "spawn" : "home";
+                if (h.MigSeason == season || h.MigSeason == null && !run) { h.MigSeason ??= "home"; return; }
+                h.MigSeason = season;
+                if (run)
+                {
+                    h.BaseX = h.HomeX; h.BaseZ = h.HomeZ;
+                    WaterSpot best = null; double bs = double.MinValue;
+                    foreach (var w in SpotsWithin(h.X, h.Z, p.MigrationRange, "fresh"))
+                    {
+                        double d = Math.Sqrt((w.X - h.X) * (w.X - h.X) + (w.Z - h.Z) * (w.Z - h.Z));
+                        // Upstream (higher water) is better; the nearest river mouth is fine for sea fish.
+                        double s = (p.Anadromous ? -d / Math.Max(1, p.MigrationRange) : w.TopRel * 20) + Rng.NextDouble() * 0.3;
+                        if (s > bs) { bs = s; best = w; }
+                    }
+                    if (best == null || (best.X - h.X) * (best.X - h.X) + (best.Z - h.Z) * (best.Z - h.Z) < 32 * 32) return;
+                    SetTarget(h, best.X, best.Z);
+                    h.Note(day, p.Anadromous ? "ran up from the sea to spawn" : "ran upstream to spawn");
+                }
+                else if (h.BaseX != 0 || h.BaseZ != 0)
+                {
+                    SetTarget(h, h.BaseX, h.BaseZ);
+                    h.Note(day, p.Anadromous ? "went back down to the sea" : "went back down to its home water");
+                }
+                return;
+            }
+            if (p.Migration == Migration.Seasonal)
+            {
+                string season = SpeciesProfile.InWindow(yf, 4.5 / 12, 9.5 / 12) ? "summer" : "winter";
+                if (h.MigSeason == season) return;
+                h.MigSeason = season;
+                WaterSpot best = null; double bs = double.MinValue;
+                var hab = HabitatOf(h.Sp, h.Type);
+                foreach (var r in RegionsWithin(h.X, h.Z, p.MigrationRange))
+                {
+                    if (hab != null && hab.Suit(r) <= 0) continue;
+                    var w = r.Spots.Find(x => x.Is(p.Water));
+                    if (w == null) continue;
+                    double s = (season == "summer" ? -r.Temp : r.Temp) * 0.2 + Rng.NextDouble() * 0.5;
+                    if (s > bs) { bs = s; best = w; }
+                }
+                if (best == null) return;
+                SetTarget(h, best.X, best.Z);
+                h.Note(day, season == "summer" ? "followed the warming water toward the cold seas" : "followed the warm water south for the winter");
+            }
+        }
 
         IEnumerable<Region> RegionsWithin(double x, double z, double range)
         {

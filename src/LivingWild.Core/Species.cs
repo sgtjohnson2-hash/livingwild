@@ -18,6 +18,8 @@ namespace LivingWild.Core
         Herd,
         /// <summary>One male keeps a group of females (junglefowl, wild horses).</summary>
         Harem,
+        /// <summary>A shoal of fish: no lasting bonds, no parental care, fry left to fend for themselves.</summary>
+        Shoal,
     }
 
     public enum Migration
@@ -31,6 +33,8 @@ namespace LivingWild.Core
         Nomadic,
         /// <summary>Predators that follow their main prey when it moves away (tundra wolves).</summary>
         FollowPrey,
+        /// <summary>Fish that travel to spawning grounds in season: upstream in rivers, or from the sea into fresh water (salmon, sturgeon).</summary>
+        Spawning,
     }
 
     public enum DenKind
@@ -139,6 +143,14 @@ namespace LivingWild.Core
         public double DispersalDays = 365;
         public double DispersalRange = 300;
 
+        /// <summary>Fish: "fresh" (rivers and lakes), "salt" (sea) or "reef" (coral). Null for land animals.</summary>
+        public string Water;
+        /// <summary>Lives in the sea, spawns in fresh water (salmon, sturgeon).</summary>
+        public bool Anadromous;
+        /// <summary>Breeds once and dies (Pacific salmon).</summary>
+        public bool Semelparous;
+        public bool Aquatic => Water != null;
+
         /// <summary>Per-type changes (moose is a deer type but solitary, caribou migrate...).</summary>
         public Dictionary<string, TypeOverride> ByType = new();
 
@@ -194,7 +206,7 @@ namespace LivingWild.Core
         public double? MigrationRange;
         public DenKind? Den;
         public double? DenFrom, DenTo;
-        public bool? Hibernates, WinterAggregates, WaitsForYoung;
+        public bool? Hibernates, WinterAggregates, WaitsForYoung, Anadromous, Semelparous;
         public double? DailyMeatKg, MaxKillsPerDay;
         public List<PreyPref> Prey;
         public Activity? Activity;
@@ -227,6 +239,8 @@ namespace LivingWild.Core
             if (Hibernates != null) p.Hibernates = Hibernates.Value;
             if (WinterAggregates != null) p.WinterAggregates = WinterAggregates.Value;
             if (WaitsForYoung != null) p.WaitsForYoung = WaitsForYoung.Value;
+            if (Anadromous != null) p.Anadromous = Anadromous.Value;
+            if (Semelparous != null) p.Semelparous = Semelparous.Value;
             if (DailyMeatKg != null) p.DailyMeatKg = DailyMeatKg.Value;
             if (MaxKillsPerDay != null) p.MaxKillsPerDay = MaxKillsPerDay.Value;
             if (Prey != null) p.Prey = Prey;

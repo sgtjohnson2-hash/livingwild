@@ -382,6 +382,7 @@ namespace LivingWild.Mod.Systems
         /// <summary>A free, dry, loaded spot on the ground near (x,z), away from players and land claims.</summary>
         public Vec3d Spot(double x, double z, double spread, SpeciesProfile p, List<Vec3d> players)
         {
+            if (p.Aquatic) return WaterSpot(x, z, Math.Max(spread, 12), p, players);
             var ba = sapi.World.BlockAccessor;
             for (int i = 0; i < 10; i++)
             {
@@ -394,6 +395,35 @@ namespace LivingWild.Mod.Systems
                 var pos = new BlockPos(bx, y + 1, bz);
                 if (InClaim(pos)) continue;
                 return new Vec3d(bx + 0.5, y + 1, bz + 0.5);
+            }
+            return null;
+        }
+
+        /// <summary>Somewhere under water of the fish's kind (fresh / salt; reef fish keep near the bed) near (x,z), or null.</summary>
+        Vec3d WaterSpot(double x, double z, double spread, SpeciesProfile p, List<Vec3d> players)
+        {
+            var ba = sapi.World.BlockAccessor;
+            var pos = new BlockPos(0, 0, 0);
+            bool salt = p.Water is "salt" or "reef";
+            for (int i = 0; i < 14; i++)
+            {
+                double ang = rng.NextDouble() * Math.PI * 2, d = (i < 10 ? spread : spread * 2) * Math.Sqrt(rng.NextDouble());
+                int bx = (int)Math.Floor(x + Math.Cos(ang) * d), bz = (int)Math.Floor(z + Math.Sin(ang) * d);
+                if (!ColumnLoaded(bx, bz)) continue;
+                if (players != null && NearPlayer(players, bx, bz, Math.Min(16, Cfg.NoPopRadius))) continue;
+                int top = ba.GetRainMapHeightAt(bx, bz);
+                pos.Set(bx, top, bz);
+                bool Wet(int y) { pos.Y = y; var f = ba.GetBlock(pos, BlockLayersAccess.Fluid); if (f == null || !f.IsLiquid()) return false; string path = f.Code?.Path ?? ""; return salt ? path.StartsWith("saltwater") : path.StartsWith("water"); }
+                int y0 = top;
+                if (!Wet(y0)) { y0 = top - 1; if (!Wet(y0)) continue; }
+                int y1 = y0;
+                while (y1 > 1 && y0 - y1 < 40 && Wet(y1 - 1)) y1--;
+                if (y0 - y1 < 1) continue;
+                pos.Set(bx, y0, bz);
+                if (InClaim(pos)) continue;
+                // Bottom fish and reef fish near the bed, the rest anywhere in the column below the surface.
+                int y = p.Water == "reef" || p.Activity == Activity.Nocturnal ? y1 + rng.Next(0, Math.Max(1, Math.Min(3, y0 - y1))) : y1 + rng.Next(0, Math.Max(1, y0 - y1));
+                return new Vec3d(bx + 0.5, y + 0.2, bz + 0.5);
             }
             return null;
         }

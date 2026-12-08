@@ -1,0 +1,115 @@
+{
+	// Bear cub: vanilla 1.22 has no young bear. This reuses the game's own bear model and coat for each kind, at cub size;
+	// with Living Wild installed on the client too, the head, ears and snout are reshaped to cub proportions (BearCubLook.cs).
+	// Cubs follow their mother, flee from people and wolves, cry when hurt (which brings the sow, same herd), and grow into
+	// the vanilla adult bear after about a game year.
+	code: "bear",
+	class: "EntityAgent",
+	tags: ["animal", "huntable", "habitat-land"],
+	variantgroups: [
+		{ code: "type", states: ["black", "brown", "sun", "panda", "polar"] },
+		{ code: "age", states: ["cub"] },
+		{ code: "gender", states: ["male", "female"] }
+	],
+	weightByType: {
+		"bear-sun-*": 8,
+		"bear-panda-*": 12,
+		"bear-polar-*": 30,
+		"*": 18
+	},
+	canClimb: true,
+	collisionBoxSizeByType: {
+		"bear-polar-*": { x: 0.7, y: 0.6 },
+		"*": { x: 0.55, y: 0.5 }
+	},
+	deadCollisionBoxSize: { x: 0.5, y: 0.35 },
+	selectionBoxSizeByType: {
+		"bear-polar-*": { x: 0.8, y: 0.8 },
+		"*": { x: 0.65, y: 0.7 }
+	},
+	deadSelectionBoxSize: { x: 0.6, y: 0.5 },
+	eyeHeight: 0.5,
+	drops: [],
+	attributes: {
+		handbook: { groupcode: "creaturegroup-bear-{type}" },
+		livingwildCub: true
+	},
+	client: {
+		renderer: "Shape",
+		shape: { base: "game:entity/animal/mammal/bear/{type}-adult" },
+		texture: { base: "game:entity/animal/mammal/bear/{type}-adult*" },
+		sizeByType: {
+			"bear-polar-*": 0.42,
+			"bear-sun-*": 0.5,
+			"*": 0.4
+		},
+		behaviors: [
+			{ code: "repulseagents" },
+			{ code: "controlledphysics", stepHeight: 1.1251 },
+			{ code: "floatupwhenstuck", onlyWhenDead: true },
+			{ code: "interpolateposition" },
+			{ code: "harvestable" }
+		],
+		animations: [
+			{ code: "hurt", animation: "hurt", animationSpeed: 2.5, weight: 10, blendMode: "AddAverage" },
+			{ code: "die", animation: "die", animationSpeed: 1.25, weight: 10, blendMode: "Average", triggeredBy: { onControls: ["dead"] } },
+			{ code: "idle", animation: "idle", blendMode: "AddAverage", easeOutSpeed: 4, animationSpeed: 0.9, triggeredBy: { defaultAnim: true } },
+			{ code: "sleep", animation: "sleep", easeInSpeed: 4, easeOutSpeed: 4, weight: 1.25, blendMode: "Average" },
+			{ code: "sit", animation: "sit", easeInSpeed: 4, easeOutSpeed: 3, supressDefaultAnimation: true, blendMode: "Average" },
+			{ code: "lie", animation: "lie", animationSpeed: 0.4, blendMode: "Average" },
+			{ code: "stand", animation: "stand", easeOutSpeed: 2, weight: 1, blendMode: "Average" },
+			{ code: "walk", animation: "walk", animationSpeed: 1.4, supressDefaultAnimation: true, blendMode: "AddAverage" },
+			{ code: "run", animation: "run", animationSpeed: 1.4 }
+		]
+	},
+	server: {
+		behaviors: [
+			{ code: "repulseagents" },
+			{ code: "controlledphysics", stepHeight: 1.1251 },
+			{ code: "health", maxhealthByType: { "bear-polar-*": 14, "bear-brown-*": 12, "*": 9 } },
+			{ code: "deaddecay", hoursToDecay: 48, decayedBlock: "carcass-small" },
+			{ code: "floatupwhenstuck", onlyWhenDead: true },
+			{ code: "harvestable", drops: [
+				{ type: "item", code: "game:bushmeat-raw", quantityByType: { "bear-polar-*": { avg: 4, var: 1 }, "bear-sun-*": { avg: 2, var: 1 }, "*": { avg: 3, var: 1 } } },
+				{ type: "item", code: "game:hide-raw-small", quantity: { avg: 1, var: 0 } },
+				{ type: "item", code: "game:fat", quantity: { avg: 1, var: 0.5 } }
+			] },
+			{ code: "breathe" },
+			{
+				code: "emotionstates",
+				states: [
+					{ code: "alarmherdondamage", chance: 1, slot: 1, priority: 1, accumType: "max" }
+				]
+			},
+			{
+				code: "grow",
+				hoursToGrow: 2600,
+				adultEntityCodes: ["game:bear-{type}-adult-{gender}"]
+			},
+			{
+				code: "taskai",
+				aiCreatureType: "LandCreature",
+				aitasks: [
+					{ code: "fleeentity", instafleeOnDamageChance: 1, entityCodes: ["player", "wolf-*", "hyena-*"], priority: 1.5, movespeed: 0.03, animationSpeed: 1.6, seekingRange: 12, animation: "run" },
+					{ code: "getoutofwater", priority: 1.45, movespeed: 0.015, animation: "walk", animationSpeed: 1.4 },
+					{ code: "stayclosetoentity", priority: 1.4, entityCode: "bear-{type}-adult-female", movespeed: 0.025, animationSpeed: 1.6, maxDistance: 4, searchRange: 30, animation: "run" },
+					{
+						code: "idle", priority: 1.35, priorityForCancel: 1.35, minduration: 200000, maxduration: 600000, mincooldown: 10000, maxcooldown: 30000,
+						animation: "sleep", duringDayTimeFrames: [ { fromHour: 11, toHour: 16 }, { fromHour: 22, toHour: 5 } ],
+						stopOnNearbyEntityCodes: ["player"], stopRange: 6, stopOnHurt: true
+					},
+					{ code: "idle", priority: 1.2, priorityForCancel: 1.35, minduration: 3000, maxduration: 8000, mincooldown: 20000, maxcooldown: 60000, animation: "sit" },
+					{ code: "wander", priority: 1.0, priorityForCancel: 1.35, movespeed: 0.005, animation: "walk", animationSpeed: 1.4, preferredLightLevel: 15 },
+					{ code: "idle", priority: 0.9, minduration: 4000, maxduration: 20000, mincooldown: 2000, maxcooldown: 60000, priorityForCancel: 1.35, animation: "lie" },
+					{ code: "lookaround", priority: 0.5 }
+				]
+			}
+		]
+	},
+	sounds: {
+		hurt: "game:creature/bear/hurt",
+		death: "game:creature/bear/flee",
+		idle: { path: "game:creature/bear/growl*", pitch: { avg: 1.8, var: 0.2 } }
+	},
+	idleSoundChance: 0.02
+}

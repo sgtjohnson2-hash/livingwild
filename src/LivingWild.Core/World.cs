@@ -57,6 +57,8 @@ namespace LivingWild.Core
         public double LastDay;
         public double Founded;
         public double NextNomad;
+        /// <summary>Fish on a spawning run: where they came from, to go back after.</summary>
+        public double BaseX, BaseZ;
         public int NextId = 1;
         public List<Member> M = new();
         public List<string> Log = new();
@@ -80,10 +82,38 @@ namespace LivingWild.Core
     }
 
     /// <summary>A 256x256 patch of land as the animals know it: its climate, height and cover, averaged from loaded columns.</summary>
+    /// <summary>A sampled open-water column: where fish can be.</summary>
+    public class WaterSpot
+    {
+        public double X, Z;
+        /// <summary>"fresh", "salt" or "reef" (salt water over coral).</summary>
+        public string Kind;
+        public double TopY, BottomY, TopRel, BottomRel;
+        public bool Is(string kind) => Kind == kind || kind == "salt" && Kind == "reef";
+    }
+
     public class Region
     {
         public int RX, RZ;
         public double Temp, Rain, Forest, Shrub, YRel = 1.1, Water;
+        /// <summary>Share of samples that were fresh water, sea, and sea over coral.</summary>
+        public double Fresh, Salt, Reef;
+        public List<WaterSpot> Spots = new();
+        public const int MaxSpots = 32;
+
+        /// <summary>Records what kind of water a sample column held (call with null for dry land), after AddSample.</summary>
+        public void AddWater(string kind, double x, double z, double topY, double bottomY, double topRel, double bottomRel)
+        {
+            double w = Samples <= 1 ? 1 : 1.0 / Samples;
+            Fresh += ((kind == "fresh" ? 1 : 0) - Fresh) * w;
+            Salt += ((kind is "salt" or "reef" ? 1 : 0) - Salt) * w;
+            Reef += ((kind == "reef" ? 1 : 0) - Reef) * w;
+            if (kind == null || topY - bottomY < 1) return;
+            var s = new WaterSpot { X = x, Z = z, Kind = kind, TopY = topY, BottomY = bottomY, TopRel = topRel, BottomRel = bottomRel };
+            if (Spots.Count < MaxSpots) Spots.Add(s); else Spots[(int)(Math.Abs(x * 31 + z) % MaxSpots)] = s;
+        }
+
+        public double WaterShare(string kind) => kind == "fresh" ? Fresh : kind == "reef" ? Reef : kind == "salt" ? Salt : 0;
         public int Samples;
         public bool Seeded;
 
@@ -107,7 +137,11 @@ namespace LivingWild.Core
         public double MinTemp = -50, MaxTemp = 50, MinRain = 0, MaxRain = 1, MinForest = 0, MaxForest = 1, MinShrubs = 0, MaxShrubs = 1, MinForestOrShrubs = 0, MinY = 0, MaxY = 2;
         /// <summary>Adults per chunk the game's worldgen puts down (TriesPerChunk x group size), if known.</summary>
         public double WorldgenPerChunk = -1;
-        public bool Aquatic;
+        public bool Aquatic => Water != null;
+        /// <summary>Fish: which water ("fresh", "salt", "reef").</summary>
+        public string Water;
+        /// <summary>Non-zero: the game spreads this type in patches (randomMapCodePool); same seed, same patches.</summary>
+        public int PatchSeed;
 
         static double Fuzzy(double v, double lo, double hi, double margin)
         {
@@ -120,6 +154,7 @@ namespace LivingWild.Core
         public double Suit(Region r)
         {
             if (r == null || r.Samples == 0) return 0;
+            if (Aquatic) return SuitWater(r);
             double s = Fuzzy(r.Temp, MinTemp, MaxTemp, 6)
                 * Fuzzy(r.Rain, MinRain, MaxRain, 0.15)
                 * Fuzzy(r.Forest, MinForest, MaxForest, 0.2)
@@ -127,6 +162,41 @@ namespace LivingWild.Core
                 * Fuzzy(Math.Max(r.Forest, r.Shrub), MinForestOrShrubs, 2, 0.2)
                 * Fuzzy(r.YRel, MinY, MaxY, 0.12);
             return s * (1 - 0.95 * Math.Clamp((r.Water - 0.3) / 0.6, 0, 1));
+        }
+    
+
+        /// <summary>
+        /// Fish: the water temperature range, the share of the region that is the right water (so K scales with water area), a
+        /// spot deep or shallow enough for the type, and the game's patchy distribution of types.
+        /// </summary>
+        double SuitWater(Region r)
+        {
+            double share = r.WaterShare(Water);
+            if (share <= 0 || !r.Spots.Exists(s => s.Is(Water) && s.BottomRel <= MaxY + 0.03 && s.TopRel >= MinY - 0.05)) return 0;
+            return Fuzzy(r.Temp, MinTemp, MaxTemp, 4) * share * Patch(r.RX, r.RZ);
+        }
+
+        /// <summary>0.15..1 smooth noise over ~4x4 regions: where this type is common and where it is scarce.</summary>
+        public double Patch(int rx, int rz)
+        {
+            if (PatchSeed == 0) return 1;
+            double fx = rx / 4.0, fz = rz / 4.0;
+            int x0 = (int)Math.Floor(fx), z0 = (int)Math.Floor(fz);
+            double tx = fx - x0, tz = fz - z0;
+            tx = tx * tx * (3 - 2 * tx); tz = tz * tz * (3 - 2 * tz);
+            double a = Hash(x0, z0), b = Hash(x0 + 1, z0), c = Hash(x0, z0 + 1), d = Hash(x0 + 1, z0 + 1);
+            double v = (a * (1 - tx) + b * tx) * (1 - tz) + (c * (1 - tx) + d * tx) * tz;
+            return 0.15 + 0.85 * Math.Clamp((v - 0.3) / 0.4, 0, 1);
+        }
+
+        double Hash(int x, int z)
+        {
+            unchecked
+            {
+                uint h = (uint)(x * 374761393 + z * 668265263 + PatchSeed * 1274126177);
+                h = (h ^ (h >> 13)) * 1274126177u;
+                return ((h ^ (h >> 16)) & 0xFFFFFF) / (double)0xFFFFFF;
+            }
         }
     }
 }

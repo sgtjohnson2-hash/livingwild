@@ -2,10 +2,12 @@
   "type": "code",
   "modid": "livingwild",
   "name": "Living Wild",
-  "version": "0.1.0",
-  "description": "Wild animals become a living population: herds, packs and dens that live, breed, age, starve, hunt each other, spread and migrate with the seasons, even where no player is. Every vanilla animal follows its real natural history (litters, seasons, group life, diet, range). Off-screen herds are simulated as records and become real animals when their land loads. No population caps: food, cold, predators and room balance the numbers. Server-side; clients don't need it.",
-  "authors": [ "Bill" ],
-  "side": "Server",
+  "version": "0.2.0",
+  "description": "Wild animals and fish become a living population: herds, packs, shoals and dens that live, breed, age, starve, hunt each other, spread and migrate with the seasons, even where no player is. Every vanilla animal and fish follows its real natural history (litters and spawning seasons, group life, diet, range, spawning runs). Off-screen populations are simulated as records and become real animals when their land loads. No population caps: food, cold, predators and room balance the numbers. Adds bear cubs. Server-side; on clients it is optional (gives the cubs cub proportions).",
+  "authors": [
+    "Bill"
+  ],
+  "side": "Universal",
   "requiredOnClient": false,
   "requiredOnServer": true,
   "dependencies": {

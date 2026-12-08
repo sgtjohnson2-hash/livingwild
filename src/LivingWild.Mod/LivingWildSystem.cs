@@ -187,12 +187,37 @@ namespace LivingWild.Mod
             bool water = ba.GetBlock(new BlockPos(x, top, z), BlockLayersAccess.Fluid)?.IsLiquid() == true || ba.GetBlock(new BlockPos(x, top, z))?.IsLiquid() == true;
             double yRel = y > sea ? 1 + (y - sea) / (double)(mapY - sea) : y / (double)sea;
             r.AddSample(tr.WorldGenTemperature, tr.Rainfall, surface.ForestDensity, surface.ShrubDensity, yRel, water);
+            var (kind, wTop, wBottom) = WaterColumn(x, top, z);
+            double Rel(int yy) => yy > sea ? 1 + (yy - sea) / (double)(mapY - sea) : yy / (double)sea;
+            r.AddWater(kind, x + 0.5, z + 0.5, wTop, wBottom, Rel(wTop), Rel(wBottom));
             regionSampled[key] = n + 1;
             if (!r.Seeded && r.Samples >= 4)
             {
                 int made = Eco.Seed(r, today, (sx, sz) => sapi.WorldManager.GetMapChunk((int)Math.Floor(sx / 32), (int)Math.Floor(sz / 32)) is not { } m2 || !IsWater(m2, (int)sx, (int)sz));
                 if (Config.Debug && made > 0) sapi.Logger.Notification("[livingwild] region {0},{1} stocked with {2} herds", rx, rz, made);
             }
+        }
+
+        /// <summary>What water (if any) is at the top of a column: "fresh", "salt", or "reef" (sea over coral), its surface and bed.</summary>
+        (string kind, int top, int bottom) WaterColumn(int x, int top, int z)
+        {
+            var ba = sapi.World.BlockAccessor;
+            var pos = new BlockPos(x, top, z);
+            Block Fluid(int y) { pos.Y = y; var f = ba.GetBlock(pos, BlockLayersAccess.Fluid); if (f?.IsLiquid() == true) return f; var b = ba.GetBlock(pos); return b?.IsLiquid() == true ? b : null; }
+            int y0 = top;
+            var fl = Fluid(y0);
+            if (fl == null) { pos.Y = top; string tp = ba.GetBlock(pos)?.Code?.Path ?? ""; if (tp.Contains("ice")) { y0 = top - 1; fl = Fluid(y0); } }
+            if (fl == null) return (null, 0, 0);
+            string path = fl.Code?.Path ?? "";
+            if (path.StartsWith("lava")) return (null, 0, 0);
+            string kind = path.StartsWith("saltwater") ? "salt" : "fresh";
+            int y = y0;
+            while (y > 1 && y0 - y < 120 && Fluid(y - 1) != null) y--;
+            pos.Y = y - 1;
+            string bed = ba.GetBlock(pos)?.Code?.Path ?? "";
+            if (kind == "salt" && bed.StartsWith("coral")) kind = "reef";
+            else if (kind == "salt") { pos.Y = y; if ((ba.GetBlock(pos)?.Code?.Path ?? "").StartsWith("coral")) kind = "reef"; }
+            return (kind, y0, y);
         }
 
         bool IsWater(IMapChunk mc, int x, int z)
@@ -226,13 +251,36 @@ namespace LivingWild.Mod
         void Publish(bool on)
         {
             var oc = sapi.ObjectCache;
-            if (!on) { oc.Remove("livingwild.find"); oc.Remove("livingwild.near"); oc.Remove("livingwild.dens"); oc.Remove("livingwild.describe"); return; }
+            if (!on) { oc.Remove("livingwild.find"); oc.Remove("livingwild.near"); oc.Remove("livingwild.dens"); oc.Remove("livingwild.describe"); oc.Remove("livingwild.fish"); return; }
             oc["livingwild.find"] = (System.Func<double, double, double, string, double[]>)Find;
             oc["livingwild.near"] = (System.Func<double, double, double, List<object[]>>)((x, z, r) =>
                 Eco.HerdsNear(x, z, r).Select(h => new object[] { h.Sp + "-" + h.Type, h.X, h.Y, h.Z, h.M.Count, h.Id, h.Name }).ToList());
             oc["livingwild.dens"] = (System.Func<double, double, double, List<double[]>>)((x, z, r) =>
                 Eco.HerdsNear(x, z, r).Where(h => h.HasDen && h.DenPlaced).Select(h => new[] { h.DX, h.DY, h.DZ, h.Id }).ToList());
             oc["livingwild.describe"] = (System.Func<long, string>)(id => Eco.Herds.TryGetValue(id, out var h) ? Describe(h) : null);
+            oc["livingwild.fish"] = (System.Func<double, double, double, List<object[]>>)Fishing;
+        }
+
+        /// <summary>
+        /// For fishermen: every shoal within radius, nearest first: {string "fish-{water}-{genus}-{species}", double x, double y,
+        /// double z, int adults, long herdId, string water ("fresh"/"salt"/"reef"), bool spawningRun, double bodyKg}.
+        /// Fry too small to catch are left out of the count. A shoal on its spawning run is the time and place to fish.
+        /// </summary>
+        List<object[]> Fishing(double x, double z, double radius)
+        {
+            double today = sapi.World.Calendar.TotalDays;
+            var list = new List<(double d, object[] row)>();
+            foreach (var h in Eco.HerdsNear(x, z, radius))
+            {
+                var p = Eco.Profile(h);
+                if (p == null || !p.Aquatic) continue;
+                double grown = Eco.Days(p.MaturityDays) * 0.4;
+                int adults = h.M.Count(m => m.AgeDays(today) >= grown);
+                if (adults == 0) continue;
+                double d = (h.X - x) * (h.X - x) + (h.Z - z) * (h.Z - z);
+                list.Add((d, new object[] { h.Sp + "-" + h.Type, h.X, h.Y, h.Z, adults, h.Id, p.Water, h.MigSeason == "spawn", p.BodyKg }));
+            }
+            return list.OrderBy(t => t.d).Select(t => t.row).ToList();
         }
 
         double[] Find(double x, double z, double radius, string glob)

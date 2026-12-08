@@ -1,6 +1,6 @@
 # Living Wild
 
-Server-side Vintage Story 1.22.x mod (modid `livingwild`) that turns animal spawns into a persistent living population.
+Vintage Story 1.22.x mod (modid `livingwild`) that turns animal and fish spawns into a persistent living population. Server-side; optional on clients (it only reshapes the bear cubs there).
 
 Animals are tracked as herds, packs, pairs and loners with individual members (sex, age, condition, pregnancy). They breed in season, raise young, disperse, pair up, migrate, keep dens and nests, hunt and get hunted, starve in hard winters and die of old age. All of it keeps running when no player is near: unloaded herds are simulated abstractly per 256x256 region and get bodies again when their chunks load.
 
@@ -17,11 +17,13 @@ No population caps. Numbers settle through food (season, climate, crowding), pre
 - **Hibernation**: bears den up for winter, raccoons go torpid in deep cold.
 - **Predation**: type III functional response with a prey refuge; kills leave a real carcass when bodied.
 - **Bodies**: the herd record is the truth; bodies are spawned near the herd (never within 40 blocks of a player, never in claims) and follow it. Babies grow into adults through the vanilla grow behaviour and stay in their herd.
+- **Fish**: every vanilla fish lives in shoals in its own water (rivers and lakes, sea, coral reef), spawns in its real season, hatches fry, makes spawning runs (salmon and sturgeon from the sea up rivers; salmon die after spawning), follows warm water (herring, tuna, mahi-mahi), and eats or gets eaten by other fish. Bears fish the salmon runs.
+- **Bear cubs**: a new cub entity for every kind of bear, using the game's own bear model at cub size (cub proportions on clients that have the mod). Cubs follow the sow and grow into vanilla adult bears.
 - **Load**: budgeted per second, reads the shared governor (`holyorder.governor.*` ObjectCache keys) with a local fallback.
 
 ## Species
 
-Every vanilla 1.22.7 wild animal with a spawn entry: wolf, fox, hare, raccoon, bear, hyena, deer (all types incl. caribou, elk, moose), gazelle, goat (incl. muskox, takin), sheep, pig, chicken. Also our `warbeasts` wargs and war boars, and Feverstone's wild horses if those mods are installed. Numbers per species are in [docs/ecology.md](docs/ecology.md).
+Every vanilla 1.22.7 wild animal with a spawn entry: wolf, fox, hare, raccoon, bear, hyena, deer (all types incl. caribou, elk, moose), gazelle, goat (incl. muskox, takin), sheep, pig, chicken, and all 56 fish types (freshwater, saltwater, reef). Also our `warbeasts` wargs and war boars, and Feverstone's wild horses if those mods are installed. Numbers per species are in [docs/ecology.md](docs/ecology.md).
 
 ## Commands (controlserver)
 
@@ -37,6 +39,7 @@ Every vanilla 1.22.7 wild animal with a spawn entry: wolf, fox, hare, raccoon, b
 - `livingwild.near` `(double x, double z, double radius) -> List<object[]> {"sp-type", x, y, z, count, id, name}`.
 - `livingwild.dens` `(double x, double z, double radius) -> List<double[]> {x, y, z, herdId}`.
 - `livingwild.describe` `(long herdId) -> string`.
+- `livingwild.fish` `(double x, double z, double radius) -> List<object[]> {"fish-{water}-{genus}-{species}", x, y, z, adults, herdId, water ("fresh"/"salt"/"reef"), bool onSpawningRun, bodyKg}`, nearest first. For fishermen: a shoal on its spawning run is where and when to fish. `livingwild.find` with a glob like `fish-freshwater-*` also works.
 
 Bodies carry `livingwildHerd` (long) and `livingwildMember` (int) attributes, and EntityAgent.HerdId is the herd id.
 
@@ -46,15 +49,17 @@ Bodies carry `livingwildHerd` (long) and `livingwildMember` (int) attributes, an
 
 ## Known gaps
 
-- Fish and invertebrates are not simulated yet (planned for 0.2).
-- Bears have no cub entity in vanilla, so cubs exist only in the record until they grow.
+- Invertebrates (butterflies, bees) are not simulated.
+- Fish eggs and larvae aren't tracked: fry enter the record a few weeks old, and get a body at ~40% of maturity.
+- Bear cubs have adult proportions on clients without the mod (just small).
+- Sparse fish-eaters (pike, sturgeon) can fade where only a few were stocked.
 - Wolves slowly fade in small simulated worlds (about 20 years offline); vanilla wolf spawns near players re-seed them through adoption. Needs tuning against a real map.
 - Not yet tested in game.
 
 ## Build
 
 ```
-dotnet build src/LivingWild.Mod -c Release   # dist/livingwild_0.1.0.zip
+dotnet build src/LivingWild.Mod -c Release   # dist/livingwild_0.2.0.zip
 dotnet test tests/LivingWild.Tests
 dotnet run --project tools/SimRun -c Release -- 20 1 4 12   # offline census: years predators seed size
 ```
