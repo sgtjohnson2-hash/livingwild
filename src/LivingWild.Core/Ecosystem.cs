@@ -47,6 +47,8 @@ namespace LivingWild.Core
         [JsonIgnore] public Func<double, double, double, double> YearFrac;
         /// <summary>Temperature now in a region; the mod may answer from the game's real climate.</summary>
         [JsonIgnore] public Func<Region, double, double, double> TempNow;
+        /// <summary>The Murmur blight's pull at a spot, 0..1 (1 inside a heart's reach). Null when Murmur isn't installed.</summary>
+        [JsonIgnore] public Func<double, double, double> BlightAt;
 
         readonly Dictionary<long, HashSet<long>> index = new();
         Dictionary<(long, string), double> tally = new();
@@ -203,7 +205,7 @@ namespace LivingWild.Core
                     else if (onLand != null && !onLand(x, z)) continue;
                     var h = AddHerd(sp, type, x, z, today);
                     // Beds, ledges, forms and clan dens are kept all year: known from the start.
-                    if (p.Den is DenKind.Communal or DenKind.Bed or DenKind.Ledge or DenKind.Form) { h.HasDen = true; h.DenPlaced = false; h.DX = x; h.DZ = z; }
+                    if (YearRoundDen(p)) { h.HasDen = true; h.DenPlaced = false; h.DX = x; h.DZ = z; }
                     if (p.Aquatic) { h.BaseX = x; h.BaseZ = z; h.Y = wy; }
                     Populate(h, p, today);
                     want -= h.M.Count;
@@ -212,6 +214,8 @@ namespace LivingWild.Core
             }
             return made;
         }
+
+        static bool YearRoundDen(SpeciesProfile p) => p.Den is DenKind.Communal or DenKind.Bed or DenKind.Ledge or DenKind.Form or DenKind.Roost;
 
         /// <summary>Fills a new herd with a natural group for its species. Returns how many adults it got.</summary>
         public int Populate(Herd h, SpeciesProfile p, double today)
@@ -269,7 +273,8 @@ namespace LivingWild.Core
                     int n = Rng.Next(Math.Max(1, p.GroupMin), Math.Max(p.GroupMin + 1, (int)Math.Ceiling(p.GroupMax * 0.7)));
                     for (int i = 0; i < n; i++)
                     {
-                        bool male = bachelors || (p.Social == Social.Clan && Rng.NextDouble() < 0.35) || (p.Social == Social.Herd && i == 0 && Rng.NextDouble() < 0.3);
+                        bool male = bachelors || (p.Social == Social.Clan && Rng.NextDouble() < 0.35) || (p.Social == Social.Herd && i == 0 && Rng.NextDouble() < 0.3)
+                            || (p.Social == Social.Flock && (i == 0 || Rng.NextDouble() < 0.5));
                         h.Add(male, today - adultAge(), cond());
                         adults++;
                     }
@@ -303,6 +308,10 @@ namespace LivingWild.Core
             }
         }
 
+        /// <summary>Who competes with whom: one count per species, except birds and bats, whose kinds live on different food in
+        /// different places in the same land (a hedge holds sparrows, robins and tits side by side).</summary>
+        static string TallyKey(Herd h, SpeciesProfile p) => p.Flies ? h.Sp + "/" + h.Type : h.Sp;
+
         void Tally(double day)
         {
             if (tallyDay == Math.Floor(day)) return;
@@ -315,42 +324,43 @@ namespace LivingWild.Core
                 double adults = 0;
                 // Young eat less; fish fry hardly anything next to an adult.
                 double youngW = p.Aquatic ? 0.03 : 0.4;
-                foreach (var m in h.M) adults += m.AgeDays(day) >= Days(p.MaturityDays) * 0.5 ? 1 : youngW;
-                var key = (RegionKey(h.X, h.Z), h.Sp);
+                foreach (var m in h.M) if (!m.Taken) adults += m.AgeDays(day) >= Days(p.MaturityDays) * 0.5 ? 1 : youngW;
+                var key = (RegionKey(h.X, h.Z), TallyKey(h, p));
                 t[key] = (t.TryGetValue(key, out var v) ? v : 0) + adults;
             }
             tally = t;
         }
 
-        double Crowd(Herd h, SpeciesProfile p, Region r, double day)
+        double Crowd(Herd h, SpeciesProfile p, Region r, double day, bool regional = false)
         {
-            if (!p.Aquatic && (p.Predator || p.Social is Social.Pack or Social.Pair or Social.Clan))
+            if (!regional && !p.Aquatic && (p.Predator || p.Social is Social.Pack or Social.Pair or Social.Clan))
             {
                 // Territorial: how many of its kind share its home range, against what that much land would hold.
                 double share = 0;
                 double grown = Days(p.MaturityDays) * 0.5;
                 foreach (var o in HerdsNear(h.X, h.Z, p.HomeRange))
-                    if (o.Sp == h.Sp) foreach (var m in o.M) share += m.AgeDays(day) >= grown ? 1 : 0.3;
+                    // This year's chicks don't hold territories yet.
+                    if (o.Sp == h.Sp && (!p.Flies || o.Type == h.Type)) foreach (var m in o.M) share += m.AgeDays(day) >= grown ? 1 : p.Flies ? 0 : 0.3;
                 double chunks = Math.PI * p.HomeRange * p.HomeRange / (S.ChunkSize * (double)S.ChunkSize);
-                double kr = Math.Max(1, p.DensityPerChunk * chunks * Math.Max(0.2, Suit(h.Sp, h.Type, r)) * S.Abundance);
+                double kr = Math.Max(Math.Max(1, p.GroupMin), p.DensityPerChunk * chunks * Math.Max(0.2, Suit(h.Sp, h.Type, r)) * S.Abundance);
                 return share / kr;
             }
             Tally(day);
-            if (p.Aquatic && p.Predator && r != null)
+            if ((p.Aquatic && p.Predator || p.Flies && p.Social is Social.Flock or Social.Harem) && r != null)
             {
-                // Fish-eaters are few and roam: count them over the surrounding 3x3 regions so one spawning gathering
-                // doesn't read as a crowd.
+                // Fish-eaters are few and roam, and bird flocks feed over miles: count them over the surrounding 3x3 regions
+                // so one spawning gathering or one big winter flock doesn't read as a crowd.
                 double nn = 0, kk = 0;
                 for (int dx = -1; dx <= 1; dx++)
                     for (int dz = -1; dz <= 1; dz++)
                     {
                         if (!Regions.TryGetValue(RegionKey(r.RX + dx, r.RZ + dz), out var rr) || rr.Samples == 0) continue;
-                        nn += tally.TryGetValue((RegionKey(rr.RX, rr.RZ), h.Sp), out var vv) ? vv : 0;
+                        nn += tally.TryGetValue((RegionKey(rr.RX, rr.RZ), TallyKey(h, p)), out var vv) ? vv : 0;
                         kk += Capacity(p, h.Type, rr);
                     }
                 return Math.Max(nn, 1) / Math.Max(0.4, kk);
             }
-            double n = tally.TryGetValue((RegionKey(h.X, h.Z), h.Sp), out var v) ? v : h.M.Count;
+            double n = tally.TryGetValue((RegionKey(h.X, h.Z), TallyKey(h, p)), out var v) ? v : h.M.Count;
             double k = Math.Max(0.4, Capacity(p, h.Type, r));
             return n / k;
         }
@@ -369,7 +379,18 @@ namespace LivingWild.Core
             double cold = Math.Min(0, (hab?.MinTemp ?? 0) + 5);
             double growth = Math.Clamp((tempNow - cold) / 12.0, 0, 1);
             double rain = Math.Clamp(0.35 + (r?.Rain ?? 0.5) * 1.1, 0.35, 1.1);
-            double floor = p.Diet switch { "browser" => 0.42, "omnivore" => 0.5, "grazer" => 0.3, "granivore" => 0.3, _ => 0.35 };
+            if (p.Diet == "insectivore")
+            {
+                // Flying insects need warmth: plenty from about 12 C, next to nothing at freezing. This is what sends swallows
+                // south and bats to sleep.
+                double bugs = Math.Clamp((tempNow - 2) / 12.0, 0, 1);
+                return Math.Max(0.12, bugs) * Math.Clamp(0.6 + (r?.Rain ?? 0.5) * 0.6, 0.6, 1.1);
+            }
+            // Owls and hawks live mostly on voles and mice, vultures on carrion, and herons, terns and puffins on sticklebacks, sand
+            // eels, frogs and shrimp: food the game doesn't have as animals. Their kills of game animals come on top.
+            double floor = p.Diet switch { "browser" => 0.42, "omnivore" => 0.5, "grazer" => 0.3, "granivore" => 0.3, "raptor" => 0.45, "scavenger" => 0.5, "fisher" => 0.5, _ => 0.35 };
+            // Birds range over miles for winter seeds, berries and their own caches (jays bury thousands of acorns).
+            if (p.Flies) floor += 0.12;
             return Math.Max(floor, growth) * rain;
         }
 
@@ -382,6 +403,62 @@ namespace LivingWild.Core
             double temp = TempNow(r, yf, day);
             double dpy = S.DaysPerYear;
             bool active = h.AnyActive;
+
+            // Long-distance migrants: gone from the land from autumn to spring. Away they only age and face the journey.
+            if (p.Migration == Migration.Away && p.AwayFrom != p.AwayTo)
+            {
+                bool awaySeason = SpeciesProfile.InWindow(yf, p.AwayFrom, p.AwayTo);
+                // Late broods hold the parents back a little; by a month into the season everyone goes.
+                bool late = SpeciesProfile.InWindow(yf, p.AwayFrom + 0.08, p.AwayTo);
+                bool chicks = h.M.Any(m => m.AgeDays(day) < Days(p.WeaningDays) || m.DueDay > 0);
+                if (h.Mode != "away" && awaySeason && !active && (!chicks || late))
+                {
+                    h.Mode = "away"; h.HasTarget = false; h.HasDen = false;
+                    foreach (var m in h.M) m.DueDay = -1;
+                    h.Note(day, "flew off to its wintering grounds");
+                }
+                else if (h.Mode == "away" && !awaySeason)
+                {
+                    h.Mode = "roam"; h.MigSeason = null;
+                    h.Note(day, "came back from its wintering grounds");
+                }
+                if (h.Mode == "away")
+                {
+                    var gone = new List<Member>();
+                    double lifeA = p.LifespanYears * dpy;
+                    foreach (var m in h.M)
+                    {
+                        double age = m.AgeDays(day);
+                        double hz = -Math.Log(Math.Clamp(age < dpy ? p.JuvenileSurvival : p.AdultSurvival, 0.01, 0.999)) / dpy;
+                        if (age > lifeA * 0.7) hz *= Math.Exp((age - lifeA * 0.7) / (lifeA * 0.1));
+                        if (Rng.NextDouble() < 1 - Math.Exp(-hz * dt)) gone.Add(m);
+                        m.Cond = Math.Clamp(m.Cond + (0.7 - m.Cond) * 0.05 * dt, 0, 1);
+                    }
+                    foreach (var m in gone) Kill(h, m, "never came back from the south", null, day);
+                    if (h.M.Count == 0) RemoveHerd(h);
+                    return;
+                }
+            }
+
+            // The Murmur blight: animals in its reach take it in, and pass it to each other.
+            double blight = BlightAt?.Invoke(h.X, h.Z) ?? 0;
+            int sick = 0;
+            foreach (var m in h.M) if (m.Blight > 0.3) sick++;
+            if (blight > 0 || sick > 0 || h.M.Any(m => m.Blight > 0))
+            {
+                double spread = h.M.Count > 1 ? (double)sick / h.M.Count : 0;
+                foreach (var m in h.M)
+                {
+                    if (m.Active || m.Taken) continue;
+                    double gain = (0.15 * blight + 0.06 * spread) * dt;
+                    m.Blight = gain > 0 ? Math.Min(1, m.Blight + gain) : Math.Max(0, m.Blight - 0.02 * dt);
+                    if (m.Blight >= 0.99)
+                    {
+                        m.Taken = true; m.DueDay = -1; m.Breeder = false;
+                        h.Note(day, (m.Male ? "a male" : "a female") + " was taken by the blight");
+                    }
+                }
+            }
 
             // Hibernation and denning.
             bool inDenSeason = p.InDenWindow(yf);
@@ -396,7 +473,9 @@ namespace LivingWild.Core
                 bool pregnantDenner = h.M.Any(m => m.DueDay > 0 && m.DueDay - day < Days(30));
                 h.Mode = p.Den != DenKind.None && inDenSeason && (youngInDen || pregnantDenner || p.Den is DenKind.Communal) ? "den" : h.MigSeason != null && h.HasTarget ? "migrate" : "roam";
             }
-            if (p.Den != DenKind.None && !h.HasDen && (h.Mode is "den" or "hibernate" || p.Den is DenKind.Communal or DenKind.Bed or DenKind.Ledge or DenKind.Form))
+            // A nest is built fresh each season.
+            if (p.LaysEggs && h.HasDen && h.Mode != "den" && !inDenSeason && !YearRoundDen(p)) h.HasDen = false;
+            if (p.Den != DenKind.None && !h.HasDen && (h.Mode is "den" or "hibernate" || YearRoundDen(p)))
             {
                 h.HasDen = true; h.DenPlaced = false; h.DX = h.X; h.DZ = h.Z; h.DY = h.Y;
             }
@@ -443,6 +522,7 @@ namespace LivingWild.Core
                     }
                     if (!m.Male && h.M.Any(x => x.Mother == m.Id && x.AgeDays(day) < weanD)) need += 0.15;
                     if (m.DueDay > 0) need += 0.08;
+                    if (m.Blight > 0.3) need += 0.2 * m.Blight;
                     // Not everyone eats alike: prime adults push the yearlings aside, and some are simply better foragers.
                     double share = (age < matureD ? 0.88 : 1.0) * (0.92 + 0.16 * ((m.Id * 7919 + (int)(h.Id % 1000)) % 101) / 100.0);
                     double gain = young && mother != null ? (mother.Cond - 0.3) * 0.8 + 0.4 : (age < matureD ? youngIntake : intake) * share;
@@ -450,7 +530,7 @@ namespace LivingWild.Core
                 }
 
                 // Death from age, hunger, cold, being orphaned. Bodies the game is simulating right now are left to the game.
-                if (m.Active) continue;
+                if (m.Active || m.Taken) continue;
                 double surv = age < dpy ? p.JuvenileSurvival : p.AdultSurvival;
                 double hz = -Math.Log(Math.Clamp(surv, 0.01, 0.999)) / dpy;
                 // Senescence; salmon don't age out before their one spawning, they die of it.
@@ -485,7 +565,7 @@ namespace LivingWild.Core
             var spent = new List<Member>();
             foreach (var f in h.M.ToList())
             {
-                if (f.Male) continue;
+                if (f.Male || f.Taken) continue;
                 if (f.BirthYear != year) { f.BirthYear = year; f.BirthsThisYear = 0; }
                 if (f.DueDay > 0 && day >= f.DueDay)
                 {
@@ -518,7 +598,7 @@ namespace LivingWild.Core
             }
             foreach (var (mother, young) in born)
             {
-                string what = p.Aquatic ? young.Count + " fry hatched" : young.Count == 1 ? "a young one born" : young.Count + " young born";
+                string what = p.Aquatic ? young.Count + " fry hatched" : p.LaysEggs ? (young.Count == 1 ? "a chick hatched" : young.Count + " chicks hatched") : young.Count == 1 ? "a young one born" : young.Count + " young born";
                 h.Note(day, what);
                 Events.Born(h, mother, young);
             }
@@ -534,7 +614,7 @@ namespace LivingWild.Core
 
         bool MaleAvailable(Herd h, SpeciesProfile p, double day, double matureD)
         {
-            if (h.M.Any(m => m.Male && m.AgeDays(day) >= matureD && (p.Social != Social.Pack || m.Breeder))) return true;
+            if (h.M.Any(m => m.Male && !m.Taken && m.AgeDays(day) >= matureD && (p.Social != Social.Pack || m.Breeder))) return true;
             if (p.Social is Social.Pack or Social.Pair) return false;
             // Fish shoals and lone fish gather on spawning grounds from far around.
             double range = p.Aquatic ? Math.Max(700, p.HomeRange * 4) : Math.Max(400, p.HomeRange * 2.5);
@@ -562,6 +642,16 @@ namespace LivingWild.Core
             foreach (var c in h.M) if (c.Mother == m.Id) c.Mother = 0;
         }
 
+        /// <summary>A body the blight has risen in: it leaves its group (and the record) but its body stays in the world, infested.</summary>
+        public void TakeByBlight(Herd h, Member m, double day)
+        {
+            if (!h.M.Remove(m)) return;
+            h.TakenByBlight++;
+            h.Note(day, (m.Male ? "a male" : "a female") + " rose as a blighted thing");
+            Events.Died(h, m, "rose as a blighted thing", null);
+            foreach (var c in h.M) if (c.Mother == m.Id) c.Mother = 0;
+        }
+
         public string Label(Herd h) => (Profiles.TryGetValue(h.Sp, out var p) ? p.Name : h.Sp).ToLowerInvariant() + (string.IsNullOrEmpty(h.Type) ? "" : " (" + h.Type + ")");
 
         // ---------------- hunting ----------------
@@ -582,25 +672,29 @@ namespace LivingWild.Core
             double E = 0;
             foreach (var o in HerdsNear(h.X, h.Z, range))
             {
-                if (o.Id == h.Id || o.Mode == "hibernate") continue;
+                if (o.Id == h.Id || o.Mode is "hibernate" or "away") continue;
                 PreyPref pref = null;
                 foreach (var pp in p.Prey) if (Matches(pp.Prey, o) && (pref == null || pp.Prey.Length > pref.Prey.Length)) pref = pp;
                 if (pref == null) continue;
                 var op = Profile(o);
                 if (op == null) continue;
                 // Bears fish the salmon runs; out in open water fish are beyond them.
-                if (op.Aquatic && !p.Aquatic && o.MigSeason != "spawn") continue;
+                // Ospreys, herons, cormorants and the like fish for a living.
+                if (op.Aquatic && !p.Aquatic && o.MigSeason != "spawn" && !(p.Flies && p.Diet is "piscivore" or "fisher")) continue;
                 double dist = Math.Sqrt((o.X - h.X) * (o.X - h.X) + (o.Z - h.Z) * (o.Z - h.Z));
                 double near = 1 - 0.6 * dist / range;
                 // Big, healthy herds defend themselves (muskox rings, moose); stragglers, the young and old go first.
                 double groupDefence = o.M.Count >= 6 ? 0.7 : 1;
                 // Thin prey is hard to find: below what the land holds it hides in the best cover (a refuge).
-                double oc = Crowd(o, op, RegionAt(o.X, o.Z), day);
+                // Measured over the land, not the territory: a pair always fills its own territory however few pairs are left.
+                double oc = Crowd(o, op, RegionAt(o.X, o.Z), day, regional: true);
                 double thin = Math.Clamp(op.Aquatic ? Math.Pow(oc, 1.5) : oc, 0.05, 1.3);
                 groupDefence *= thin;
+                // A bird reaches only the shallows and the top of the water; most fish are out of its reach most of the time.
+                if (op.Aquatic && !p.Aquatic && o.MigSeason != "spawn") groupDefence *= 0.3;
                 foreach (var m in o.M)
                 {
-                    if (m.Active) continue;
+                    if (m.Active || m.Taken) continue;
                     double age = m.AgeDays(day);
                     bool young = age < Days(op.MaturityDays) * 0.5;
                     if (pref.YoungOnly && !young) continue;
@@ -641,6 +735,8 @@ namespace LivingWild.Core
                     h.Kills++;
                     h.LastKill = day;
                     kills++;
+                    // Eating a blighted animal passes the blight on.
+                    if (m.Blight > 0.2 && hunters.Count > 0) { var hm = hunters[Rng.Next(hunters.Count)]; hm.Blight = Math.Min(0.98, hm.Blight + 0.25 * m.Blight); }
                     Kill(herd, m, "killed", h, day);
                     if (herd.M.Count == 0) RemoveHerd(herd);
                     break;
@@ -667,7 +763,7 @@ namespace LivingWild.Core
                     Social.Clan => sexLeaves && m.Male,
                     Social.Harem => sexLeaves && m.Male && h.M.Count(x => x.Male) > 1,
                     Social.Herd => sexLeaves && m.Male && h.M.Any(x => !x.Male),
-                    Social.Shoal => false,
+                    Social.Shoal or Social.Flock => false,
                     _ => m.Mother != 0 || h.M.Count > 1 && sexLeaves,
                 };
                 if (!mustGo) continue;
@@ -705,7 +801,7 @@ namespace LivingWild.Core
                 double k = Capacity(p, h.Type, r);
                 if (k <= 0.05) continue;
                 Tally(h.LastDay);
-                double n = tally.TryGetValue((RegionKey(x, z), h.Sp), out var v) ? v : 0;
+                double n = tally.TryGetValue((RegionKey(x, z), TallyKey(h, p)), out var v) ? v : 0;
                 double score = Suit(h.Sp, h.Type, r) * (1 - Math.Min(1, n / Math.Max(0.4, k))) + Rng.NextDouble() * 0.15;
                 if (score > bestScore) { bestScore = score; bx = x; bz = z; }
             }
@@ -760,10 +856,18 @@ namespace LivingWild.Core
             }
             // Groups that have grown too big split along family lines and the new group moves off.
             int cap = (int)(p.GroupMax * (p.WinterAggregates && winter ? 2.5 : 1.5));
-            if (h.M.Count > Math.Max(3, cap) && !h.AnyActive && p.Social is not Social.Solitary)
+            // Pairs never split: their young leave on their own when grown (Disperse); splitting took nestlings from their parents.
+            if (h.M.Count > Math.Max(3, cap) && !h.AnyActive && p.Social is not (Social.Solitary or Social.Pair))
             {
                 var split = new List<Member>();
                 if (p.Social == Social.Shoal) split.AddRange(h.M.Where(m => !m.Active).OrderBy(_ => Rng.Next()).Take(h.M.Count / 2));
+                else if (p.Social == Social.Flock)
+                    foreach (var a in h.M.Where(m => !m.Active && m.Mother == 0).OrderBy(_ => Rng.Next()))
+                    {
+                        if (split.Count >= h.M.Count / 2) break;
+                        split.Add(a);
+                        split.AddRange(h.M.Where(c => c.Mother == a.Id && !c.Active));
+                    }
                 else foreach (var f in h.M.Where(m => !m.Male && !m.Breeder).OrderBy(_ => Rng.Next()))
                 {
                     if (split.Count >= h.M.Count / 2) break;

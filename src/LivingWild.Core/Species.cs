@@ -20,6 +20,9 @@ namespace LivingWild.Core
         Harem,
         /// <summary>A shoal of fish: no lasting bonds, no parental care, fry left to fend for themselves.</summary>
         Shoal,
+        /// <summary>Birds and bats: a flock that holds together most of the year; in the breeding season pairs nest (alone or in a
+        /// colony) and the young join the flock when they fledge. Flocks split when they grow big; no one is driven out.</summary>
+        Flock,
     }
 
     public enum Migration
@@ -35,6 +38,9 @@ namespace LivingWild.Core
         FollowPrey,
         /// <summary>Fish that travel to spawning grounds in season: upstream in rivers, or from the sea into fresh water (salmon, sturgeon).</summary>
         Spawning,
+        /// <summary>Long-distance migrants (swallows, warblers, storks, most ducks and geese of the north): they leave the land in
+        /// autumn for wintering grounds beyond the known world and come back in spring. Away, they are only a record.</summary>
+        Away,
     }
 
     public enum DenKind
@@ -58,6 +64,12 @@ namespace LivingWild.Core
         Form,
         /// <summary>A communal den with several entrances (hyenas, warthogs).</summary>
         Communal,
+        /// <summary>A cup of twigs high in a tree crown (songbirds, crows, doves, hawks, eagles, herons).</summary>
+        TreeNest,
+        /// <summary>A crowded nesting colony on cliffs or open shore (gulls, terns, puffins, gannets, cormorants).</summary>
+        Colony,
+        /// <summary>A roost in a cave or deep overhang (bats; owls take a tree hollow if there is no cave). Used all year.</summary>
+        Roost,
     }
 
     public enum Activity { Diurnal, Nocturnal, Crepuscular, Cathemeral }
@@ -151,6 +163,15 @@ namespace LivingWild.Core
         public bool Semelparous;
         public bool Aquatic => Water != null;
 
+        /// <summary>Birds and bats: has wings, gets the flight behaviour, lays eggs (birds) in a nest.</summary>
+        public bool Flies;
+        /// <summary>Lays eggs: GestationDays is laying plus incubation, LitterMin/Max the clutch, WeaningDays the time to fledging.</summary>
+        public bool LaysEggs;
+        /// <summary>Migration.Away: year fractions when the flock leaves and when it is back.</summary>
+        public double AwayFrom, AwayTo;
+        /// <summary>Waterbirds: lives by "fresh" water, the "salt" sea, or "any" water. Land with none of it doesn't suit.</summary>
+        public string NearWater;
+
         /// <summary>Per-type changes (moose is a deer type but solitary, caribou migrate...).</summary>
         public Dictionary<string, TypeOverride> ByType = new();
 
@@ -206,8 +227,9 @@ namespace LivingWild.Core
         public double? MigrationRange;
         public DenKind? Den;
         public double? DenFrom, DenTo;
-        public bool? Hibernates, WinterAggregates, WaitsForYoung, Anadromous, Semelparous;
-        public double? DailyMeatKg, MaxKillsPerDay;
+        public bool? Hibernates, WinterAggregates, WaitsForYoung, Anadromous, Semelparous, Predator;
+        public string NearWater;
+        public double? DailyMeatKg, MaxKillsPerDay, AwayFrom, AwayTo;
         public List<PreyPref> Prey;
         public Activity? Activity;
 
@@ -245,6 +267,10 @@ namespace LivingWild.Core
             if (MaxKillsPerDay != null) p.MaxKillsPerDay = MaxKillsPerDay.Value;
             if (Prey != null) p.Prey = Prey;
             if (Activity != null) p.Activity = Activity.Value;
+            if (AwayFrom != null) p.AwayFrom = AwayFrom.Value;
+            if (Predator != null) p.Predator = Predator.Value;
+            if (NearWater != null) p.NearWater = NearWater;
+            if (AwayTo != null) p.AwayTo = AwayTo.Value;
         }
     }
 }

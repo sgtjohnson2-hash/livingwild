@@ -48,7 +48,7 @@ namespace LivingWild.Core
                 LitterMin = 3, LitterMax = 7, WeaningDays = 60, MaturityDays = 300, LifespanYears = 6, AdultSurvival = 0.72, JuvenileSurvival = 0.5,
                 Den = DenKind.Burrow, DenFrom = M(3), DenTo = M(7), Activity = Activity.Nocturnal,
                 DailyMeatKg = 0.15, MaxKillsPerDay = 0.3, Disperses = "both", DispersalDays = 180, DispersalRange = 450,
-                Prey = new() { new("hare", 3), new("chicken", 2), new("raccoon", 0.2, true), new("sheep", 0.1, true), new("goat", 0.1, true) },
+                Prey = new() { new("hare", 3), new("chicken", 2), new("raccoon", 0.2, true), new("sheep", 0.1, true), new("goat", 0.1, true), new("gamebird", 2), new("duck", 1), new("goose", 0.4, true), new("songbird", 0.3, true), new("seabird", 0.3, true) },
                 ByType = new()
                 {
                     ["arctic"] = new TypeOverride { BreedFrom = M(3), BreedTo = M(4.5), LitterMin = 4, LitterMax = 10, DenFrom = M(5), DenTo = M(8.5), Migration = Migration.Nomadic, MigrationRange = 600, Activity = Core.Activity.Cathemeral },
@@ -270,6 +270,7 @@ namespace LivingWild.Core
             });
 
             list.AddRange(Fish.Defaults());
+            list.AddRange(Birds.Defaults());
             return list;
         }
     }

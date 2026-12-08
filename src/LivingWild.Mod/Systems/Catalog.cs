@@ -81,7 +81,7 @@ namespace LivingWild.Mod.Systems
                         }
 
                     // Habitat from the game's own spawn conditions (adult male first, then any adult of the type).
-                    var hab = new Habitat { Water = p.Water };
+                    var hab = new Habitat { Water = p.Water, NearWater = tp.NearWater };
                     var et = new[] { Fill(p.AdultCode, type, true, tp), Fill(p.AdultCode, type, false, tp) }.Select(c => all.TryGetValue(c, out var e) ? e : null).FirstOrDefault(e => e?.Server?.SpawnConditions != null);
                     var sc = et?.Server?.SpawnConditions;
                     ClimateSpawnCondition cc = (ClimateSpawnCondition)sc?.Runtime ?? (ClimateSpawnCondition)sc?.Worldgen ?? sc?.Climate;

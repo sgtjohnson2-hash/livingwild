@@ -28,6 +28,10 @@ namespace LivingWild.Core
         public int Serial;
         /// <summary>Where the body was last seen.</summary>
         public double BX, BY, BZ;
+        /// <summary>The Murmur blight in this animal, 0..1 (mirrors the body's murmur:infection while it has one).</summary>
+        public double Blight;
+        /// <summary>Fully taken by the blight on paper: it rises as an infested version of itself as soon as it gets a body.</summary>
+        public bool Taken;
         /// <summary>Set by the mod each tick: the body is loaded and being simulated by the game (a player or a keeper is near).</summary>
         [JsonIgnore] public bool Active;
         [JsonIgnore] public bool Loaded;
@@ -62,7 +66,10 @@ namespace LivingWild.Core
         public int NextId = 1;
         public List<Member> M = new();
         public List<string> Log = new();
-        public int Kills, Born, Lost;
+        public int Kills, Born, Lost, TakenByBlight;
+        /// <summary>Nest block placed for this season's eggs (birds), 0 = none.</summary>
+        public int NX, NY, NZ;
+        public bool NestPlaced;
 
         public Member Add(bool male, double born, double cond)
         {
@@ -140,6 +147,8 @@ namespace LivingWild.Core
         public bool Aquatic => Water != null;
         /// <summary>Fish: which water ("fresh", "salt", "reef").</summary>
         public string Water;
+        /// <summary>Waterbirds: "fresh", "salt" or "any" water must be in the region.</summary>
+        public string NearWater;
         /// <summary>Non-zero: the game spreads this type in patches (randomMapCodePool); same seed, same patches.</summary>
         public int PatchSeed;
 
@@ -161,6 +170,12 @@ namespace LivingWild.Core
                 * Fuzzy(r.Shrub, MinShrubs, MaxShrubs, 0.2)
                 * Fuzzy(Math.Max(r.Forest, r.Shrub), MinForestOrShrubs, 2, 0.2)
                 * Fuzzy(r.YRel, MinY, MaxY, 0.12);
+            if (NearWater != null)
+            {
+                // Ducks, geese, herons and seabirds want water in the land: a little is enough, more is better.
+                double w = NearWater == "fresh" ? r.Fresh : NearWater == "salt" ? r.Salt : Math.Max(r.Water, r.Fresh + r.Salt);
+                return s * Math.Clamp(w * 5, 0, 1);
+            }
             return s * (1 - 0.95 * Math.Clamp((r.Water - 0.3) / 0.6, 0, 1));
         }
     
