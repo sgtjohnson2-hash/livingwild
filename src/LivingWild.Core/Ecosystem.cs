@@ -202,6 +202,8 @@ namespace LivingWild.Core
                     if (p.Aquatic) { var w = spots[Rng.Next(spots.Count)]; x = w.X; z = w.Z; wy = w.TopY; }
                     else if (onLand != null && !onLand(x, z)) continue;
                     var h = AddHerd(sp, type, x, z, today);
+                    // Beds, ledges, forms and clan dens are kept all year: known from the start.
+                    if (p.Den is DenKind.Communal or DenKind.Bed or DenKind.Ledge or DenKind.Form) { h.HasDen = true; h.DenPlaced = false; h.DX = x; h.DZ = z; }
                     if (p.Aquatic) { h.BaseX = x; h.BaseZ = z; h.Y = wy; }
                     Populate(h, p, today);
                     want -= h.M.Count;

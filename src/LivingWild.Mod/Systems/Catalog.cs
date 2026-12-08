@@ -93,6 +93,9 @@ namespace LivingWild.Mod.Systems
                         // The game spreads fish types in patches (randomMapCodePool); a stable seed per type gives the same.
                         if (cc.RandomMapCodePool != null && cc.RandomMapCodePool.Length > 0) hab.PatchSeed = StableHash(p.Key + "-" + type) | 1;
                     }
+                    // A type the game never spawns in the wild (no spawn conditions) isn't stocked anywhere; its animals are
+                    // still adopted if something else puts them in the world.
+                    if (cc == null) hab.MinTemp = hab.MaxTemp = 999;
                     var wg = sc?.Worldgen;
                     if (wg?.TriesPerChunk != null) hab.WorldgenPerChunk = wg.TriesPerChunk.avg * Math.Max(1, wg.GroupSize?.avg ?? 1);
                     eco.Habitats[p.Key + "/" + type] = hab;
@@ -107,7 +110,7 @@ namespace LivingWild.Mod.Systems
                         if (grow != null) days = grow["hoursToGrow"].AsFloat(336) / Math.Max(1, sapi.World.Calendar.HoursPerDay);
                     }
                     babyDays[p.Key + "/" + type] = days;
-                    Report.Add($"{p.Key}-{type} ({(cc == null ? "no spawn climate, using defaults" : $"{cc.MinTemp:0}..{cc.MaxTemp:0}C")}, baby body {days:0.#} d)");
+                    Report.Add($"{p.Key}-{type} ({(cc == null ? "no wild spawn: not stocked, only adopted" : $"{cc.MinTemp:0}..{cc.MaxTemp:0}C")}, baby body {days:0.#} d)");
                 }
             }
             // Habitats of species no longer installed are dropped so nothing seeds them.
