@@ -102,6 +102,11 @@ class Model:
         return j
 
     def shape_json(self, animations):
+        # a keyframe naming an element the shape lacks crashes VS at load (Shape.FreeRAMServer NRE)
+        names = {e.name for e in self.all()}
+        for a in animations:
+            for kf in a["keyframes"]:
+                kf["elements"] = {k: v for k, v in kf["elements"].items() if k in names}
         return {
             "textureWidth": self.tw, "textureHeight": self.th,
             "textureSizes": {k: [self.tw, self.th] for k in self.textures},

@@ -377,20 +377,21 @@ def entity(plan, kinds, days_to_fledge):
     for k, v in kinds.items():
         tex[f"*-{k}-*-female"] = {"base": f"{D}:entity/bird/{plan}/{k}" + ("-female" if v["f"] else "")}
         tex[f"*-{k}-*"] = {"base": f"{D}:entity/bird/{plan}/{k}"}
-    tex_chick = {f"*-{k}-chick-*": {"base": f"{D}:entity/bird/{plan}/{k}-chick"} for k in kinds}
+    young = "pup" if bat else "chick"
+    tex_chick = {f"*-{k}-{young}-*": {"base": f"{D}:entity/bird/{plan}/{k}-chick"} for k in kinds}
     texture_by_type = {**tex_chick, **tex}
     size_by_type, hit_by_type, drops_by_type, health_by_type, climate_by_type = {}, {}, {}, {}, {}
     for k, v in kinds.items():
         s = v["size"]
-        size_by_type[f"*-{k}-chick-*"] = round(s * 0.55, 3)
+        size_by_type[f"*-{k}-{young}-*"] = round(s * 0.55, 3)
         size_by_type[f"*-{k}-*"] = s
-        hit_by_type[f"*-{k}-chick-*"] = {"x": round(hx * s * 0.55, 3), "y": round(hy * s * 0.55, 3)}
+        hit_by_type[f"*-{k}-{young}-*"] = {"x": round(hx * s * 0.55, 3), "y": round(hy * s * 0.55, 3)}
         hit_by_type[f"*-{k}-*"] = {"x": round(hx * s, 3), "y": round(hy * s, 3)}
         d = drops(plan, s)
-        drops_by_type[f"*-{k}-chick-*"] = [dict(x, quantity={"avg": max(0.25, x["quantity"]["avg"] * 0.3), "var": 0}) for x in d][:1]
+        drops_by_type[f"*-{k}-{young}-*"] = [dict(x, quantity={"avg": max(0.25, x["quantity"]["avg"] * 0.3), "var": 0}) for x in d][:1]
         drops_by_type[f"*-{k}-*"] = d
         hp = round(max(1, min(20, 1.5 + KG[plan] * s ** 3 * 3)), 1)
-        health_by_type[f"*-{k}-chick-*"] = max(1, round(hp * 0.4, 1))
+        health_by_type[f"*-{k}-{young}-*"] = max(1, round(hp * 0.4, 1))
         health_by_type[f"*-{k}-*"] = hp
         climate_by_type[f"*-{k}-adult-*"] = {"climate": v["climate"]}
     flee = ["player", "wolf-*", "fox-*", "hyena-*", "bear-*", "livingwild:raptor-*", "livingwild:owl-*"]

@@ -35,7 +35,7 @@
  ],
  "weight": 2,
  "hitboxSizeByType": {
-  "*-pipistrelle-chick-*": {
+  "*-pipistrelle-pup-*": {
    "x": 0.132,
    "y": 0.132
   },
@@ -43,7 +43,7 @@
    "x": 0.24,
    "y": 0.24
   },
-  "*-noctule-chick-*": {
+  "*-noctule-pup-*": {
    "x": 0.182,
    "y": 0.182
   },
@@ -51,7 +51,7 @@
    "x": 0.33,
    "y": 0.33
   },
-  "*-horseshoe-chick-*": {
+  "*-horseshoe-pup-*": {
    "x": 0.157,
    "y": 0.157
   },
@@ -59,7 +59,7 @@
    "x": 0.285,
    "y": 0.285
   },
-  "*-longeared-chick-*": {
+  "*-longeared-pup-*": {
    "x": 0.14,
    "y": 0.14
   },
@@ -67,7 +67,7 @@
    "x": 0.255,
    "y": 0.255
   },
-  "*-fruitbat-chick-*": {
+  "*-fruitbat-pup-*": {
    "x": 0.363,
    "y": 0.363
   },
@@ -77,7 +77,7 @@
   }
  },
  "deadHitboxSizeByType": {
-  "*-pipistrelle-chick-*": {
+  "*-pipistrelle-pup-*": {
    "x": 0.132,
    "y": 0.066
   },
@@ -85,7 +85,7 @@
    "x": 0.24,
    "y": 0.12
   },
-  "*-noctule-chick-*": {
+  "*-noctule-pup-*": {
    "x": 0.182,
    "y": 0.091
   },
@@ -93,7 +93,7 @@
    "x": 0.33,
    "y": 0.165
   },
-  "*-horseshoe-chick-*": {
+  "*-horseshoe-pup-*": {
    "x": 0.157,
    "y": 0.079
   },
@@ -101,7 +101,7 @@
    "x": 0.285,
    "y": 0.142
   },
-  "*-longeared-chick-*": {
+  "*-longeared-pup-*": {
    "x": 0.14,
    "y": 0.07
   },
@@ -109,7 +109,7 @@
    "x": 0.255,
    "y": 0.128
   },
-  "*-fruitbat-chick-*": {
+  "*-fruitbat-pup-*": {
    "x": 0.363,
    "y": 0.181
   },
@@ -149,27 +149,27 @@
    "base": "livingwild:entity/bird/bat"
   },
   "texturesByType": {
-   "*-pipistrelle-chick-*": {
+   "*-pipistrelle-pup-*": {
     "skin": {
      "base": "livingwild:entity/bird/bat/pipistrelle-chick"
     }
    },
-   "*-noctule-chick-*": {
+   "*-noctule-pup-*": {
     "skin": {
      "base": "livingwild:entity/bird/bat/noctule-chick"
     }
    },
-   "*-horseshoe-chick-*": {
+   "*-horseshoe-pup-*": {
     "skin": {
      "base": "livingwild:entity/bird/bat/horseshoe-chick"
     }
    },
-   "*-longeared-chick-*": {
+   "*-longeared-pup-*": {
     "skin": {
      "base": "livingwild:entity/bird/bat/longeared-chick"
     }
    },
-   "*-fruitbat-chick-*": {
+   "*-fruitbat-pup-*": {
     "skin": {
      "base": "livingwild:entity/bird/bat/fruitbat-chick"
     }
@@ -226,15 +226,15 @@
    }
   },
   "sizeByType": {
-   "*-pipistrelle-chick-*": 0.44,
+   "*-pipistrelle-pup-*": 0.44,
    "*-pipistrelle-*": 0.8,
-   "*-noctule-chick-*": 0.605,
+   "*-noctule-pup-*": 0.605,
    "*-noctule-*": 1.1,
-   "*-horseshoe-chick-*": 0.522,
+   "*-horseshoe-pup-*": 0.522,
    "*-horseshoe-*": 0.95,
-   "*-longeared-chick-*": 0.468,
+   "*-longeared-pup-*": 0.468,
    "*-longeared-*": 0.85,
-   "*-fruitbat-chick-*": 1.21,
+   "*-fruitbat-pup-*": 1.21,
    "*-fruitbat-*": 2.2
   },
   "behaviors": [
@@ -350,27 +350,27 @@
     {
      "code": "health",
      "currenthealthByType": {
-      "*-pipistrelle-chick-*": 1,
+      "*-pipistrelle-pup-*": 1,
       "*-pipistrelle-*": 1.5,
-      "*-noctule-chick-*": 1,
+      "*-noctule-pup-*": 1,
       "*-noctule-*": 1.6,
-      "*-horseshoe-chick-*": 1,
+      "*-horseshoe-pup-*": 1,
       "*-horseshoe-*": 1.6,
-      "*-longeared-chick-*": 1,
+      "*-longeared-pup-*": 1,
       "*-longeared-*": 1.5,
-      "*-fruitbat-chick-*": 1,
+      "*-fruitbat-pup-*": 1,
       "*-fruitbat-*": 2.1
      },
      "maxhealthByType": {
-      "*-pipistrelle-chick-*": 1,
+      "*-pipistrelle-pup-*": 1,
       "*-pipistrelle-*": 1.5,
-      "*-noctule-chick-*": 1,
+      "*-noctule-pup-*": 1,
       "*-noctule-*": 1.6,
-      "*-horseshoe-chick-*": 1,
+      "*-horseshoe-pup-*": 1,
       "*-horseshoe-*": 1.6,
-      "*-longeared-chick-*": 1,
+      "*-longeared-pup-*": 1,
       "*-longeared-*": 1.5,
-      "*-fruitbat-chick-*": 1,
+      "*-fruitbat-pup-*": 1,
       "*-fruitbat-*": 2.1
      }
     },
@@ -385,15 +385,15 @@
     {
      "code": "harvestable",
      "dropsByType": {
-      "*-pipistrelle-chick-*": [],
+      "*-pipistrelle-pup-*": [],
       "*-pipistrelle-*": [],
-      "*-noctule-chick-*": [],
+      "*-noctule-pup-*": [],
       "*-noctule-*": [],
-      "*-horseshoe-chick-*": [],
+      "*-horseshoe-pup-*": [],
       "*-horseshoe-*": [],
-      "*-longeared-chick-*": [],
+      "*-longeared-pup-*": [],
       "*-longeared-*": [],
-      "*-fruitbat-chick-*": [],
+      "*-fruitbat-pup-*": [],
       "*-fruitbat-*": []
      }
     },
@@ -504,27 +504,27 @@
     {
      "code": "health",
      "currenthealthByType": {
-      "*-pipistrelle-chick-*": 1,
+      "*-pipistrelle-pup-*": 1,
       "*-pipistrelle-*": 1.5,
-      "*-noctule-chick-*": 1,
+      "*-noctule-pup-*": 1,
       "*-noctule-*": 1.6,
-      "*-horseshoe-chick-*": 1,
+      "*-horseshoe-pup-*": 1,
       "*-horseshoe-*": 1.6,
-      "*-longeared-chick-*": 1,
+      "*-longeared-pup-*": 1,
       "*-longeared-*": 1.5,
-      "*-fruitbat-chick-*": 1,
+      "*-fruitbat-pup-*": 1,
       "*-fruitbat-*": 2.1
      },
      "maxhealthByType": {
-      "*-pipistrelle-chick-*": 1,
+      "*-pipistrelle-pup-*": 1,
       "*-pipistrelle-*": 1.5,
-      "*-noctule-chick-*": 1,
+      "*-noctule-pup-*": 1,
       "*-noctule-*": 1.6,
-      "*-horseshoe-chick-*": 1,
+      "*-horseshoe-pup-*": 1,
       "*-horseshoe-*": 1.6,
-      "*-longeared-chick-*": 1,
+      "*-longeared-pup-*": 1,
       "*-longeared-*": 1.5,
-      "*-fruitbat-chick-*": 1,
+      "*-fruitbat-pup-*": 1,
       "*-fruitbat-*": 2.1
      }
     },
@@ -539,15 +539,15 @@
     {
      "code": "harvestable",
      "dropsByType": {
-      "*-pipistrelle-chick-*": [],
+      "*-pipistrelle-pup-*": [],
       "*-pipistrelle-*": [],
-      "*-noctule-chick-*": [],
+      "*-noctule-pup-*": [],
       "*-noctule-*": [],
-      "*-horseshoe-chick-*": [],
+      "*-horseshoe-pup-*": [],
       "*-horseshoe-*": [],
-      "*-longeared-chick-*": [],
+      "*-longeared-pup-*": [],
       "*-longeared-*": [],
-      "*-fruitbat-chick-*": [],
+      "*-fruitbat-pup-*": [],
       "*-fruitbat-*": []
      }
     },

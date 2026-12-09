@@ -2347,14 +2347,6 @@
        "rotationX": 0.0,
        "rotationY": 0.0,
        "rotationZ": 0.0
-      },
-      "Tail": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 0.0
       }
      }
     },
@@ -2416,14 +2408,6 @@
        "rotationX": 0.0,
        "rotationY": 0.0,
        "rotationZ": 0.0
-      },
-      "Tail": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 2.0
       }
      }
     },
@@ -2485,14 +2469,6 @@
        "rotationX": 0.0,
        "rotationY": 0.0,
        "rotationZ": 0.0
-      },
-      "Tail": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 3.464
       }
      }
     },
@@ -2554,14 +2530,6 @@
        "rotationX": 0.0,
        "rotationY": 0.0,
        "rotationZ": 0.0
-      },
-      "Tail": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 4.0
       }
      }
     },
@@ -2623,14 +2591,6 @@
        "rotationX": 0.0,
        "rotationY": 0.0,
        "rotationZ": 0.0
-      },
-      "Tail": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 3.464
       }
      }
     },
@@ -2692,14 +2652,6 @@
        "rotationX": 0.0,
        "rotationY": 0.0,
        "rotationZ": 0.0
-      },
-      "Tail": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 2.0
       }
      }
     },
@@ -2757,14 +2709,6 @@
       "Body": {
        "offsetX": 0.0,
        "offsetY": -0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 0.0
-      },
-      "Tail": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
        "offsetZ": 0.0,
        "rotationX": 0.0,
        "rotationY": 0.0,
@@ -2830,14 +2774,6 @@
        "rotationX": 0.0,
        "rotationY": 0.0,
        "rotationZ": 0.0
-      },
-      "Tail": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": -2.0
       }
      }
     },
@@ -2899,14 +2835,6 @@
        "rotationX": 0.0,
        "rotationY": 0.0,
        "rotationZ": 0.0
-      },
-      "Tail": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": -3.464
       }
      }
     },
@@ -2968,14 +2896,6 @@
        "rotationX": 0.0,
        "rotationY": 0.0,
        "rotationZ": 0.0
-      },
-      "Tail": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": -4.0
       }
      }
     },
@@ -3037,14 +2957,6 @@
        "rotationX": 0.0,
        "rotationY": 0.0,
        "rotationZ": 0.0
-      },
-      "Tail": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": -3.464
       }
      }
     },
@@ -3106,14 +3018,6 @@
        "rotationX": 0.0,
        "rotationY": 0.0,
        "rotationZ": 0.0
-      },
-      "Tail": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": -2.0
       }
      }
     }
@@ -3756,14 +3660,6 @@
        "rotationY": 0.0,
        "rotationZ": 0
       },
-      "Neck": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 0.0
-      },
       "Body": {
        "offsetX": 0.0,
        "offsetY": 0.0,
@@ -3784,14 +3680,6 @@
        "rotationX": 0.0,
        "rotationY": 0.0,
        "rotationZ": 32.328
-      },
-      "Neck": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 0.0
       },
       "Body": {
        "offsetX": 0.0,
@@ -3814,14 +3702,6 @@
        "rotationY": 0.0,
        "rotationZ": 52.308
       },
-      "Neck": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 0.0
-      },
       "Body": {
        "offsetX": 0.0,
        "offsetY": 0.0,
@@ -3842,14 +3722,6 @@
        "rotationX": 0.0,
        "rotationY": 0.0,
        "rotationZ": 52.308
-      },
-      "Neck": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 0.0
       },
       "Body": {
        "offsetX": 0.0,
@@ -3872,14 +3744,6 @@
        "rotationY": 0.0,
        "rotationZ": 32.328
       },
-      "Neck": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 0.0
-      },
       "Body": {
        "offsetX": 0.0,
        "offsetY": 0.0,
@@ -3894,14 +3758,6 @@
      "frame": 15,
      "elements": {
       "Head": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 0.0
-      },
-      "Neck": {
        "offsetX": 0.0,
        "offsetY": 0.0,
        "offsetZ": 0.0,
@@ -3930,14 +3786,6 @@
        "rotationY": 0.0,
        "rotationZ": 0
       },
-      "Neck": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 0.0
-      },
       "Body": {
        "offsetX": 0.0,
        "offsetY": 0.0,
@@ -3958,14 +3806,6 @@
        "rotationX": 0.0,
        "rotationY": 0.0,
        "rotationZ": 0
-      },
-      "Neck": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 0.0
       },
       "Body": {
        "offsetX": 0.0,
@@ -3988,14 +3828,6 @@
        "rotationY": 0.0,
        "rotationZ": 0
       },
-      "Neck": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 0.0
-      },
       "Body": {
        "offsetX": 0.0,
        "offsetY": 0.0,
@@ -4016,14 +3848,6 @@
        "rotationX": 0.0,
        "rotationY": 0.0,
        "rotationZ": 0
-      },
-      "Neck": {
-       "offsetX": 0.0,
-       "offsetY": 0.0,
-       "offsetZ": 0.0,
-       "rotationX": 0.0,
-       "rotationY": 0.0,
-       "rotationZ": 0.0
       },
       "Body": {
        "offsetX": 0.0,

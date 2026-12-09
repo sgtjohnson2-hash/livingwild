@@ -56,6 +56,47 @@ namespace LivingWild.Tests
             return Path.Combine(d!.FullName, "src", "LivingWild.Mod", "assets", "livingwild");
         }
 
+                static void Names(JToken els, HashSet<string> into)
+        {
+            if (els == null) return;
+            foreach (var e in els) { into.Add((string)e["name"]); Names(e["children"], into); }
+        }
+
+        [Fact]
+        public void Every_animation_keyframe_names_an_element_of_its_shape()
+        {
+            // VS 1.22.7 throws in Shape.FreeRAMServer when a keyframe names a missing element, and the server dies at load.
+            int files = 0;
+            foreach (var f in Directory.GetFiles(Path.Combine(Assets(), "shapes"), "*.json", SearchOption.AllDirectories))
+            {
+                var j = JObject.Parse(File.ReadAllText(f));
+                var names = new HashSet<string>();
+                Names(j["elements"], names);
+                foreach (var a in j["animations"] ?? new JArray())
+                    foreach (var kf in a["keyframes"] ?? new JArray())
+                        foreach (var p in ((JObject)kf["elements"] ?? new JObject()).Properties())
+                            Assert.True(names.Contains(p.Name), $"{Path.GetFileName(f)} {(string)a["code"]} frame {(int)kf["frame"]}: {p.Name}");
+                files++;
+            }
+            Assert.True(files >= 11);
+        }
+
+        [Fact]
+        public void Bird_ByType_keys_use_the_entity_age_states()
+        {
+            foreach (var f in Directory.GetFiles(Path.Combine(Assets(), "entities", "bird"), "*.json"))
+            {
+                var j = JObject.Parse(File.ReadAllText(f));
+                var ages = j["variantgroups"][1]["states"].Select(t => (string)t).ToHashSet();
+                foreach (var key in j.DescendantsAndSelf().OfType<JProperty>().Where(p => p.Name.EndsWith("ByType")).SelectMany(p => ((JObject)p.Value).Properties()).Select(p => p.Name))
+                {
+                    var parts = key.Split('-');
+                    if (parts.Length >= 4 && parts[0] == "*" && parts[parts.Length - 1] == "*")
+                        Assert.True(ages.Contains(parts[2]), Path.GetFileName(f) + " " + key);
+                }
+            }
+        }
+
         [Fact]
         public void Every_bird_entity_kind_has_a_profile_and_every_profile_kind_an_entity()
         {
