@@ -1,0 +1,857 @@
+{
+ "code": "goose",
+ "class": "EntityAgent",
+ "variantgroups": [
+  {
+   "code": "type",
+   "states": [
+    "greylag",
+    "canada",
+    "snowgoose",
+    "swan"
+   ]
+  },
+  {
+   "code": "age",
+   "states": [
+    "adult",
+    "chick"
+   ]
+  },
+  {
+   "code": "gender",
+   "states": [
+    "male",
+    "female"
+   ]
+  }
+ ],
+ "tags": [
+  "animal",
+  "huntable",
+  "habitat-land",
+  "livingwild-flier"
+ ],
+ "weight": 2,
+ "hitboxSizeByType": {
+  "*-greylag-chick-*": {
+   "x": 0.44,
+   "y": 0.495
+  },
+  "*-greylag-*": {
+   "x": 0.8,
+   "y": 0.9
+  },
+  "*-canada-chick-*": {
+   "x": 0.484,
+   "y": 0.545
+  },
+  "*-canada-*": {
+   "x": 0.88,
+   "y": 0.99
+  },
+  "*-snowgoose-chick-*": {
+   "x": 0.396,
+   "y": 0.446
+  },
+  "*-snowgoose-*": {
+   "x": 0.72,
+   "y": 0.81
+  },
+  "*-swan-chick-*": {
+   "x": 0.66,
+   "y": 0.743
+  },
+  "*-swan-*": {
+   "x": 1.2,
+   "y": 1.35
+  }
+ },
+ "deadHitboxSizeByType": {
+  "*-greylag-chick-*": {
+   "x": 0.44,
+   "y": 0.247
+  },
+  "*-greylag-*": {
+   "x": 0.8,
+   "y": 0.45
+  },
+  "*-canada-chick-*": {
+   "x": 0.484,
+   "y": 0.273
+  },
+  "*-canada-*": {
+   "x": 0.88,
+   "y": 0.495
+  },
+  "*-snowgoose-chick-*": {
+   "x": 0.396,
+   "y": 0.223
+  },
+  "*-snowgoose-*": {
+   "x": 0.72,
+   "y": 0.405
+  },
+  "*-swan-chick-*": {
+   "x": 0.66,
+   "y": 0.371
+  },
+  "*-swan-*": {
+   "x": 1.2,
+   "y": 0.675
+  }
+ },
+ "eyeHeight": 0.72,
+ "attributes": {
+  "livingwildFlight": {
+   "speed": 0.034,
+   "cruise": 18,
+   "soars": false,
+   "landsOnWater": true,
+   "nocturnal": false,
+   "fleeRange": 12,
+   "flightChance": 0.5,
+   "glideAnim": "glide"
+  },
+  "livingwildPlan": "goose",
+  "creatureDiet": {
+   "foodCategories": [
+    "Grain",
+    "Fruit",
+    "Protein"
+   ],
+   "foodTags": [
+    "seed",
+    "berry"
+   ]
+  }
+ },
+ "client": {
+  "renderer": "Shape",
+  "shape": {
+   "base": "livingwild:entity/bird/goose"
+  },
+  "texturesByType": {
+   "*-greylag-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/goose/greylag-chick"
+    }
+   },
+   "*-canada-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/goose/canada-chick"
+    }
+   },
+   "*-snowgoose-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/goose/snowgoose-chick"
+    }
+   },
+   "*-swan-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/goose/swan-chick"
+    }
+   },
+   "*-greylag-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/goose/greylag"
+    }
+   },
+   "*-greylag-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/goose/greylag"
+    }
+   },
+   "*-canada-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/goose/canada"
+    }
+   },
+   "*-canada-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/goose/canada"
+    }
+   },
+   "*-snowgoose-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/goose/snowgoose"
+    }
+   },
+   "*-snowgoose-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/goose/snowgoose"
+    }
+   },
+   "*-swan-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/goose/swan"
+    }
+   },
+   "*-swan-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/goose/swan"
+    }
+   }
+  },
+  "sizeByType": {
+   "*-greylag-chick-*": 0.55,
+   "*-greylag-*": 1.0,
+   "*-canada-chick-*": 0.605,
+   "*-canada-*": 1.1,
+   "*-snowgoose-chick-*": 0.495,
+   "*-snowgoose-*": 0.9,
+   "*-swan-chick-*": 0.825,
+   "*-swan-*": 1.5
+  },
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 1.1251
+   },
+   {
+    "code": "floatupwhenstuck",
+    "onlyWhenDead": true
+   },
+   {
+    "code": "interpolateposition"
+   },
+   {
+    "code": "harvestable"
+   },
+   {
+    "code": "health"
+   }
+  ],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "blendMode": "AddAverage",
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   },
+   {
+    "code": "walk",
+    "animation": "walk",
+    "blendMode": "Average",
+    "animationSpeed": 1.5
+   },
+   {
+    "code": "hop",
+    "animation": "hop",
+    "blendMode": "Average",
+    "animationSpeed": 1.5
+   },
+   {
+    "code": "fly",
+    "animation": "fly",
+    "blendMode": "Average",
+    "weight": 10,
+    "supressDefaultAnimation": true
+   },
+   {
+    "code": "glide",
+    "animation": "glide",
+    "blendMode": "Average",
+    "weight": 10,
+    "supressDefaultAnimation": true
+   },
+   {
+    "code": "peck",
+    "animation": "peck",
+    "blendMode": "Average"
+   },
+   {
+    "code": "sleep",
+    "animation": "sleep",
+    "blendMode": "Average",
+    "easeInSpeed": 4,
+    "easeOutSpeed": 4,
+    "weight": 5
+   },
+   {
+    "code": "swim",
+    "animation": "swim",
+    "blendMode": "Average",
+    "triggeredBy": {
+     "onControls": [
+      "swim"
+     ]
+    }
+   },
+   {
+    "code": "hurt",
+    "animation": "hurt",
+    "blendMode": "AddAverage",
+    "weight": 10,
+    "animationSpeed": 2
+   },
+   {
+    "code": "die",
+    "animation": "die",
+    "blendMode": "Average",
+    "weight": 20,
+    "triggeredBy": {
+     "onControls": [
+      "dead"
+     ]
+    }
+   }
+  ]
+ },
+ "server": {
+  "behaviorsByType": {
+   "*-adult-*": [
+    {
+     "code": "repulseagents"
+    },
+    {
+     "code": "controlledphysics",
+     "stepHeight": 1.1251
+    },
+    {
+     "code": "health",
+     "currenthealthByType": {
+      "*-greylag-chick-*": 4.6,
+      "*-greylag-*": 11.4,
+      "*-canada-chick-*": 5.9,
+      "*-canada-*": 14.7,
+      "*-snowgoose-chick-*": 3.5,
+      "*-snowgoose-*": 8.7,
+      "*-swan-chick-*": 8.0,
+      "*-swan-*": 20
+     },
+     "maxhealthByType": {
+      "*-greylag-chick-*": 4.6,
+      "*-greylag-*": 11.4,
+      "*-canada-chick-*": 5.9,
+      "*-canada-*": 14.7,
+      "*-snowgoose-chick-*": 3.5,
+      "*-snowgoose-*": 8.7,
+      "*-swan-chick-*": 8.0,
+      "*-swan-*": 20
+     }
+    },
+    {
+     "code": "deaddecay",
+     "hoursToDecay": 48
+    },
+    {
+     "code": "floatupwhenstuck",
+     "onlyWhenDead": true
+    },
+    {
+     "code": "harvestable",
+     "dropsByType": {
+      "*-greylag-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.188,
+         "var": 0
+        }
+       }
+      ],
+      "*-greylag-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 3.96,
+         "var": 0.79
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 19.2,
+         "var": 2
+        }
+       }
+      ],
+      "*-canada-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.5809999999999997,
+         "var": 0
+        }
+       }
+      ],
+      "*-canada-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 5.27,
+         "var": 1.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 23.6,
+         "var": 2
+        }
+       }
+      ],
+      "*-snowgoose-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.867,
+         "var": 0
+        }
+       }
+      ],
+      "*-snowgoose-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 2.89,
+         "var": 0.58
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 15.6,
+         "var": 2
+        }
+       }
+      ],
+      "*-swan-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.7999999999999998,
+         "var": 0
+        }
+       }
+      ],
+      "*-swan-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 6,
+         "var": 1.2
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 24,
+         "var": 2
+        }
+       }
+      ]
+     }
+    },
+    {
+     "code": "emotionstates",
+     "states": [
+      {
+       "code": "fleeondamage",
+       "chance": 1,
+       "slot": 0,
+       "priority": 2,
+       "accumType": "max"
+      },
+      {
+       "code": "alarmherdondamage",
+       "chance": 1,
+       "slot": 1,
+       "priority": 1,
+       "accumType": "max"
+      }
+     ]
+    },
+    {
+     "code": "taskai",
+     "aiCreatureType": "LandCreature",
+     "aitasks": [
+      {
+       "code": "fleeentity",
+       "entityCodes": [
+        "player",
+        "wolf-*",
+        "fox-*",
+        "hyena-*",
+        "bear-*",
+        "livingwild:raptor-*",
+        "livingwild:owl-*"
+       ],
+       "priority": 1.6,
+       "movespeed": 0.035,
+       "seekingRange": 6,
+       "animation": "walk",
+       "animationSpeed": 2
+      },
+      {
+       "code": "idle",
+       "animation": "sleep",
+       "priority": 1.4,
+       "priorityForCancel": 1.5,
+       "minduration": 30000,
+       "maxduration": 120000,
+       "mincooldown": 2000,
+       "maxcooldown": 8000,
+       "duringDayTimeFrames": [
+        {
+         "fromHour": 21,
+         "toHour": 24
+        },
+        {
+         "fromHour": 0,
+         "toHour": 5
+        }
+       ],
+       "stopOnHurt": true
+      },
+      {
+       "code": "idle",
+       "animation": "peck",
+       "priority": 1.2,
+       "minduration": 1500,
+       "maxduration": 5000,
+       "mincooldown": 3000,
+       "maxcooldown": 12000,
+       "stopOnHurt": true
+      },
+      {
+       "code": "wander",
+       "animation": "walk",
+       "priority": 1.0,
+       "movespeed": 0.006,
+       "animationSpeed": 1.4,
+       "preferredLightLevel": 15,
+       "maxDistanceToSpawn": 12
+      },
+      {
+       "code": "lookaround",
+       "priority": 0.5
+      }
+     ]
+    },
+    {
+     "code": "livingwild.flight"
+    }
+   ],
+   "*": [
+    {
+     "code": "repulseagents"
+    },
+    {
+     "code": "controlledphysics",
+     "stepHeight": 1.1251
+    },
+    {
+     "code": "health",
+     "currenthealthByType": {
+      "*-greylag-chick-*": 4.6,
+      "*-greylag-*": 11.4,
+      "*-canada-chick-*": 5.9,
+      "*-canada-*": 14.7,
+      "*-snowgoose-chick-*": 3.5,
+      "*-snowgoose-*": 8.7,
+      "*-swan-chick-*": 8.0,
+      "*-swan-*": 20
+     },
+     "maxhealthByType": {
+      "*-greylag-chick-*": 4.6,
+      "*-greylag-*": 11.4,
+      "*-canada-chick-*": 5.9,
+      "*-canada-*": 14.7,
+      "*-snowgoose-chick-*": 3.5,
+      "*-snowgoose-*": 8.7,
+      "*-swan-chick-*": 8.0,
+      "*-swan-*": 20
+     }
+    },
+    {
+     "code": "deaddecay",
+     "hoursToDecay": 24
+    },
+    {
+     "code": "floatupwhenstuck",
+     "onlyWhenDead": true
+    },
+    {
+     "code": "harvestable",
+     "dropsByType": {
+      "*-greylag-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.188,
+         "var": 0
+        }
+       }
+      ],
+      "*-greylag-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 3.96,
+         "var": 0.79
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 19.2,
+         "var": 2
+        }
+       }
+      ],
+      "*-canada-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.5809999999999997,
+         "var": 0
+        }
+       }
+      ],
+      "*-canada-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 5.27,
+         "var": 1.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 23.6,
+         "var": 2
+        }
+       }
+      ],
+      "*-snowgoose-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.867,
+         "var": 0
+        }
+       }
+      ],
+      "*-snowgoose-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 2.89,
+         "var": 0.58
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 15.6,
+         "var": 2
+        }
+       }
+      ],
+      "*-swan-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.7999999999999998,
+         "var": 0
+        }
+       }
+      ],
+      "*-swan-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 6,
+         "var": 1.2
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 24,
+         "var": 2
+        }
+       }
+      ]
+     }
+    },
+    {
+     "code": "breathe"
+    },
+    {
+     "code": "grow",
+     "hoursToGrow": 497,
+     "adultEntityCodesByType": {
+      "*-greylag-*-male": [
+       "livingwild:goose-greylag-adult-male"
+      ],
+      "*-greylag-*-female": [
+       "livingwild:goose-greylag-adult-female"
+      ],
+      "*-canada-*-male": [
+       "livingwild:goose-canada-adult-male"
+      ],
+      "*-canada-*-female": [
+       "livingwild:goose-canada-adult-female"
+      ],
+      "*-snowgoose-*-male": [
+       "livingwild:goose-snowgoose-adult-male"
+      ],
+      "*-snowgoose-*-female": [
+       "livingwild:goose-snowgoose-adult-female"
+      ],
+      "*-swan-*-male": [
+       "livingwild:goose-swan-adult-male"
+      ],
+      "*-swan-*-female": [
+       "livingwild:goose-swan-adult-female"
+      ]
+     }
+    },
+    {
+     "code": "emotionstates",
+     "states": [
+      {
+       "code": "fleeondamage",
+       "chance": 1,
+       "slot": 0,
+       "priority": 2,
+       "accumType": "max"
+      }
+     ]
+    },
+    {
+     "code": "taskai",
+     "aiCreatureType": "LandCreature",
+     "aitasks": [
+      {
+       "code": "fleeentity",
+       "entityCodes": [
+        "player",
+        "wolf-*",
+        "fox-*",
+        "hyena-*",
+        "bear-*",
+        "livingwild:raptor-*",
+        "livingwild:owl-*"
+       ],
+       "priority": 1.6,
+       "movespeed": 0.02,
+       "seekingRange": 5,
+       "animation": "walk",
+       "animationSpeed": 2.5
+      },
+      {
+       "code": "getoutofwater",
+       "priority": 1.5,
+       "movespeed": 0.015,
+       "animation": "walk",
+       "animationSpeed": 1.5
+      },
+      {
+       "code": "stayclosetoentity",
+       "priority": 1.4,
+       "entityCode": "livingwild:goose-*-adult-female",
+       "movespeed": 0.012,
+       "maxDistance": 4,
+       "searchRange": 20,
+       "animation": "walk",
+       "animationSpeed": 2
+      },
+      {
+       "code": "idle",
+       "animation": "sleep",
+       "priority": 1.2,
+       "minduration": 20000,
+       "maxduration": 60000,
+       "mincooldown": 5000,
+       "maxcooldown": 20000,
+       "stopOnHurt": true
+      },
+      {
+       "code": "idle",
+       "animation": "peck",
+       "priority": 1.1,
+       "minduration": 1500,
+       "maxduration": 4000,
+       "mincooldown": 4000,
+       "maxcooldown": 10000
+      },
+      {
+       "code": "wander",
+       "animation": "walk",
+       "priority": 1.0,
+       "movespeed": 0.005,
+       "animationSpeed": 1.6,
+       "maxDistanceToSpawn": 6
+      }
+     ]
+    }
+   ]
+  },
+  "spawnconditionsByType": {
+   "*-greylag-adult-*": {
+    "climate": {
+     "minTemp": -10,
+     "maxTemp": 22,
+     "minRain": 0.2
+    }
+   },
+   "*-canada-adult-*": {
+    "climate": {
+     "minTemp": -15,
+     "maxTemp": 24,
+     "minRain": 0.2
+    }
+   },
+   "*-snowgoose-adult-*": {
+    "climate": {
+     "minTemp": -25,
+     "maxTemp": 10,
+     "minRain": 0.1
+    }
+   },
+   "*-swan-adult-*": {
+    "climate": {
+     "minTemp": -10,
+     "maxTemp": 24,
+     "minRain": 0.3
+    }
+   },
+   "*": null
+  }
+ },
+ "sounds": {}
+}

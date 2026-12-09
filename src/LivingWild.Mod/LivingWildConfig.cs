@@ -26,6 +26,9 @@ namespace LivingWild.Mod
         public List<string> Disabled = new();
         /// <summary>Per-species or per-type changes, key "deer" or "deer-moose". Any field of the species profile.</summary>
         public Dictionary<string, TypeOverride> Overrides = new();
+        /// <summary>Birds and bats: share of a flock that has bodies in the world at once (the rest are "out of sight" in the
+        /// record but live, breed and die the same). Lower it on a weak server; 1 = every bird.</summary>
+        public double FlyerBodyShare = 0.6;
         public bool Debug = false;
     }
 }

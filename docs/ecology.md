@@ -114,3 +114,38 @@ After 15 years: perch ~180-400, chub ~400-800, trout 40-100, carp 120-280, herri
 ## Offline census (tools/SimRun, 12x12 regions, wolves on, seed 4)
 
 After 20 years: whitetail ~400 herds, red fox ~120, hare ~2400, pig ~360, wolf 16 (down from ~44). Prey is steady; wolves fade slowly. That is the known open problem.
+
+## Birds and bats (0.3.0)
+
+Profiles are in `src/LivingWild.Core/Birds.cs` (one species key per body plan, kinds as types, so a hawk's prey can be `songbird` or `songbird-robin`). Timings are real natural history for a temperate northern bird of the kind; `GestationDays` is laying plus incubation, `WeaningDays` fledging plus the weeks the parents still feed them.
+
+| Plan | Clutch | Lay+incubate (d) | Fledge+fed (d) | Broods | First breeds | Adult survival | Notes |
+|---|---|---|---|---|---|---|---|
+| songbird | 3-6 (tit 6-10) | 18 | 28 | 2 (robin, blackbird, sparrow 3) | 10 months | 0.5-0.62 | swallow, warbler away Oct-Mar |
+| corvid | 3-6 | 22 | 60 | 1 | 2 y (raven 3) | 0.75-0.85 | rob nests |
+| dove | 2 | 17 | 30 | 3 (rock dove all year) | 6 months | 0.6 | turtle dove away |
+| gamebird | 6-12 (partridge 10-18) | 32 | 60 | 1 | 10 months | 0.45 | ground nest, pheasant/turkey/capercaillie harems |
+| duck | 7-12 | 38 | 55 | 1 | 10 months | 0.6 | teal away; eider, merganser fish |
+| goose | 4-7 | 35 | 110 | 1 | 2 y | 0.8 | families stay through winter |
+| wader | 3-5 | 30 | 60 | 1 | 2 y | 0.8 | colony; stork, crane away |
+| raptor | 1-4 | 40 | 80 | 1 | 2-4 y | 0.85-0.93 | pairs on big territories |
+| owl | 2-7 | 36 | 80 | 1 | 10 months | 0.7-0.85 | nocturnal |
+| seabird | 1-3 | 24-46 | 30-90 | 1 | 4-5 y | 0.88-0.92 | cliff colonies; tern away |
+| bat | 1 (pipistrelle 2) | 50 | 35 | 1 | 1 y | 0.84 | cave roost, hibernates below 4 C |
+
+Model choices, with why:
+
+- Birds and bats compete only within their own kind (`TallyKey`): a hedge holds sparrows, robins and tits side by side.
+- Flocks (and harems of game birds) count crowding over the 3x3 surrounding regions: they feed over miles.
+- A pair of songbirds defends the heart of its range (0.6 of HomeRange); chicks don't count toward territory.
+- Predators find prey "thin" by its regional numbers, not by its territory (a pair always fills its own territory however few pairs are left), which gives scarce pairs the same refuge as scarce flocks.
+- Background food that the game doesn't have as animals: voles and mice for hawks and owls (`raptor` diet), carrion for vultures and kites, sticklebacks, sand eels, frogs and shrimp for fish-eating birds (`fisher`). Their kills of game animals come on top. Insect-eaters (`insectivore`) find next to nothing below ~2 C, which is what sends swallows south and bats to sleep. Birds get +0.12 winter forage (seeds, berries, caches, ranging far).
+- A bird reaches only the shallows: fish hunted by birds count 0.3 as available (bears on a salmon run don't get this cut).
+- Pairs never split as a group (it was taking nestlings from their parents; this also fixed fox kits).
+- Migrants away (`Migration.Away`) only age and face the journey (their adult and juvenile survival); late broods hold the parents back up to a month.
+
+Offline 15-year census (6x6 temperate regions, a third of them with lakes, a sea coast, every kind together with their predators): every kind persists. Fish-eating birds over-fish a test world with only three fish species; a real map has many more fish, but watch perch and pike numbers near heronries.
+
+## The blight on record
+
+`Ecosystem.BlightAt(x, z)` (from The Murmur's hearts: 1 within a heart's radius, fading to 0 at 1.5x) adds 0.15 infection a day, plus 0.06 x the share of the group already over 0.3 (contagion); outside it decays 0.02 a day. Over 0.3 costs condition. Eating a blighted animal adds 0.25 x its infection to one of the hunters. At 0.99 the animal is taken: it stops breeding, eating, ageing and dying on paper, and waits for a body. In the world the mod hands the record's infection to the body (`murmur.addInfection`), reads it back, and lets a body Murmur has turned leave the record (`TakeByBlight`, counted per herd).

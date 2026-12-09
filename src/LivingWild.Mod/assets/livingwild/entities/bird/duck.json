@@ -1,0 +1,970 @@
+{
+ "code": "duck",
+ "class": "EntityAgent",
+ "variantgroups": [
+  {
+   "code": "type",
+   "states": [
+    "mallard",
+    "teal",
+    "eider",
+    "merganser",
+    "woodduck"
+   ]
+  },
+  {
+   "code": "age",
+   "states": [
+    "adult",
+    "chick"
+   ]
+  },
+  {
+   "code": "gender",
+   "states": [
+    "male",
+    "female"
+   ]
+  }
+ ],
+ "tags": [
+  "animal",
+  "huntable",
+  "habitat-land",
+  "livingwild-flier"
+ ],
+ "weight": 2,
+ "hitboxSizeByType": {
+  "*-mallard-chick-*": {
+   "x": 0.33,
+   "y": 0.275
+  },
+  "*-mallard-*": {
+   "x": 0.6,
+   "y": 0.5
+  },
+  "*-teal-chick-*": {
+   "x": 0.215,
+   "y": 0.179
+  },
+  "*-teal-*": {
+   "x": 0.39,
+   "y": 0.325
+  },
+  "*-eider-chick-*": {
+   "x": 0.429,
+   "y": 0.358
+  },
+  "*-eider-*": {
+   "x": 0.78,
+   "y": 0.65
+  },
+  "*-merganser-chick-*": {
+   "x": 0.38,
+   "y": 0.316
+  },
+  "*-merganser-*": {
+   "x": 0.69,
+   "y": 0.575
+  },
+  "*-woodduck-chick-*": {
+   "x": 0.281,
+   "y": 0.234
+  },
+  "*-woodduck-*": {
+   "x": 0.51,
+   "y": 0.425
+  }
+ },
+ "deadHitboxSizeByType": {
+  "*-mallard-chick-*": {
+   "x": 0.33,
+   "y": 0.138
+  },
+  "*-mallard-*": {
+   "x": 0.6,
+   "y": 0.25
+  },
+  "*-teal-chick-*": {
+   "x": 0.215,
+   "y": 0.089
+  },
+  "*-teal-*": {
+   "x": 0.39,
+   "y": 0.163
+  },
+  "*-eider-chick-*": {
+   "x": 0.429,
+   "y": 0.179
+  },
+  "*-eider-*": {
+   "x": 0.78,
+   "y": 0.325
+  },
+  "*-merganser-chick-*": {
+   "x": 0.38,
+   "y": 0.158
+  },
+  "*-merganser-*": {
+   "x": 0.69,
+   "y": 0.287
+  },
+  "*-woodduck-chick-*": {
+   "x": 0.281,
+   "y": 0.117
+  },
+  "*-woodduck-*": {
+   "x": 0.51,
+   "y": 0.212
+  }
+ },
+ "eyeHeight": 0.4,
+ "attributes": {
+  "livingwildFlight": {
+   "speed": 0.034,
+   "cruise": 10,
+   "soars": false,
+   "landsOnWater": true,
+   "nocturnal": false,
+   "fleeRange": 14,
+   "flightChance": 0.5,
+   "glideAnim": "glide"
+  },
+  "livingwildPlan": "duck",
+  "creatureDiet": {
+   "foodCategories": [
+    "Grain",
+    "Fruit",
+    "Protein"
+   ],
+   "foodTags": [
+    "seed",
+    "berry"
+   ]
+  }
+ },
+ "client": {
+  "renderer": "Shape",
+  "shape": {
+   "base": "livingwild:entity/bird/duck"
+  },
+  "texturesByType": {
+   "*-mallard-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/duck/mallard-chick"
+    }
+   },
+   "*-teal-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/duck/teal-chick"
+    }
+   },
+   "*-eider-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/duck/eider-chick"
+    }
+   },
+   "*-merganser-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/duck/merganser-chick"
+    }
+   },
+   "*-woodduck-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/duck/woodduck-chick"
+    }
+   },
+   "*-mallard-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/duck/mallard-female"
+    }
+   },
+   "*-mallard-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/duck/mallard"
+    }
+   },
+   "*-teal-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/duck/teal-female"
+    }
+   },
+   "*-teal-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/duck/teal"
+    }
+   },
+   "*-eider-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/duck/eider-female"
+    }
+   },
+   "*-eider-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/duck/eider"
+    }
+   },
+   "*-merganser-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/duck/merganser-female"
+    }
+   },
+   "*-merganser-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/duck/merganser"
+    }
+   },
+   "*-woodduck-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/duck/woodduck-female"
+    }
+   },
+   "*-woodduck-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/duck/woodduck"
+    }
+   }
+  },
+  "sizeByType": {
+   "*-mallard-chick-*": 0.55,
+   "*-mallard-*": 1.0,
+   "*-teal-chick-*": 0.358,
+   "*-teal-*": 0.65,
+   "*-eider-chick-*": 0.715,
+   "*-eider-*": 1.3,
+   "*-merganser-chick-*": 0.632,
+   "*-merganser-*": 1.15,
+   "*-woodduck-chick-*": 0.468,
+   "*-woodduck-*": 0.85
+  },
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 1.1251
+   },
+   {
+    "code": "floatupwhenstuck",
+    "onlyWhenDead": true
+   },
+   {
+    "code": "interpolateposition"
+   },
+   {
+    "code": "harvestable"
+   },
+   {
+    "code": "health"
+   }
+  ],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "blendMode": "AddAverage",
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   },
+   {
+    "code": "walk",
+    "animation": "walk",
+    "blendMode": "Average",
+    "animationSpeed": 1.5
+   },
+   {
+    "code": "hop",
+    "animation": "hop",
+    "blendMode": "Average",
+    "animationSpeed": 1.5
+   },
+   {
+    "code": "fly",
+    "animation": "fly",
+    "blendMode": "Average",
+    "weight": 10,
+    "supressDefaultAnimation": true
+   },
+   {
+    "code": "glide",
+    "animation": "glide",
+    "blendMode": "Average",
+    "weight": 10,
+    "supressDefaultAnimation": true
+   },
+   {
+    "code": "peck",
+    "animation": "peck",
+    "blendMode": "Average"
+   },
+   {
+    "code": "sleep",
+    "animation": "sleep",
+    "blendMode": "Average",
+    "easeInSpeed": 4,
+    "easeOutSpeed": 4,
+    "weight": 5
+   },
+   {
+    "code": "swim",
+    "animation": "swim",
+    "blendMode": "Average",
+    "triggeredBy": {
+     "onControls": [
+      "swim"
+     ]
+    }
+   },
+   {
+    "code": "hurt",
+    "animation": "hurt",
+    "blendMode": "AddAverage",
+    "weight": 10,
+    "animationSpeed": 2
+   },
+   {
+    "code": "die",
+    "animation": "die",
+    "blendMode": "Average",
+    "weight": 20,
+    "triggeredBy": {
+     "onControls": [
+      "dead"
+     ]
+    }
+   }
+  ]
+ },
+ "server": {
+  "behaviorsByType": {
+   "*-adult-*": [
+    {
+     "code": "repulseagents"
+    },
+    {
+     "code": "controlledphysics",
+     "stepHeight": 1.1251
+    },
+    {
+     "code": "health",
+     "currenthealthByType": {
+      "*-mallard-chick-*": 1.9,
+      "*-mallard-*": 4.8,
+      "*-teal-chick-*": 1,
+      "*-teal-*": 2.4,
+      "*-eider-chick-*": 3.5,
+      "*-eider-*": 8.8,
+      "*-merganser-chick-*": 2.6,
+      "*-merganser-*": 6.5,
+      "*-woodduck-chick-*": 1.4,
+      "*-woodduck-*": 3.5
+     },
+     "maxhealthByType": {
+      "*-mallard-chick-*": 1.9,
+      "*-mallard-*": 4.8,
+      "*-teal-chick-*": 1,
+      "*-teal-*": 2.4,
+      "*-eider-chick-*": 3.5,
+      "*-eider-*": 8.8,
+      "*-merganser-chick-*": 2.6,
+      "*-merganser-*": 6.5,
+      "*-woodduck-chick-*": 1.4,
+      "*-woodduck-*": 3.5
+     }
+    },
+    {
+     "code": "deaddecay",
+     "hoursToDecay": 48
+    },
+    {
+     "code": "floatupwhenstuck",
+     "onlyWhenDead": true
+    },
+    {
+     "code": "harvestable",
+     "dropsByType": {
+      "*-mallard-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.396,
+         "var": 0
+        }
+       }
+      ],
+      "*-mallard-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.32,
+         "var": 0.26
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 10.4,
+         "var": 2
+        }
+       }
+      ],
+      "*-teal-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-teal-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.36,
+         "var": 0.07
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 7.2,
+         "var": 2
+        }
+       }
+      ],
+      "*-eider-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.87,
+         "var": 0
+        }
+       }
+      ],
+      "*-eider-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 2.9,
+         "var": 0.58
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 15.7,
+         "var": 2
+        }
+       }
+      ],
+      "*-merganser-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.6029999999999999,
+         "var": 0
+        }
+       }
+      ],
+      "*-merganser-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 2.01,
+         "var": 0.4
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 12.7,
+         "var": 2
+        }
+       }
+      ],
+      "*-woodduck-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-woodduck-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.81,
+         "var": 0.16
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 8.7,
+         "var": 2
+        }
+       }
+      ]
+     }
+    },
+    {
+     "code": "emotionstates",
+     "states": [
+      {
+       "code": "fleeondamage",
+       "chance": 1,
+       "slot": 0,
+       "priority": 2,
+       "accumType": "max"
+      },
+      {
+       "code": "alarmherdondamage",
+       "chance": 1,
+       "slot": 1,
+       "priority": 1,
+       "accumType": "max"
+      }
+     ]
+    },
+    {
+     "code": "taskai",
+     "aiCreatureType": "LandCreature",
+     "aitasks": [
+      {
+       "code": "fleeentity",
+       "entityCodes": [
+        "player",
+        "wolf-*",
+        "fox-*",
+        "hyena-*",
+        "bear-*",
+        "livingwild:raptor-*",
+        "livingwild:owl-*"
+       ],
+       "priority": 1.6,
+       "movespeed": 0.035,
+       "seekingRange": 6,
+       "animation": "walk",
+       "animationSpeed": 2
+      },
+      {
+       "code": "idle",
+       "animation": "sleep",
+       "priority": 1.4,
+       "priorityForCancel": 1.5,
+       "minduration": 30000,
+       "maxduration": 120000,
+       "mincooldown": 2000,
+       "maxcooldown": 8000,
+       "duringDayTimeFrames": [
+        {
+         "fromHour": 21,
+         "toHour": 24
+        },
+        {
+         "fromHour": 0,
+         "toHour": 5
+        }
+       ],
+       "stopOnHurt": true
+      },
+      {
+       "code": "idle",
+       "animation": "peck",
+       "priority": 1.2,
+       "minduration": 1500,
+       "maxduration": 5000,
+       "mincooldown": 3000,
+       "maxcooldown": 12000,
+       "stopOnHurt": true
+      },
+      {
+       "code": "wander",
+       "animation": "walk",
+       "priority": 1.0,
+       "movespeed": 0.006,
+       "animationSpeed": 1.4,
+       "preferredLightLevel": 15,
+       "maxDistanceToSpawn": 12
+      },
+      {
+       "code": "lookaround",
+       "priority": 0.5
+      }
+     ]
+    },
+    {
+     "code": "livingwild.flight"
+    }
+   ],
+   "*": [
+    {
+     "code": "repulseagents"
+    },
+    {
+     "code": "controlledphysics",
+     "stepHeight": 1.1251
+    },
+    {
+     "code": "health",
+     "currenthealthByType": {
+      "*-mallard-chick-*": 1.9,
+      "*-mallard-*": 4.8,
+      "*-teal-chick-*": 1,
+      "*-teal-*": 2.4,
+      "*-eider-chick-*": 3.5,
+      "*-eider-*": 8.8,
+      "*-merganser-chick-*": 2.6,
+      "*-merganser-*": 6.5,
+      "*-woodduck-chick-*": 1.4,
+      "*-woodduck-*": 3.5
+     },
+     "maxhealthByType": {
+      "*-mallard-chick-*": 1.9,
+      "*-mallard-*": 4.8,
+      "*-teal-chick-*": 1,
+      "*-teal-*": 2.4,
+      "*-eider-chick-*": 3.5,
+      "*-eider-*": 8.8,
+      "*-merganser-chick-*": 2.6,
+      "*-merganser-*": 6.5,
+      "*-woodduck-chick-*": 1.4,
+      "*-woodduck-*": 3.5
+     }
+    },
+    {
+     "code": "deaddecay",
+     "hoursToDecay": 24
+    },
+    {
+     "code": "floatupwhenstuck",
+     "onlyWhenDead": true
+    },
+    {
+     "code": "harvestable",
+     "dropsByType": {
+      "*-mallard-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.396,
+         "var": 0
+        }
+       }
+      ],
+      "*-mallard-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.32,
+         "var": 0.26
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 10.4,
+         "var": 2
+        }
+       }
+      ],
+      "*-teal-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-teal-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.36,
+         "var": 0.07
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 7.2,
+         "var": 2
+        }
+       }
+      ],
+      "*-eider-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.87,
+         "var": 0
+        }
+       }
+      ],
+      "*-eider-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 2.9,
+         "var": 0.58
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 15.7,
+         "var": 2
+        }
+       }
+      ],
+      "*-merganser-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.6029999999999999,
+         "var": 0
+        }
+       }
+      ],
+      "*-merganser-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 2.01,
+         "var": 0.4
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 12.7,
+         "var": 2
+        }
+       }
+      ],
+      "*-woodduck-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-woodduck-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.81,
+         "var": 0.16
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 8.7,
+         "var": 2
+        }
+       }
+      ]
+     }
+    },
+    {
+     "code": "breathe"
+    },
+    {
+     "code": "grow",
+     "hoursToGrow": 355,
+     "adultEntityCodesByType": {
+      "*-mallard-*-male": [
+       "livingwild:duck-mallard-adult-male"
+      ],
+      "*-mallard-*-female": [
+       "livingwild:duck-mallard-adult-female"
+      ],
+      "*-teal-*-male": [
+       "livingwild:duck-teal-adult-male"
+      ],
+      "*-teal-*-female": [
+       "livingwild:duck-teal-adult-female"
+      ],
+      "*-eider-*-male": [
+       "livingwild:duck-eider-adult-male"
+      ],
+      "*-eider-*-female": [
+       "livingwild:duck-eider-adult-female"
+      ],
+      "*-merganser-*-male": [
+       "livingwild:duck-merganser-adult-male"
+      ],
+      "*-merganser-*-female": [
+       "livingwild:duck-merganser-adult-female"
+      ],
+      "*-woodduck-*-male": [
+       "livingwild:duck-woodduck-adult-male"
+      ],
+      "*-woodduck-*-female": [
+       "livingwild:duck-woodduck-adult-female"
+      ]
+     }
+    },
+    {
+     "code": "emotionstates",
+     "states": [
+      {
+       "code": "fleeondamage",
+       "chance": 1,
+       "slot": 0,
+       "priority": 2,
+       "accumType": "max"
+      }
+     ]
+    },
+    {
+     "code": "taskai",
+     "aiCreatureType": "LandCreature",
+     "aitasks": [
+      {
+       "code": "fleeentity",
+       "entityCodes": [
+        "player",
+        "wolf-*",
+        "fox-*",
+        "hyena-*",
+        "bear-*",
+        "livingwild:raptor-*",
+        "livingwild:owl-*"
+       ],
+       "priority": 1.6,
+       "movespeed": 0.02,
+       "seekingRange": 5,
+       "animation": "walk",
+       "animationSpeed": 2.5
+      },
+      {
+       "code": "getoutofwater",
+       "priority": 1.5,
+       "movespeed": 0.015,
+       "animation": "walk",
+       "animationSpeed": 1.5
+      },
+      {
+       "code": "stayclosetoentity",
+       "priority": 1.4,
+       "entityCode": "livingwild:duck-*-adult-female",
+       "movespeed": 0.012,
+       "maxDistance": 4,
+       "searchRange": 20,
+       "animation": "walk",
+       "animationSpeed": 2
+      },
+      {
+       "code": "idle",
+       "animation": "sleep",
+       "priority": 1.2,
+       "minduration": 20000,
+       "maxduration": 60000,
+       "mincooldown": 5000,
+       "maxcooldown": 20000,
+       "stopOnHurt": true
+      },
+      {
+       "code": "idle",
+       "animation": "peck",
+       "priority": 1.1,
+       "minduration": 1500,
+       "maxduration": 4000,
+       "mincooldown": 4000,
+       "maxcooldown": 10000
+      },
+      {
+       "code": "wander",
+       "animation": "walk",
+       "priority": 1.0,
+       "movespeed": 0.005,
+       "animationSpeed": 1.6,
+       "maxDistanceToSpawn": 6
+      }
+     ]
+    }
+   ]
+  },
+  "spawnconditionsByType": {
+   "*-mallard-adult-*": {
+    "climate": {
+     "minTemp": -12,
+     "maxTemp": 28,
+     "minRain": 0.2
+    }
+   },
+   "*-teal-adult-*": {
+    "climate": {
+     "minTemp": -12,
+     "maxTemp": 26,
+     "minRain": 0.25
+    }
+   },
+   "*-eider-adult-*": {
+    "climate": {
+     "minTemp": -25,
+     "maxTemp": 10,
+     "minRain": 0.1
+    }
+   },
+   "*-merganser-adult-*": {
+    "climate": {
+     "minTemp": -15,
+     "maxTemp": 20,
+     "minRain": 0.3,
+     "minForest": 0.2
+    }
+   },
+   "*-woodduck-adult-*": {
+    "climate": {
+     "minTemp": -6,
+     "maxTemp": 28,
+     "minRain": 0.4,
+     "minForest": 0.4
+    }
+   },
+   "*": null
+  }
+ },
+ "sounds": {}
+}

@@ -1,0 +1,980 @@
+{
+ "code": "wader",
+ "class": "EntityAgent",
+ "variantgroups": [
+  {
+   "code": "type",
+   "states": [
+    "heron",
+    "egret",
+    "stork",
+    "crane",
+    "flamingo"
+   ]
+  },
+  {
+   "code": "age",
+   "states": [
+    "adult",
+    "chick"
+   ]
+  },
+  {
+   "code": "gender",
+   "states": [
+    "male",
+    "female"
+   ]
+  }
+ ],
+ "tags": [
+  "animal",
+  "huntable",
+  "habitat-land",
+  "livingwild-flier"
+ ],
+ "weight": 2,
+ "hitboxSizeByType": {
+  "*-heron-chick-*": {
+   "x": 0.33,
+   "y": 0.715
+  },
+  "*-heron-*": {
+   "x": 0.6,
+   "y": 1.3
+  },
+  "*-egret-chick-*": {
+   "x": 0.281,
+   "y": 0.608
+  },
+  "*-egret-*": {
+   "x": 0.51,
+   "y": 1.105
+  },
+  "*-stork-chick-*": {
+   "x": 0.38,
+   "y": 0.822
+  },
+  "*-stork-*": {
+   "x": 0.69,
+   "y": 1.495
+  },
+  "*-crane-chick-*": {
+   "x": 0.396,
+   "y": 0.858
+  },
+  "*-crane-*": {
+   "x": 0.72,
+   "y": 1.56
+  },
+  "*-flamingo-chick-*": {
+   "x": 0.363,
+   "y": 0.787
+  },
+  "*-flamingo-*": {
+   "x": 0.66,
+   "y": 1.43
+  }
+ },
+ "deadHitboxSizeByType": {
+  "*-heron-chick-*": {
+   "x": 0.33,
+   "y": 0.357
+  },
+  "*-heron-*": {
+   "x": 0.6,
+   "y": 0.65
+  },
+  "*-egret-chick-*": {
+   "x": 0.281,
+   "y": 0.304
+  },
+  "*-egret-*": {
+   "x": 0.51,
+   "y": 0.552
+  },
+  "*-stork-chick-*": {
+   "x": 0.38,
+   "y": 0.411
+  },
+  "*-stork-*": {
+   "x": 0.69,
+   "y": 0.748
+  },
+  "*-crane-chick-*": {
+   "x": 0.396,
+   "y": 0.429
+  },
+  "*-crane-*": {
+   "x": 0.72,
+   "y": 0.78
+  },
+  "*-flamingo-chick-*": {
+   "x": 0.363,
+   "y": 0.394
+  },
+  "*-flamingo-*": {
+   "x": 0.66,
+   "y": 0.715
+  }
+ },
+ "eyeHeight": 1.04,
+ "attributes": {
+  "livingwildFlight": {
+   "speed": 0.024,
+   "cruise": 10,
+   "soars": true,
+   "landsOnWater": false,
+   "nocturnal": false,
+   "fleeRange": 16,
+   "flightChance": 0.5,
+   "glideAnim": "glide"
+  },
+  "livingwildPlan": "wader",
+  "creatureDiet": {
+   "foodCategories": [
+    "Grain",
+    "Fruit",
+    "Protein"
+   ],
+   "foodTags": [
+    "seed",
+    "berry"
+   ]
+  }
+ },
+ "client": {
+  "renderer": "Shape",
+  "shape": {
+   "base": "livingwild:entity/bird/wader"
+  },
+  "texturesByType": {
+   "*-heron-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/wader/heron-chick"
+    }
+   },
+   "*-egret-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/wader/egret-chick"
+    }
+   },
+   "*-stork-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/wader/stork-chick"
+    }
+   },
+   "*-crane-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/wader/crane-chick"
+    }
+   },
+   "*-flamingo-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/wader/flamingo-chick"
+    }
+   },
+   "*-heron-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/wader/heron"
+    }
+   },
+   "*-heron-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/wader/heron"
+    }
+   },
+   "*-egret-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/wader/egret"
+    }
+   },
+   "*-egret-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/wader/egret"
+    }
+   },
+   "*-stork-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/wader/stork"
+    }
+   },
+   "*-stork-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/wader/stork"
+    }
+   },
+   "*-crane-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/wader/crane"
+    }
+   },
+   "*-crane-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/wader/crane"
+    }
+   },
+   "*-flamingo-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/wader/flamingo"
+    }
+   },
+   "*-flamingo-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/wader/flamingo"
+    }
+   }
+  },
+  "sizeByType": {
+   "*-heron-chick-*": 0.55,
+   "*-heron-*": 1.0,
+   "*-egret-chick-*": 0.468,
+   "*-egret-*": 0.85,
+   "*-stork-chick-*": 0.632,
+   "*-stork-*": 1.15,
+   "*-crane-chick-*": 0.66,
+   "*-crane-*": 1.2,
+   "*-flamingo-chick-*": 0.605,
+   "*-flamingo-*": 1.1
+  },
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 1.1251
+   },
+   {
+    "code": "floatupwhenstuck",
+    "onlyWhenDead": true
+   },
+   {
+    "code": "interpolateposition"
+   },
+   {
+    "code": "harvestable"
+   },
+   {
+    "code": "health"
+   }
+  ],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "blendMode": "AddAverage",
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   },
+   {
+    "code": "walk",
+    "animation": "walk",
+    "blendMode": "Average",
+    "animationSpeed": 1.5
+   },
+   {
+    "code": "hop",
+    "animation": "hop",
+    "blendMode": "Average",
+    "animationSpeed": 1.5
+   },
+   {
+    "code": "fly",
+    "animation": "fly",
+    "blendMode": "Average",
+    "weight": 10,
+    "supressDefaultAnimation": true
+   },
+   {
+    "code": "glide",
+    "animation": "glide",
+    "blendMode": "Average",
+    "weight": 10,
+    "supressDefaultAnimation": true
+   },
+   {
+    "code": "peck",
+    "animation": "peck",
+    "blendMode": "Average"
+   },
+   {
+    "code": "sleep",
+    "animation": "sleep",
+    "blendMode": "Average",
+    "easeInSpeed": 4,
+    "easeOutSpeed": 4,
+    "weight": 5
+   },
+   {
+    "code": "swim",
+    "animation": "swim",
+    "blendMode": "Average",
+    "triggeredBy": {
+     "onControls": [
+      "swim"
+     ]
+    }
+   },
+   {
+    "code": "hurt",
+    "animation": "hurt",
+    "blendMode": "AddAverage",
+    "weight": 10,
+    "animationSpeed": 2
+   },
+   {
+    "code": "die",
+    "animation": "die",
+    "blendMode": "Average",
+    "weight": 20,
+    "triggeredBy": {
+     "onControls": [
+      "dead"
+     ]
+    }
+   }
+  ]
+ },
+ "server": {
+  "behaviorsByType": {
+   "*-adult-*": [
+    {
+     "code": "repulseagents"
+    },
+    {
+     "code": "controlledphysics",
+     "stepHeight": 1.1251
+    },
+    {
+     "code": "health",
+     "currenthealthByType": {
+      "*-heron-chick-*": 2.4,
+      "*-heron-*": 6.0,
+      "*-egret-chick-*": 1.7,
+      "*-egret-*": 4.3,
+      "*-stork-chick-*": 3.3,
+      "*-stork-*": 8.3,
+      "*-crane-chick-*": 3.7,
+      "*-crane-*": 9.3,
+      "*-flamingo-chick-*": 3.0,
+      "*-flamingo-*": 7.5
+     },
+     "maxhealthByType": {
+      "*-heron-chick-*": 2.4,
+      "*-heron-*": 6.0,
+      "*-egret-chick-*": 1.7,
+      "*-egret-*": 4.3,
+      "*-stork-chick-*": 3.3,
+      "*-stork-*": 8.3,
+      "*-crane-chick-*": 3.7,
+      "*-crane-*": 9.3,
+      "*-flamingo-chick-*": 3.0,
+      "*-flamingo-*": 7.5
+     }
+    },
+    {
+     "code": "deaddecay",
+     "hoursToDecay": 48
+    },
+    {
+     "code": "floatupwhenstuck",
+     "onlyWhenDead": true
+    },
+    {
+     "code": "harvestable",
+     "dropsByType": {
+      "*-heron-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.54,
+         "var": 0
+        }
+       }
+      ],
+      "*-heron-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.8,
+         "var": 0.36
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 12.0,
+         "var": 2
+        }
+       }
+      ],
+      "*-egret-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.333,
+         "var": 0
+        }
+       }
+      ],
+      "*-egret-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.11,
+         "var": 0.22
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 9.7,
+         "var": 2
+        }
+       }
+      ],
+      "*-stork-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.8220000000000001,
+         "var": 0
+        }
+       }
+      ],
+      "*-stork-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 2.74,
+         "var": 0.55
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 15.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-crane-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.9329999999999999,
+         "var": 0
+        }
+       }
+      ],
+      "*-crane-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 3.11,
+         "var": 0.62
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 16.4,
+         "var": 2
+        }
+       }
+      ],
+      "*-flamingo-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.72,
+         "var": 0
+        }
+       }
+      ],
+      "*-flamingo-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 2.4,
+         "var": 0.48
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 14.0,
+         "var": 2
+        }
+       }
+      ]
+     }
+    },
+    {
+     "code": "breathe"
+    },
+    {
+     "code": "emotionstates",
+     "states": [
+      {
+       "code": "fleeondamage",
+       "chance": 1,
+       "slot": 0,
+       "priority": 2,
+       "accumType": "max"
+      },
+      {
+       "code": "alarmherdondamage",
+       "chance": 1,
+       "slot": 1,
+       "priority": 1,
+       "accumType": "max"
+      }
+     ]
+    },
+    {
+     "code": "taskai",
+     "aiCreatureType": "LandCreature",
+     "aitasks": [
+      {
+       "code": "fleeentity",
+       "entityCodes": [
+        "player",
+        "wolf-*",
+        "fox-*",
+        "hyena-*",
+        "bear-*",
+        "livingwild:raptor-*",
+        "livingwild:owl-*"
+       ],
+       "priority": 1.6,
+       "movespeed": 0.035,
+       "seekingRange": 6,
+       "animation": "walk",
+       "animationSpeed": 2
+      },
+      {
+       "code": "getoutofwater",
+       "priority": 1.5,
+       "movespeed": 0.02,
+       "animation": "walk",
+       "animationSpeed": 1.5
+      },
+      {
+       "code": "idle",
+       "animation": "sleep",
+       "priority": 1.4,
+       "priorityForCancel": 1.5,
+       "minduration": 30000,
+       "maxduration": 120000,
+       "mincooldown": 2000,
+       "maxcooldown": 8000,
+       "duringDayTimeFrames": [
+        {
+         "fromHour": 21,
+         "toHour": 24
+        },
+        {
+         "fromHour": 0,
+         "toHour": 5
+        }
+       ],
+       "stopOnHurt": true
+      },
+      {
+       "code": "idle",
+       "animation": "peck",
+       "priority": 1.2,
+       "minduration": 1500,
+       "maxduration": 5000,
+       "mincooldown": 3000,
+       "maxcooldown": 12000,
+       "stopOnHurt": true
+      },
+      {
+       "code": "wander",
+       "animation": "walk",
+       "priority": 1.0,
+       "movespeed": 0.006,
+       "animationSpeed": 1.4,
+       "preferredLightLevel": 15,
+       "maxDistanceToSpawn": 12
+      },
+      {
+       "code": "lookaround",
+       "priority": 0.5
+      }
+     ]
+    },
+    {
+     "code": "livingwild.flight"
+    }
+   ],
+   "*": [
+    {
+     "code": "repulseagents"
+    },
+    {
+     "code": "controlledphysics",
+     "stepHeight": 1.1251
+    },
+    {
+     "code": "health",
+     "currenthealthByType": {
+      "*-heron-chick-*": 2.4,
+      "*-heron-*": 6.0,
+      "*-egret-chick-*": 1.7,
+      "*-egret-*": 4.3,
+      "*-stork-chick-*": 3.3,
+      "*-stork-*": 8.3,
+      "*-crane-chick-*": 3.7,
+      "*-crane-*": 9.3,
+      "*-flamingo-chick-*": 3.0,
+      "*-flamingo-*": 7.5
+     },
+     "maxhealthByType": {
+      "*-heron-chick-*": 2.4,
+      "*-heron-*": 6.0,
+      "*-egret-chick-*": 1.7,
+      "*-egret-*": 4.3,
+      "*-stork-chick-*": 3.3,
+      "*-stork-*": 8.3,
+      "*-crane-chick-*": 3.7,
+      "*-crane-*": 9.3,
+      "*-flamingo-chick-*": 3.0,
+      "*-flamingo-*": 7.5
+     }
+    },
+    {
+     "code": "deaddecay",
+     "hoursToDecay": 24
+    },
+    {
+     "code": "floatupwhenstuck",
+     "onlyWhenDead": true
+    },
+    {
+     "code": "harvestable",
+     "dropsByType": {
+      "*-heron-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.54,
+         "var": 0
+        }
+       }
+      ],
+      "*-heron-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.8,
+         "var": 0.36
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 12.0,
+         "var": 2
+        }
+       }
+      ],
+      "*-egret-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.333,
+         "var": 0
+        }
+       }
+      ],
+      "*-egret-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.11,
+         "var": 0.22
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 9.7,
+         "var": 2
+        }
+       }
+      ],
+      "*-stork-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.8220000000000001,
+         "var": 0
+        }
+       }
+      ],
+      "*-stork-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 2.74,
+         "var": 0.55
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 15.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-crane-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.9329999999999999,
+         "var": 0
+        }
+       }
+      ],
+      "*-crane-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 3.11,
+         "var": 0.62
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 16.4,
+         "var": 2
+        }
+       }
+      ],
+      "*-flamingo-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.72,
+         "var": 0
+        }
+       }
+      ],
+      "*-flamingo-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 2.4,
+         "var": 0.48
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 14.0,
+         "var": 2
+        }
+       }
+      ]
+     }
+    },
+    {
+     "code": "breathe"
+    },
+    {
+     "code": "grow",
+     "hoursToGrow": 355,
+     "adultEntityCodesByType": {
+      "*-heron-*-male": [
+       "livingwild:wader-heron-adult-male"
+      ],
+      "*-heron-*-female": [
+       "livingwild:wader-heron-adult-female"
+      ],
+      "*-egret-*-male": [
+       "livingwild:wader-egret-adult-male"
+      ],
+      "*-egret-*-female": [
+       "livingwild:wader-egret-adult-female"
+      ],
+      "*-stork-*-male": [
+       "livingwild:wader-stork-adult-male"
+      ],
+      "*-stork-*-female": [
+       "livingwild:wader-stork-adult-female"
+      ],
+      "*-crane-*-male": [
+       "livingwild:wader-crane-adult-male"
+      ],
+      "*-crane-*-female": [
+       "livingwild:wader-crane-adult-female"
+      ],
+      "*-flamingo-*-male": [
+       "livingwild:wader-flamingo-adult-male"
+      ],
+      "*-flamingo-*-female": [
+       "livingwild:wader-flamingo-adult-female"
+      ]
+     }
+    },
+    {
+     "code": "emotionstates",
+     "states": [
+      {
+       "code": "fleeondamage",
+       "chance": 1,
+       "slot": 0,
+       "priority": 2,
+       "accumType": "max"
+      }
+     ]
+    },
+    {
+     "code": "taskai",
+     "aiCreatureType": "LandCreature",
+     "aitasks": [
+      {
+       "code": "fleeentity",
+       "entityCodes": [
+        "player",
+        "wolf-*",
+        "fox-*",
+        "hyena-*",
+        "bear-*",
+        "livingwild:raptor-*",
+        "livingwild:owl-*"
+       ],
+       "priority": 1.6,
+       "movespeed": 0.02,
+       "seekingRange": 5,
+       "animation": "walk",
+       "animationSpeed": 2.5
+      },
+      {
+       "code": "getoutofwater",
+       "priority": 1.5,
+       "movespeed": 0.015,
+       "animation": "walk",
+       "animationSpeed": 1.5
+      },
+      {
+       "code": "stayclosetoentity",
+       "priority": 1.4,
+       "entityCode": "livingwild:wader-*-adult-female",
+       "movespeed": 0.012,
+       "maxDistance": 4,
+       "searchRange": 20,
+       "animation": "walk",
+       "animationSpeed": 2
+      },
+      {
+       "code": "idle",
+       "animation": "sleep",
+       "priority": 1.2,
+       "minduration": 20000,
+       "maxduration": 60000,
+       "mincooldown": 5000,
+       "maxcooldown": 20000,
+       "stopOnHurt": true
+      },
+      {
+       "code": "idle",
+       "animation": "peck",
+       "priority": 1.1,
+       "minduration": 1500,
+       "maxduration": 4000,
+       "mincooldown": 4000,
+       "maxcooldown": 10000
+      },
+      {
+       "code": "wander",
+       "animation": "walk",
+       "priority": 1.0,
+       "movespeed": 0.005,
+       "animationSpeed": 1.6,
+       "maxDistanceToSpawn": 6
+      }
+     ]
+    }
+   ]
+  },
+  "spawnconditionsByType": {
+   "*-heron-adult-*": {
+    "climate": {
+     "minTemp": -6,
+     "maxTemp": 30,
+     "minRain": 0.3
+    }
+   },
+   "*-egret-adult-*": {
+    "climate": {
+     "minTemp": 8,
+     "maxTemp": 34,
+     "minRain": 0.35
+    }
+   },
+   "*-stork-adult-*": {
+    "climate": {
+     "minTemp": 2,
+     "maxTemp": 30,
+     "minRain": 0.25,
+     "maxForest": 0.5
+    }
+   },
+   "*-crane-adult-*": {
+    "climate": {
+     "minTemp": -6,
+     "maxTemp": 24,
+     "minRain": 0.3
+    }
+   },
+   "*-flamingo-adult-*": {
+    "climate": {
+     "minTemp": 14,
+     "maxTemp": 36,
+     "minRain": 0.05,
+     "maxRain": 0.6
+    }
+   },
+   "*": null
+  }
+ },
+ "sounds": {}
+}

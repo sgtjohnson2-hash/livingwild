@@ -1,0 +1,154 @@
+{
+ "code": "wildnest",
+ "class": "LivingWildNest",
+ "variantgroups": [
+  {
+   "code": "eggs",
+   "states": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  }
+ ],
+ "shapeByType": {
+  "*-0": {
+   "base": "livingwild:block/wildnest-0"
+  },
+  "*-1": {
+   "base": "livingwild:block/wildnest-1"
+  },
+  "*-2": {
+   "base": "livingwild:block/wildnest-2"
+  },
+  "*-3": {
+   "base": "livingwild:block/wildnest-3"
+  },
+  "*-4": {
+   "base": "livingwild:block/wildnest-4"
+  }
+ },
+ "textures": {
+  "twigs": {
+   "base": "livingwild:block/wildnest-twigs"
+  },
+  "egg": {
+   "base": "livingwild:block/wildnest-egg"
+  }
+ },
+ "blockmaterial": "Plant",
+ "drawtype": "json",
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "replaceable": 4000,
+ "resistance": 0.3,
+ "collisionbox": {
+  "x1": 0.125,
+  "y1": 0,
+  "z1": 0.125,
+  "x2": 0.875,
+  "y2": 0.22,
+  "z2": 0.875
+ },
+ "selectionbox": {
+  "x1": 0.125,
+  "y1": 0,
+  "z1": 0.125,
+  "x2": 0.875,
+  "y2": 0.22,
+  "z2": 0.875
+ },
+ "dropsByType": {
+  "*-0": [
+   {
+    "type": "item",
+    "code": "game:stick",
+    "quantity": {
+     "avg": 1
+    }
+   }
+  ],
+  "*-1": [
+   {
+    "type": "item",
+    "code": "game:stick",
+    "quantity": {
+     "avg": 1
+    }
+   },
+   {
+    "type": "item",
+    "code": "game:egg-chicken-raw",
+    "quantity": {
+     "avg": 1
+    }
+   }
+  ],
+  "*-2": [
+   {
+    "type": "item",
+    "code": "game:stick",
+    "quantity": {
+     "avg": 1
+    }
+   },
+   {
+    "type": "item",
+    "code": "game:egg-chicken-raw",
+    "quantity": {
+     "avg": 2
+    }
+   }
+  ],
+  "*-3": [
+   {
+    "type": "item",
+    "code": "game:stick",
+    "quantity": {
+     "avg": 1
+    }
+   },
+   {
+    "type": "item",
+    "code": "game:egg-chicken-raw",
+    "quantity": {
+     "avg": 3
+    }
+   }
+  ],
+  "*-4": [
+   {
+    "type": "item",
+    "code": "game:stick",
+    "quantity": {
+     "avg": 1
+    }
+   },
+   {
+    "type": "item",
+    "code": "game:egg-chicken-raw",
+    "quantity": {
+     "avg": 4
+    }
+   }
+  ]
+ },
+ "sounds": {
+  "place": "game:block/plant",
+  "break": "game:block/plant",
+  "hit": "game:block/plant"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ]
+ },
+ "materialDensity": 200
+}

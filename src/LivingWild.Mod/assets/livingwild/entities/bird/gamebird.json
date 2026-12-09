@@ -1,0 +1,1208 @@
+{
+ "code": "gamebird",
+ "class": "EntityAgent",
+ "variantgroups": [
+  {
+   "code": "type",
+   "states": [
+    "grouse",
+    "ptarmigan",
+    "pheasant",
+    "partridge",
+    "quail",
+    "turkey",
+    "capercaillie"
+   ]
+  },
+  {
+   "code": "age",
+   "states": [
+    "adult",
+    "chick"
+   ]
+  },
+  {
+   "code": "gender",
+   "states": [
+    "male",
+    "female"
+   ]
+  }
+ ],
+ "tags": [
+  "animal",
+  "huntable",
+  "habitat-land",
+  "livingwild-flier"
+ ],
+ "weight": 2,
+ "hitboxSizeByType": {
+  "*-grouse-chick-*": {
+   "x": 0.303,
+   "y": 0.275
+  },
+  "*-grouse-*": {
+   "x": 0.55,
+   "y": 0.5
+  },
+  "*-ptarmigan-chick-*": {
+   "x": 0.242,
+   "y": 0.22
+  },
+  "*-ptarmigan-*": {
+   "x": 0.44,
+   "y": 0.4
+  },
+  "*-pheasant-chick-*": {
+   "x": 0.333,
+   "y": 0.303
+  },
+  "*-pheasant-*": {
+   "x": 0.605,
+   "y": 0.55
+  },
+  "*-partridge-chick-*": {
+   "x": 0.227,
+   "y": 0.206
+  },
+  "*-partridge-*": {
+   "x": 0.413,
+   "y": 0.375
+  },
+  "*-quail-chick-*": {
+   "x": 0.151,
+   "y": 0.138
+  },
+  "*-quail-*": {
+   "x": 0.275,
+   "y": 0.25
+  },
+  "*-turkey-chick-*": {
+   "x": 0.575,
+   "y": 0.522
+  },
+  "*-turkey-*": {
+   "x": 1.045,
+   "y": 0.95
+  },
+  "*-capercaillie-chick-*": {
+   "x": 0.484,
+   "y": 0.44
+  },
+  "*-capercaillie-*": {
+   "x": 0.88,
+   "y": 0.8
+  }
+ },
+ "deadHitboxSizeByType": {
+  "*-grouse-chick-*": {
+   "x": 0.303,
+   "y": 0.138
+  },
+  "*-grouse-*": {
+   "x": 0.55,
+   "y": 0.25
+  },
+  "*-ptarmigan-chick-*": {
+   "x": 0.242,
+   "y": 0.11
+  },
+  "*-ptarmigan-*": {
+   "x": 0.44,
+   "y": 0.2
+  },
+  "*-pheasant-chick-*": {
+   "x": 0.333,
+   "y": 0.151
+  },
+  "*-pheasant-*": {
+   "x": 0.605,
+   "y": 0.275
+  },
+  "*-partridge-chick-*": {
+   "x": 0.227,
+   "y": 0.103
+  },
+  "*-partridge-*": {
+   "x": 0.413,
+   "y": 0.188
+  },
+  "*-quail-chick-*": {
+   "x": 0.151,
+   "y": 0.069
+  },
+  "*-quail-*": {
+   "x": 0.275,
+   "y": 0.125
+  },
+  "*-turkey-chick-*": {
+   "x": 0.575,
+   "y": 0.261
+  },
+  "*-turkey-*": {
+   "x": 1.045,
+   "y": 0.475
+  },
+  "*-capercaillie-chick-*": {
+   "x": 0.484,
+   "y": 0.22
+  },
+  "*-capercaillie-*": {
+   "x": 0.88,
+   "y": 0.4
+  }
+ },
+ "eyeHeight": 0.4,
+ "attributes": {
+  "livingwildFlight": {
+   "speed": 0.028,
+   "cruise": 3,
+   "soars": false,
+   "landsOnWater": false,
+   "nocturnal": false,
+   "fleeRange": 9,
+   "flightChance": 0.15,
+   "glideAnim": "fly"
+  },
+  "livingwildPlan": "gamebird",
+  "creatureDiet": {
+   "foodCategories": [
+    "Grain",
+    "Fruit",
+    "Protein"
+   ],
+   "foodTags": [
+    "seed",
+    "berry"
+   ]
+  }
+ },
+ "client": {
+  "renderer": "Shape",
+  "shape": {
+   "base": "livingwild:entity/bird/gamebird"
+  },
+  "texturesByType": {
+   "*-grouse-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/grouse-chick"
+    }
+   },
+   "*-ptarmigan-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/ptarmigan-chick"
+    }
+   },
+   "*-pheasant-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/pheasant-chick"
+    }
+   },
+   "*-partridge-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/partridge-chick"
+    }
+   },
+   "*-quail-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/quail-chick"
+    }
+   },
+   "*-turkey-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/turkey-chick"
+    }
+   },
+   "*-capercaillie-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/capercaillie-chick"
+    }
+   },
+   "*-grouse-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/grouse-female"
+    }
+   },
+   "*-grouse-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/grouse"
+    }
+   },
+   "*-ptarmigan-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/ptarmigan"
+    }
+   },
+   "*-ptarmigan-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/ptarmigan"
+    }
+   },
+   "*-pheasant-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/pheasant-female"
+    }
+   },
+   "*-pheasant-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/pheasant"
+    }
+   },
+   "*-partridge-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/partridge"
+    }
+   },
+   "*-partridge-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/partridge"
+    }
+   },
+   "*-quail-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/quail"
+    }
+   },
+   "*-quail-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/quail"
+    }
+   },
+   "*-turkey-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/turkey-female"
+    }
+   },
+   "*-turkey-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/turkey"
+    }
+   },
+   "*-capercaillie-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/capercaillie-female"
+    }
+   },
+   "*-capercaillie-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/gamebird/capercaillie"
+    }
+   }
+  },
+  "sizeByType": {
+   "*-grouse-chick-*": 0.55,
+   "*-grouse-*": 1.0,
+   "*-ptarmigan-chick-*": 0.44,
+   "*-ptarmigan-*": 0.8,
+   "*-pheasant-chick-*": 0.605,
+   "*-pheasant-*": 1.1,
+   "*-partridge-chick-*": 0.413,
+   "*-partridge-*": 0.75,
+   "*-quail-chick-*": 0.275,
+   "*-quail-*": 0.5,
+   "*-turkey-chick-*": 1.045,
+   "*-turkey-*": 1.9,
+   "*-capercaillie-chick-*": 0.88,
+   "*-capercaillie-*": 1.6
+  },
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 1.1251
+   },
+   {
+    "code": "floatupwhenstuck",
+    "onlyWhenDead": true
+   },
+   {
+    "code": "interpolateposition"
+   },
+   {
+    "code": "harvestable"
+   },
+   {
+    "code": "health"
+   }
+  ],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "blendMode": "AddAverage",
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   },
+   {
+    "code": "walk",
+    "animation": "walk",
+    "blendMode": "Average",
+    "animationSpeed": 1.5
+   },
+   {
+    "code": "hop",
+    "animation": "hop",
+    "blendMode": "Average",
+    "animationSpeed": 1.5
+   },
+   {
+    "code": "fly",
+    "animation": "fly",
+    "blendMode": "Average",
+    "weight": 10,
+    "supressDefaultAnimation": true
+   },
+   {
+    "code": "glide",
+    "animation": "glide",
+    "blendMode": "Average",
+    "weight": 10,
+    "supressDefaultAnimation": true
+   },
+   {
+    "code": "peck",
+    "animation": "peck",
+    "blendMode": "Average"
+   },
+   {
+    "code": "sleep",
+    "animation": "sleep",
+    "blendMode": "Average",
+    "easeInSpeed": 4,
+    "easeOutSpeed": 4,
+    "weight": 5
+   },
+   {
+    "code": "swim",
+    "animation": "swim",
+    "blendMode": "Average",
+    "triggeredBy": {
+     "onControls": [
+      "swim"
+     ]
+    }
+   },
+   {
+    "code": "hurt",
+    "animation": "hurt",
+    "blendMode": "AddAverage",
+    "weight": 10,
+    "animationSpeed": 2
+   },
+   {
+    "code": "die",
+    "animation": "die",
+    "blendMode": "Average",
+    "weight": 20,
+    "triggeredBy": {
+     "onControls": [
+      "dead"
+     ]
+    }
+   }
+  ]
+ },
+ "server": {
+  "behaviorsByType": {
+   "*-adult-*": [
+    {
+     "code": "repulseagents"
+    },
+    {
+     "code": "controlledphysics",
+     "stepHeight": 1.1251
+    },
+    {
+     "code": "health",
+     "currenthealthByType": {
+      "*-grouse-chick-*": 1.8,
+      "*-grouse-*": 4.5,
+      "*-ptarmigan-chick-*": 1.2,
+      "*-ptarmigan-*": 3.0,
+      "*-pheasant-chick-*": 2.2,
+      "*-pheasant-*": 5.5,
+      "*-partridge-chick-*": 1.1,
+      "*-partridge-*": 2.8,
+      "*-quail-chick-*": 1,
+      "*-quail-*": 1.9,
+      "*-turkey-chick-*": 8.0,
+      "*-turkey-*": 20,
+      "*-capercaillie-chick-*": 5.5,
+      "*-capercaillie-*": 13.8
+     },
+     "maxhealthByType": {
+      "*-grouse-chick-*": 1.8,
+      "*-grouse-*": 4.5,
+      "*-ptarmigan-chick-*": 1.2,
+      "*-ptarmigan-*": 3.0,
+      "*-pheasant-chick-*": 2.2,
+      "*-pheasant-*": 5.5,
+      "*-partridge-chick-*": 1.1,
+      "*-partridge-*": 2.8,
+      "*-quail-chick-*": 1,
+      "*-quail-*": 1.9,
+      "*-turkey-chick-*": 8.0,
+      "*-turkey-*": 20,
+      "*-capercaillie-chick-*": 5.5,
+      "*-capercaillie-*": 13.8
+     }
+    },
+    {
+     "code": "deaddecay",
+     "hoursToDecay": 48
+    },
+    {
+     "code": "floatupwhenstuck",
+     "onlyWhenDead": true
+    },
+    {
+     "code": "harvestable",
+     "dropsByType": {
+      "*-grouse-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.36,
+         "var": 0
+        }
+       }
+      ],
+      "*-grouse-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.2,
+         "var": 0.24
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 10.0,
+         "var": 2
+        }
+       }
+      ],
+      "*-ptarmigan-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-ptarmigan-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.61,
+         "var": 0.12
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 8.0,
+         "var": 2
+        }
+       }
+      ],
+      "*-pheasant-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.48,
+         "var": 0
+        }
+       }
+      ],
+      "*-pheasant-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.6,
+         "var": 0.32
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 11.3,
+         "var": 2
+        }
+       }
+      ],
+      "*-partridge-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-partridge-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.51,
+         "var": 0.1
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 7.7,
+         "var": 2
+        }
+       }
+      ],
+      "*-quail-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-quail-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.5,
+         "var": 2
+        }
+       }
+      ],
+      "*-turkey-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.7999999999999998,
+         "var": 0
+        }
+       }
+      ],
+      "*-turkey-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 6,
+         "var": 1.2
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 24,
+         "var": 2
+        }
+       }
+      ],
+      "*-capercaillie-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.476,
+         "var": 0
+        }
+       }
+      ],
+      "*-capercaillie-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 4.92,
+         "var": 0.98
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 22.4,
+         "var": 2
+        }
+       }
+      ]
+     }
+    },
+    {
+     "code": "breathe"
+    },
+    {
+     "code": "emotionstates",
+     "states": [
+      {
+       "code": "fleeondamage",
+       "chance": 1,
+       "slot": 0,
+       "priority": 2,
+       "accumType": "max"
+      },
+      {
+       "code": "alarmherdondamage",
+       "chance": 1,
+       "slot": 1,
+       "priority": 1,
+       "accumType": "max"
+      }
+     ]
+    },
+    {
+     "code": "taskai",
+     "aiCreatureType": "LandCreature",
+     "aitasks": [
+      {
+       "code": "fleeentity",
+       "entityCodes": [
+        "player",
+        "wolf-*",
+        "fox-*",
+        "hyena-*",
+        "bear-*",
+        "livingwild:raptor-*",
+        "livingwild:owl-*"
+       ],
+       "priority": 1.6,
+       "movespeed": 0.035,
+       "seekingRange": 6,
+       "animation": "walk",
+       "animationSpeed": 2
+      },
+      {
+       "code": "getoutofwater",
+       "priority": 1.5,
+       "movespeed": 0.02,
+       "animation": "walk",
+       "animationSpeed": 1.5
+      },
+      {
+       "code": "idle",
+       "animation": "sleep",
+       "priority": 1.4,
+       "priorityForCancel": 1.5,
+       "minduration": 30000,
+       "maxduration": 120000,
+       "mincooldown": 2000,
+       "maxcooldown": 8000,
+       "duringDayTimeFrames": [
+        {
+         "fromHour": 21,
+         "toHour": 24
+        },
+        {
+         "fromHour": 0,
+         "toHour": 5
+        }
+       ],
+       "stopOnHurt": true
+      },
+      {
+       "code": "idle",
+       "animation": "peck",
+       "priority": 1.2,
+       "minduration": 1500,
+       "maxduration": 5000,
+       "mincooldown": 3000,
+       "maxcooldown": 12000,
+       "stopOnHurt": true
+      },
+      {
+       "code": "wander",
+       "animation": "walk",
+       "priority": 1.0,
+       "movespeed": 0.006,
+       "animationSpeed": 1.4,
+       "preferredLightLevel": 15,
+       "maxDistanceToSpawn": 12
+      },
+      {
+       "code": "lookaround",
+       "priority": 0.5
+      }
+     ]
+    },
+    {
+     "code": "livingwild.flight"
+    }
+   ],
+   "*": [
+    {
+     "code": "repulseagents"
+    },
+    {
+     "code": "controlledphysics",
+     "stepHeight": 1.1251
+    },
+    {
+     "code": "health",
+     "currenthealthByType": {
+      "*-grouse-chick-*": 1.8,
+      "*-grouse-*": 4.5,
+      "*-ptarmigan-chick-*": 1.2,
+      "*-ptarmigan-*": 3.0,
+      "*-pheasant-chick-*": 2.2,
+      "*-pheasant-*": 5.5,
+      "*-partridge-chick-*": 1.1,
+      "*-partridge-*": 2.8,
+      "*-quail-chick-*": 1,
+      "*-quail-*": 1.9,
+      "*-turkey-chick-*": 8.0,
+      "*-turkey-*": 20,
+      "*-capercaillie-chick-*": 5.5,
+      "*-capercaillie-*": 13.8
+     },
+     "maxhealthByType": {
+      "*-grouse-chick-*": 1.8,
+      "*-grouse-*": 4.5,
+      "*-ptarmigan-chick-*": 1.2,
+      "*-ptarmigan-*": 3.0,
+      "*-pheasant-chick-*": 2.2,
+      "*-pheasant-*": 5.5,
+      "*-partridge-chick-*": 1.1,
+      "*-partridge-*": 2.8,
+      "*-quail-chick-*": 1,
+      "*-quail-*": 1.9,
+      "*-turkey-chick-*": 8.0,
+      "*-turkey-*": 20,
+      "*-capercaillie-chick-*": 5.5,
+      "*-capercaillie-*": 13.8
+     }
+    },
+    {
+     "code": "deaddecay",
+     "hoursToDecay": 24
+    },
+    {
+     "code": "floatupwhenstuck",
+     "onlyWhenDead": true
+    },
+    {
+     "code": "harvestable",
+     "dropsByType": {
+      "*-grouse-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.36,
+         "var": 0
+        }
+       }
+      ],
+      "*-grouse-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.2,
+         "var": 0.24
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 10.0,
+         "var": 2
+        }
+       }
+      ],
+      "*-ptarmigan-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-ptarmigan-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.61,
+         "var": 0.12
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 8.0,
+         "var": 2
+        }
+       }
+      ],
+      "*-pheasant-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.48,
+         "var": 0
+        }
+       }
+      ],
+      "*-pheasant-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.6,
+         "var": 0.32
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 11.3,
+         "var": 2
+        }
+       }
+      ],
+      "*-partridge-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-partridge-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.51,
+         "var": 0.1
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 7.7,
+         "var": 2
+        }
+       }
+      ],
+      "*-quail-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-quail-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.5,
+         "var": 2
+        }
+       }
+      ],
+      "*-turkey-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.7999999999999998,
+         "var": 0
+        }
+       }
+      ],
+      "*-turkey-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 6,
+         "var": 1.2
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 24,
+         "var": 2
+        }
+       }
+      ],
+      "*-capercaillie-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.476,
+         "var": 0
+        }
+       }
+      ],
+      "*-capercaillie-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 4.92,
+         "var": 0.98
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 22.4,
+         "var": 2
+        }
+       }
+      ]
+     }
+    },
+    {
+     "code": "breathe"
+    },
+    {
+     "code": "grow",
+     "hoursToGrow": 213,
+     "adultEntityCodesByType": {
+      "*-grouse-*-male": [
+       "livingwild:gamebird-grouse-adult-male"
+      ],
+      "*-grouse-*-female": [
+       "livingwild:gamebird-grouse-adult-female"
+      ],
+      "*-ptarmigan-*-male": [
+       "livingwild:gamebird-ptarmigan-adult-male"
+      ],
+      "*-ptarmigan-*-female": [
+       "livingwild:gamebird-ptarmigan-adult-female"
+      ],
+      "*-pheasant-*-male": [
+       "livingwild:gamebird-pheasant-adult-male"
+      ],
+      "*-pheasant-*-female": [
+       "livingwild:gamebird-pheasant-adult-female"
+      ],
+      "*-partridge-*-male": [
+       "livingwild:gamebird-partridge-adult-male"
+      ],
+      "*-partridge-*-female": [
+       "livingwild:gamebird-partridge-adult-female"
+      ],
+      "*-quail-*-male": [
+       "livingwild:gamebird-quail-adult-male"
+      ],
+      "*-quail-*-female": [
+       "livingwild:gamebird-quail-adult-female"
+      ],
+      "*-turkey-*-male": [
+       "livingwild:gamebird-turkey-adult-male"
+      ],
+      "*-turkey-*-female": [
+       "livingwild:gamebird-turkey-adult-female"
+      ],
+      "*-capercaillie-*-male": [
+       "livingwild:gamebird-capercaillie-adult-male"
+      ],
+      "*-capercaillie-*-female": [
+       "livingwild:gamebird-capercaillie-adult-female"
+      ]
+     }
+    },
+    {
+     "code": "emotionstates",
+     "states": [
+      {
+       "code": "fleeondamage",
+       "chance": 1,
+       "slot": 0,
+       "priority": 2,
+       "accumType": "max"
+      }
+     ]
+    },
+    {
+     "code": "taskai",
+     "aiCreatureType": "LandCreature",
+     "aitasks": [
+      {
+       "code": "fleeentity",
+       "entityCodes": [
+        "player",
+        "wolf-*",
+        "fox-*",
+        "hyena-*",
+        "bear-*",
+        "livingwild:raptor-*",
+        "livingwild:owl-*"
+       ],
+       "priority": 1.6,
+       "movespeed": 0.02,
+       "seekingRange": 5,
+       "animation": "walk",
+       "animationSpeed": 2.5
+      },
+      {
+       "code": "getoutofwater",
+       "priority": 1.5,
+       "movespeed": 0.015,
+       "animation": "walk",
+       "animationSpeed": 1.5
+      },
+      {
+       "code": "stayclosetoentity",
+       "priority": 1.4,
+       "entityCode": "livingwild:gamebird-*-adult-female",
+       "movespeed": 0.012,
+       "maxDistance": 4,
+       "searchRange": 20,
+       "animation": "walk",
+       "animationSpeed": 2
+      },
+      {
+       "code": "idle",
+       "animation": "sleep",
+       "priority": 1.2,
+       "minduration": 20000,
+       "maxduration": 60000,
+       "mincooldown": 5000,
+       "maxcooldown": 20000,
+       "stopOnHurt": true
+      },
+      {
+       "code": "idle",
+       "animation": "peck",
+       "priority": 1.1,
+       "minduration": 1500,
+       "maxduration": 4000,
+       "mincooldown": 4000,
+       "maxcooldown": 10000
+      },
+      {
+       "code": "wander",
+       "animation": "walk",
+       "priority": 1.0,
+       "movespeed": 0.005,
+       "animationSpeed": 1.6,
+       "maxDistanceToSpawn": 6
+      }
+     ]
+    }
+   ]
+  },
+  "spawnconditionsByType": {
+   "*-grouse-adult-*": {
+    "climate": {
+     "minTemp": -15,
+     "maxTemp": 14,
+     "minRain": 0.3,
+     "minForest": 0.2,
+     "maxForest": 0.7
+    }
+   },
+   "*-ptarmigan-adult-*": {
+    "climate": {
+     "minTemp": -30,
+     "maxTemp": 4,
+     "minRain": 0.1,
+     "maxForest": 0.3
+    }
+   },
+   "*-pheasant-adult-*": {
+    "climate": {
+     "minTemp": -6,
+     "maxTemp": 26,
+     "minRain": 0.3,
+     "minForestOrShrubs": 0.3
+    }
+   },
+   "*-partridge-adult-*": {
+    "climate": {
+     "minTemp": -8,
+     "maxTemp": 24,
+     "minRain": 0.2,
+     "maxForest": 0.3
+    }
+   },
+   "*-quail-adult-*": {
+    "climate": {
+     "minTemp": 0,
+     "maxTemp": 30,
+     "minRain": 0.15,
+     "maxForest": 0.3
+    }
+   },
+   "*-turkey-adult-*": {
+    "climate": {
+     "minTemp": -8,
+     "maxTemp": 28,
+     "minRain": 0.3,
+     "minForest": 0.4
+    }
+   },
+   "*-capercaillie-adult-*": {
+    "climate": {
+     "minTemp": -20,
+     "maxTemp": 12,
+     "minRain": 0.35,
+     "minForest": 0.6
+    }
+   },
+   "*": null
+  }
+ },
+ "sounds": {}
+}

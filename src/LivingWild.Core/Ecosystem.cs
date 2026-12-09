@@ -338,10 +338,12 @@ namespace LivingWild.Core
                 // Territorial: how many of its kind share its home range, against what that much land would hold.
                 double share = 0;
                 double grown = Days(p.MaturityDays) * 0.5;
-                foreach (var o in HerdsNear(h.X, h.Z, p.HomeRange))
+                // A songbird pair defends the heart of its range, not all of it.
+                double tr = p.Flies && p.Social == Social.Pair ? p.HomeRange * 0.6 : p.HomeRange;
+                foreach (var o in HerdsNear(h.X, h.Z, tr))
                     // This year's chicks don't hold territories yet.
                     if (o.Sp == h.Sp && (!p.Flies || o.Type == h.Type)) foreach (var m in o.M) share += m.AgeDays(day) >= grown ? 1 : p.Flies ? 0 : 0.3;
-                double chunks = Math.PI * p.HomeRange * p.HomeRange / (S.ChunkSize * (double)S.ChunkSize);
+                double chunks = Math.PI * tr * tr / (S.ChunkSize * (double)S.ChunkSize);
                 double kr = Math.Max(Math.Max(1, p.GroupMin), p.DensityPerChunk * chunks * Math.Max(0.2, Suit(h.Sp, h.Type, r)) * S.Abundance);
                 return share / kr;
             }

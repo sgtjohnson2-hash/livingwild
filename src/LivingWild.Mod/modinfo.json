@@ -2,13 +2,13 @@
   "type": "code",
   "modid": "livingwild",
   "name": "Living Wild",
-  "version": "0.2.1",
-  "description": "Wild animals and fish become a living population: herds, packs, shoals and dens that live, breed, age, starve, hunt each other, spread and migrate with the seasons, even where no player is. Every vanilla animal and fish follows its real natural history (litters and spawning seasons, group life, diet, range, spawning runs). Off-screen populations are simulated as records and become real animals when their land loads. No population caps: food, cold, predators and room balance the numbers. Adds bear cubs. Server-side; on clients it is optional (gives the cubs cub proportions).",
+  "version": "0.3.0",
+  "description": "Wild animals, fish, birds and bats become a living population: herds, packs, flocks, shoals, dens, nests and roosts that live, breed, age, starve, hunt each other, spread and migrate with the seasons, even where no player is. Every vanilla animal and fish follows its real natural history; 63 kinds of birds and bats are added (songbirds, crows, doves, game birds, ducks, geese, herons, hawks and eagles, owls, seabirds, bats) that fly, nest, lay eggs you can take, and leave for the winter. Off-screen populations are simulated as records and become real animals when their land loads. No population caps. With The Murmur installed, animals in the blight's reach are infected and rise as infested versions of themselves. Needed on clients (new creatures and blocks).",
   "authors": [
     "Bill"
   ],
   "side": "Universal",
-  "requiredOnClient": false,
+  "requiredOnClient": true,
   "requiredOnServer": true,
   "dependencies": {
     "game": "1.22.0"

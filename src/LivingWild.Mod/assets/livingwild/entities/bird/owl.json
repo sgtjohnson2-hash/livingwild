@@ -1,0 +1,972 @@
+{
+ "code": "owl",
+ "class": "EntityAgent",
+ "variantgroups": [
+  {
+   "code": "type",
+   "states": [
+    "barnowl",
+    "tawny",
+    "longeared",
+    "snowy",
+    "eagleowl"
+   ]
+  },
+  {
+   "code": "age",
+   "states": [
+    "adult",
+    "chick"
+   ]
+  },
+  {
+   "code": "gender",
+   "states": [
+    "male",
+    "female"
+   ]
+  }
+ ],
+ "tags": [
+  "animal",
+  "huntable",
+  "habitat-land",
+  "livingwild-flier"
+ ],
+ "weight": 2,
+ "hitboxSizeByType": {
+  "*-barnowl-chick-*": {
+   "x": 0.257,
+   "y": 0.351
+  },
+  "*-barnowl-*": {
+   "x": 0.468,
+   "y": 0.637
+  },
+  "*-tawny-chick-*": {
+   "x": 0.303,
+   "y": 0.413
+  },
+  "*-tawny-*": {
+   "x": 0.55,
+   "y": 0.75
+  },
+  "*-longeared-chick-*": {
+   "x": 0.257,
+   "y": 0.351
+  },
+  "*-longeared-*": {
+   "x": 0.468,
+   "y": 0.637
+  },
+  "*-snowy-chick-*": {
+   "x": 0.393,
+   "y": 0.536
+  },
+  "*-snowy-*": {
+   "x": 0.715,
+   "y": 0.975
+  },
+  "*-eagleowl-chick-*": {
+   "x": 0.439,
+   "y": 0.598
+  },
+  "*-eagleowl-*": {
+   "x": 0.797,
+   "y": 1.087
+  }
+ },
+ "deadHitboxSizeByType": {
+  "*-barnowl-chick-*": {
+   "x": 0.257,
+   "y": 0.175
+  },
+  "*-barnowl-*": {
+   "x": 0.468,
+   "y": 0.319
+  },
+  "*-tawny-chick-*": {
+   "x": 0.303,
+   "y": 0.206
+  },
+  "*-tawny-*": {
+   "x": 0.55,
+   "y": 0.375
+  },
+  "*-longeared-chick-*": {
+   "x": 0.257,
+   "y": 0.175
+  },
+  "*-longeared-*": {
+   "x": 0.468,
+   "y": 0.319
+  },
+  "*-snowy-chick-*": {
+   "x": 0.393,
+   "y": 0.268
+  },
+  "*-snowy-*": {
+   "x": 0.715,
+   "y": 0.487
+  },
+  "*-eagleowl-chick-*": {
+   "x": 0.439,
+   "y": 0.299
+  },
+  "*-eagleowl-*": {
+   "x": 0.797,
+   "y": 0.543
+  }
+ },
+ "eyeHeight": 0.6,
+ "attributes": {
+  "livingwildFlight": {
+   "speed": 0.024,
+   "cruise": 8,
+   "soars": false,
+   "landsOnWater": false,
+   "nocturnal": true,
+   "fleeRange": 8,
+   "flightChance": 0.5,
+   "glideAnim": "glide"
+  },
+  "livingwildPlan": "owl",
+  "creatureDiet": {
+   "foodCategories": [
+    "Grain",
+    "Fruit",
+    "Protein"
+   ],
+   "foodTags": [
+    "seed",
+    "berry"
+   ]
+  }
+ },
+ "client": {
+  "renderer": "Shape",
+  "shape": {
+   "base": "livingwild:entity/bird/owl"
+  },
+  "texturesByType": {
+   "*-barnowl-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/owl/barnowl-chick"
+    }
+   },
+   "*-tawny-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/owl/tawny-chick"
+    }
+   },
+   "*-longeared-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/owl/longeared-chick"
+    }
+   },
+   "*-snowy-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/owl/snowy-chick"
+    }
+   },
+   "*-eagleowl-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/owl/eagleowl-chick"
+    }
+   },
+   "*-barnowl-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/owl/barnowl"
+    }
+   },
+   "*-barnowl-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/owl/barnowl"
+    }
+   },
+   "*-tawny-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/owl/tawny"
+    }
+   },
+   "*-tawny-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/owl/tawny"
+    }
+   },
+   "*-longeared-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/owl/longeared"
+    }
+   },
+   "*-longeared-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/owl/longeared"
+    }
+   },
+   "*-snowy-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/owl/snowy-female"
+    }
+   },
+   "*-snowy-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/owl/snowy"
+    }
+   },
+   "*-eagleowl-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/owl/eagleowl"
+    }
+   },
+   "*-eagleowl-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/owl/eagleowl"
+    }
+   }
+  },
+  "sizeByType": {
+   "*-barnowl-chick-*": 0.468,
+   "*-barnowl-*": 0.85,
+   "*-tawny-chick-*": 0.55,
+   "*-tawny-*": 1.0,
+   "*-longeared-chick-*": 0.468,
+   "*-longeared-*": 0.85,
+   "*-snowy-chick-*": 0.715,
+   "*-snowy-*": 1.3,
+   "*-eagleowl-chick-*": 0.797,
+   "*-eagleowl-*": 1.45
+  },
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 1.1251
+   },
+   {
+    "code": "floatupwhenstuck",
+    "onlyWhenDead": true
+   },
+   {
+    "code": "interpolateposition"
+   },
+   {
+    "code": "harvestable"
+   },
+   {
+    "code": "health"
+   }
+  ],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "blendMode": "AddAverage",
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   },
+   {
+    "code": "walk",
+    "animation": "walk",
+    "blendMode": "Average",
+    "animationSpeed": 1.5
+   },
+   {
+    "code": "hop",
+    "animation": "hop",
+    "blendMode": "Average",
+    "animationSpeed": 1.5
+   },
+   {
+    "code": "fly",
+    "animation": "fly",
+    "blendMode": "Average",
+    "weight": 10,
+    "supressDefaultAnimation": true
+   },
+   {
+    "code": "glide",
+    "animation": "glide",
+    "blendMode": "Average",
+    "weight": 10,
+    "supressDefaultAnimation": true
+   },
+   {
+    "code": "peck",
+    "animation": "peck",
+    "blendMode": "Average"
+   },
+   {
+    "code": "sleep",
+    "animation": "sleep",
+    "blendMode": "Average",
+    "easeInSpeed": 4,
+    "easeOutSpeed": 4,
+    "weight": 5
+   },
+   {
+    "code": "swim",
+    "animation": "swim",
+    "blendMode": "Average",
+    "triggeredBy": {
+     "onControls": [
+      "swim"
+     ]
+    }
+   },
+   {
+    "code": "hurt",
+    "animation": "hurt",
+    "blendMode": "AddAverage",
+    "weight": 10,
+    "animationSpeed": 2
+   },
+   {
+    "code": "die",
+    "animation": "die",
+    "blendMode": "Average",
+    "weight": 20,
+    "triggeredBy": {
+     "onControls": [
+      "dead"
+     ]
+    }
+   }
+  ]
+ },
+ "server": {
+  "behaviorsByType": {
+   "*-adult-*": [
+    {
+     "code": "repulseagents"
+    },
+    {
+     "code": "controlledphysics",
+     "stepHeight": 1.1251
+    },
+    {
+     "code": "health",
+     "currenthealthByType": {
+      "*-barnowl-chick-*": 1,
+      "*-barnowl-*": 2.4,
+      "*-tawny-chick-*": 1.2,
+      "*-tawny-*": 3.0,
+      "*-longeared-chick-*": 1,
+      "*-longeared-*": 2.4,
+      "*-snowy-chick-*": 1.9,
+      "*-snowy-*": 4.8,
+      "*-eagleowl-chick-*": 2.4,
+      "*-eagleowl-*": 6.1
+     },
+     "maxhealthByType": {
+      "*-barnowl-chick-*": 1,
+      "*-barnowl-*": 2.4,
+      "*-tawny-chick-*": 1.2,
+      "*-tawny-*": 3.0,
+      "*-longeared-chick-*": 1,
+      "*-longeared-*": 2.4,
+      "*-snowy-chick-*": 1.9,
+      "*-snowy-*": 4.8,
+      "*-eagleowl-chick-*": 2.4,
+      "*-eagleowl-*": 6.1
+     }
+    },
+    {
+     "code": "deaddecay",
+     "hoursToDecay": 48
+    },
+    {
+     "code": "floatupwhenstuck",
+     "onlyWhenDead": true
+    },
+    {
+     "code": "harvestable",
+     "dropsByType": {
+      "*-barnowl-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-barnowl-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.37,
+         "var": 0.07
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 7.2,
+         "var": 2
+        }
+       }
+      ],
+      "*-tawny-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-tawny-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.6,
+         "var": 0.12
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 8.0,
+         "var": 2
+        }
+       }
+      ],
+      "*-longeared-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-longeared-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.37,
+         "var": 0.07
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 7.2,
+         "var": 2
+        }
+       }
+      ],
+      "*-snowy-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.396,
+         "var": 0
+        }
+       }
+      ],
+      "*-snowy-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.32,
+         "var": 0.26
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 10.4,
+         "var": 2
+        }
+       }
+      ],
+      "*-eagleowl-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.549,
+         "var": 0
+        }
+       }
+      ],
+      "*-eagleowl-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.83,
+         "var": 0.37
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 12.1,
+         "var": 2
+        }
+       }
+      ]
+     }
+    },
+    {
+     "code": "breathe"
+    },
+    {
+     "code": "emotionstates",
+     "states": [
+      {
+       "code": "fleeondamage",
+       "chance": 1,
+       "slot": 0,
+       "priority": 2,
+       "accumType": "max"
+      },
+      {
+       "code": "alarmherdondamage",
+       "chance": 1,
+       "slot": 1,
+       "priority": 1,
+       "accumType": "max"
+      }
+     ]
+    },
+    {
+     "code": "taskai",
+     "aiCreatureType": "LandCreature",
+     "aitasks": [
+      {
+       "code": "fleeentity",
+       "entityCodes": [
+        "player",
+        "wolf-*",
+        "bear-*",
+        "hyena-*"
+       ],
+       "priority": 1.6,
+       "movespeed": 0.035,
+       "seekingRange": 6,
+       "animation": "walk",
+       "animationSpeed": 2
+      },
+      {
+       "code": "getoutofwater",
+       "priority": 1.5,
+       "movespeed": 0.02,
+       "animation": "walk",
+       "animationSpeed": 1.5
+      },
+      {
+       "code": "idle",
+       "animation": "sleep",
+       "priority": 1.4,
+       "priorityForCancel": 1.5,
+       "minduration": 30000,
+       "maxduration": 120000,
+       "mincooldown": 2000,
+       "maxcooldown": 8000,
+       "duringDayTimeFrames": [
+        {
+         "fromHour": 10,
+         "toHour": 18
+        }
+       ],
+       "stopOnHurt": true
+      },
+      {
+       "code": "idle",
+       "animation": "peck",
+       "priority": 1.2,
+       "minduration": 1500,
+       "maxduration": 5000,
+       "mincooldown": 3000,
+       "maxcooldown": 12000,
+       "stopOnHurt": true
+      },
+      {
+       "code": "wander",
+       "animation": "walk",
+       "priority": 1.0,
+       "movespeed": 0.006,
+       "animationSpeed": 1.4,
+       "preferredLightLevel": 15,
+       "maxDistanceToSpawn": 12
+      },
+      {
+       "code": "lookaround",
+       "priority": 0.5
+      }
+     ]
+    },
+    {
+     "code": "livingwild.flight"
+    }
+   ],
+   "*": [
+    {
+     "code": "repulseagents"
+    },
+    {
+     "code": "controlledphysics",
+     "stepHeight": 1.1251
+    },
+    {
+     "code": "health",
+     "currenthealthByType": {
+      "*-barnowl-chick-*": 1,
+      "*-barnowl-*": 2.4,
+      "*-tawny-chick-*": 1.2,
+      "*-tawny-*": 3.0,
+      "*-longeared-chick-*": 1,
+      "*-longeared-*": 2.4,
+      "*-snowy-chick-*": 1.9,
+      "*-snowy-*": 4.8,
+      "*-eagleowl-chick-*": 2.4,
+      "*-eagleowl-*": 6.1
+     },
+     "maxhealthByType": {
+      "*-barnowl-chick-*": 1,
+      "*-barnowl-*": 2.4,
+      "*-tawny-chick-*": 1.2,
+      "*-tawny-*": 3.0,
+      "*-longeared-chick-*": 1,
+      "*-longeared-*": 2.4,
+      "*-snowy-chick-*": 1.9,
+      "*-snowy-*": 4.8,
+      "*-eagleowl-chick-*": 2.4,
+      "*-eagleowl-*": 6.1
+     }
+    },
+    {
+     "code": "deaddecay",
+     "hoursToDecay": 24
+    },
+    {
+     "code": "floatupwhenstuck",
+     "onlyWhenDead": true
+    },
+    {
+     "code": "harvestable",
+     "dropsByType": {
+      "*-barnowl-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-barnowl-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.37,
+         "var": 0.07
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 7.2,
+         "var": 2
+        }
+       }
+      ],
+      "*-tawny-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-tawny-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.6,
+         "var": 0.12
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 8.0,
+         "var": 2
+        }
+       }
+      ],
+      "*-longeared-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-longeared-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.37,
+         "var": 0.07
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 7.2,
+         "var": 2
+        }
+       }
+      ],
+      "*-snowy-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.396,
+         "var": 0
+        }
+       }
+      ],
+      "*-snowy-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.32,
+         "var": 0.26
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 10.4,
+         "var": 2
+        }
+       }
+      ],
+      "*-eagleowl-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.549,
+         "var": 0
+        }
+       }
+      ],
+      "*-eagleowl-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.83,
+         "var": 0.37
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 12.1,
+         "var": 2
+        }
+       }
+      ]
+     }
+    },
+    {
+     "code": "breathe"
+    },
+    {
+     "code": "grow",
+     "hoursToGrow": 391,
+     "adultEntityCodesByType": {
+      "*-barnowl-*-male": [
+       "livingwild:owl-barnowl-adult-male"
+      ],
+      "*-barnowl-*-female": [
+       "livingwild:owl-barnowl-adult-female"
+      ],
+      "*-tawny-*-male": [
+       "livingwild:owl-tawny-adult-male"
+      ],
+      "*-tawny-*-female": [
+       "livingwild:owl-tawny-adult-female"
+      ],
+      "*-longeared-*-male": [
+       "livingwild:owl-longeared-adult-male"
+      ],
+      "*-longeared-*-female": [
+       "livingwild:owl-longeared-adult-female"
+      ],
+      "*-snowy-*-male": [
+       "livingwild:owl-snowy-adult-male"
+      ],
+      "*-snowy-*-female": [
+       "livingwild:owl-snowy-adult-female"
+      ],
+      "*-eagleowl-*-male": [
+       "livingwild:owl-eagleowl-adult-male"
+      ],
+      "*-eagleowl-*-female": [
+       "livingwild:owl-eagleowl-adult-female"
+      ]
+     }
+    },
+    {
+     "code": "emotionstates",
+     "states": [
+      {
+       "code": "fleeondamage",
+       "chance": 1,
+       "slot": 0,
+       "priority": 2,
+       "accumType": "max"
+      }
+     ]
+    },
+    {
+     "code": "taskai",
+     "aiCreatureType": "LandCreature",
+     "aitasks": [
+      {
+       "code": "fleeentity",
+       "entityCodes": [
+        "player",
+        "wolf-*",
+        "bear-*",
+        "hyena-*"
+       ],
+       "priority": 1.6,
+       "movespeed": 0.02,
+       "seekingRange": 5,
+       "animation": "walk",
+       "animationSpeed": 2.5
+      },
+      {
+       "code": "getoutofwater",
+       "priority": 1.5,
+       "movespeed": 0.015,
+       "animation": "walk",
+       "animationSpeed": 1.5
+      },
+      {
+       "code": "stayclosetoentity",
+       "priority": 1.4,
+       "entityCode": "livingwild:owl-*-adult-female",
+       "movespeed": 0.012,
+       "maxDistance": 4,
+       "searchRange": 20,
+       "animation": "walk",
+       "animationSpeed": 2
+      },
+      {
+       "code": "idle",
+       "animation": "sleep",
+       "priority": 1.2,
+       "minduration": 20000,
+       "maxduration": 60000,
+       "mincooldown": 5000,
+       "maxcooldown": 20000,
+       "stopOnHurt": true
+      },
+      {
+       "code": "idle",
+       "animation": "peck",
+       "priority": 1.1,
+       "minduration": 1500,
+       "maxduration": 4000,
+       "mincooldown": 4000,
+       "maxcooldown": 10000
+      },
+      {
+       "code": "wander",
+       "animation": "walk",
+       "priority": 1.0,
+       "movespeed": 0.005,
+       "animationSpeed": 1.6,
+       "maxDistanceToSpawn": 6
+      }
+     ]
+    }
+   ]
+  },
+  "spawnconditionsByType": {
+   "*-barnowl-adult-*": {
+    "climate": {
+     "minTemp": -4,
+     "maxTemp": 32,
+     "minRain": 0.15
+    }
+   },
+   "*-tawny-adult-*": {
+    "climate": {
+     "minTemp": -12,
+     "maxTemp": 24,
+     "minRain": 0.35,
+     "minForest": 0.4
+    }
+   },
+   "*-longeared-adult-*": {
+    "climate": {
+     "minTemp": -15,
+     "maxTemp": 24,
+     "minRain": 0.25,
+     "minForest": 0.3
+    }
+   },
+   "*-snowy-adult-*": {
+    "climate": {
+     "minTemp": -35,
+     "maxTemp": 2,
+     "minRain": 0.05,
+     "maxForest": 0.2
+    }
+   },
+   "*-eagleowl-adult-*": {
+    "climate": {
+     "minTemp": -25,
+     "maxTemp": 28,
+     "minRain": 0.05,
+     "minY": 0.95
+    }
+   },
+   "*": null
+  }
+ },
+ "sounds": {}
+}

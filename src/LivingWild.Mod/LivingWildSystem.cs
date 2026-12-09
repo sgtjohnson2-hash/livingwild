@@ -31,6 +31,7 @@ namespace LivingWild.Mod
         public Bodies Bodies;
         public Dens Dens;
         public LoadGovernor Governor;
+        public Blight Blight;
         readonly Queue<(int cx, int cz)> sampleQueue = new();
         readonly Dictionary<long, int> regionSampled = new();
         int simCursor;
@@ -117,6 +118,7 @@ namespace LivingWild.Mod
             Catalog.Build(Eco);
             Bodies = new Bodies(sapi, this);
             Dens = new Dens(sapi, this);
+            Blight = new Blight(sapi, this);
             sapi.Logger.Notification("[livingwild] {0} herds on record; tracking {1} animal types: {2}", Eco.Herds.Count, Eco.Habitats.Count, string.Join(", ", Catalog.Report.Take(80)));
             Publish(true);
             sapi.Event.RegisterGameTickListener(Tick, 1000, 1500);
@@ -147,6 +149,7 @@ namespace LivingWild.Mod
             // 1. Learn the land that loaded: climate, height, water, per region.
             while (sampleQueue.Count > 0 && sw.Elapsed.TotalMilliseconds < budget * 0.25) Sample(sampleQueue.Dequeue(), today);
 
+            Blight.Tick();
             // 2. Bodies: follow them, make them, move them.
             Bodies.Tick(factor, (int)Math.Max(1, Config.BodiesPerSecond * factor));
 
@@ -237,6 +240,37 @@ namespace LivingWild.Mod
         public void Died(Herd h, Member m, string cause, Herd killer) => Bodies?.OnRecordDeath(h, m, cause);
         public void Founded(Herd h, Herd from) { }
         public void Removed(Herd h) { }
+
+        // ---------------- birds ----------------
+        /// <summary>Where a bird's flock wants it: its nest or roost when resting or nesting, else where the flock is on record.</summary>
+        public Vintagestory.API.MathTools.Vec3d AnchorOf(Entity e, bool resting)
+        {
+            long id = e.Attributes.GetLong(Bodies.AttrHerd, 0);
+            if (id == 0 || Eco == null || !Eco.Herds.TryGetValue(id, out var h)) return null;
+            if (h.HasDen && h.DenPlaced && (resting || h.Mode is "den" or "hibernate")) return new Vintagestory.API.MathTools.Vec3d(h.DX, h.DY, h.DZ);
+            return new Vintagestory.API.MathTools.Vec3d(h.X, h.Y, h.Z);
+        }
+
+        /// <summary>Someone took eggs from a wild nest (or broke it): the bird that laid them loses them on the record.</summary>
+        public void EggTaken(BlockPos pos, int eggs)
+        {
+            if (Eco == null) return;
+            double today = sapi.World.Calendar.TotalDays;
+            foreach (var h in Eco.HerdsNear(pos.X, pos.Z, 64))
+            {
+                if (!h.NestPlaced || h.NX != pos.X || h.NY != pos.Y || h.NZ != pos.Z) continue;
+                for (int i = 0; i < eggs; i++)
+                {
+                    var f = h.M.FirstOrDefault(m => !m.Male && m.DueDay > 0 && m.LitterDue > 0);
+                    if (f == null) break;
+                    f.LitterDue--;
+                    if (f.LitterDue <= 0) { f.DueDay = -1; h.Note(today, "lost its whole clutch"); }
+                }
+                h.Note(today, eggs == 1 ? "an egg was taken from the nest" : $"{eggs} eggs were taken from the nest");
+                if (eggs > 1) h.NestPlaced = false;
+                return;
+            }
+        }
 
         // ---------------- for other mods ----------------
         /// <summary>
@@ -340,6 +374,8 @@ namespace LivingWild.Mod
             int active = Eco.Herds.Values.Sum(h => h.M.Count(m => m.Active));
             return $"{Eco.Herds.Count} herds, {animals} animals on record in {Eco.Regions.Count(r => r.Value.Seeded)} known regions; {bodies} have bodies loaded, {active} being simulated by the game.\n" +
                    $"Bodies made {Bodies?.Spawned}, game animals adopted {Bodies?.Adopted}, moved with their herd {Bodies?.Moved}, retired {Bodies?.Removed}, died in the world {Bodies?.DiedInWorld}. Dens found {Dens?.Placed} (dug {Dens?.Dug}).\n" +
+                   $"Birds: {Eco.Herds.Values.Count(h => h.NestPlaced)} nests with eggs in the world, {Eco.Herds.Values.Count(h => h.Mode == "away")} flocks away for the winter. " +
+                   $"Blight: {(Blight?.Present == true ? "Murmur present" : "no Murmur")}, {Eco.Herds.Values.Sum(h => h.M.Count(m => m.Blight > 0.05))} animals infected on record, {Eco.Herds.Values.Sum(h => h.M.Count(m => m.Taken))} taken (waiting to rise), {Eco.Herds.Values.Sum(h => h.TakenByBlight)} risen.\n" +
                    $"Load: {msLastSecond:0.0} ms last second, headroom {Governor.Factor:0.00} ({(Governor.Shared ? "shared holyorder governor" : "own measurement")}).";
         }
 
@@ -384,7 +420,7 @@ namespace LivingWild.Mod
             foreach (var m in h.M.OrderBy(x => x.Born))
             {
                 double age = m.AgeDays(today) / Eco.S.DaysPerYear;
-                sb.AppendLine($"  {(m.Male ? "male" : "female")}, {age:0.0} y, condition {m.Cond:0.00}{(m.Breeder ? ", breeder" : "")}{(m.DueDay > 0 ? ", expecting" : "")}{(m.Loaded ? m.Active ? ", here" : ", body asleep" : "")}");
+                sb.AppendLine($"  {(m.Male ? "male" : "female")}, {age:0.0} y, condition {m.Cond:0.00}{(m.Breeder ? ", breeder" : "")}{(m.DueDay > 0 ? (p?.LaysEggs == true ? $", sitting on {m.LitterDue} eggs" : ", expecting") : "")}{(m.Taken ? ", taken by the blight" : m.Blight > 0.05 ? $", blight {m.Blight:0.00}" : "")}{(m.Loaded ? m.Active ? ", here" : ", body asleep" : "")}");
             }
             foreach (var l in h.Log) sb.AppendLine("  " + l);
             return sb.ToString().TrimEnd();

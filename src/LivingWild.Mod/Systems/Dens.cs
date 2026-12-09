@@ -66,6 +66,20 @@ namespace LivingWild.Mod.Systems
                     found = Cover(x0, z0, 32);
                     note = p.Den == DenKind.Bed ? "a bed under the trees" : "a nest under thick cover";
                     break;
+                case DenKind.TreeNest:
+                    found = Crown(x0, z0, 40);
+                    note = "a nest high in a tree";
+                    if (found == null) { found = Cover(x0, z0, 32); note = "a nest in thick cover"; }
+                    break;
+                case DenKind.Colony:
+                    found = High(x0, z0, 64);
+                    note = "a nesting colony on the heights";
+                    break;
+                case DenKind.Roost:
+                    found = Shelter(x0, z0, 64);
+                    note = "a roost in a cave";
+                    if (found == null) { found = Tree(x0, z0, 32); note = "a roost in a hollow tree"; }
+                    break;
                 case DenKind.Form:
                     found = Grass(x0, z0, 24);
                     note = "a form in long grass";
@@ -192,6 +206,73 @@ namespace LivingWild.Mod.Systems
                 }
             }
             return null;
+        }
+
+        /// <summary>The top of a tree's crown: a leaf block with open air above it.</summary>
+        BlockPos Crown(double x0, double z0, int r)
+        {
+            var pos = new BlockPos(0, 0, 0);
+            for (int i = 0; i < 50; i++)
+            {
+                int x = (int)(x0 + (rng.NextDouble() * 2 - 1) * r), z = (int)(z0 + (rng.NextDouble() * 2 - 1) * r);
+                int top = Ba.GetRainMapHeightAt(x, z);
+                pos.Set(x, top, z);
+                string path = Ba.GetBlock(pos)?.Code?.Path ?? "";
+                if (!path.StartsWith("leaves")) continue;
+                if (mod.Bodies.InClaim(pos)) continue;
+                if (!Air(pos.UpCopy())) continue;
+                return pos.UpCopy();
+            }
+            return null;
+        }
+
+        // ---------------- nests with eggs ----------------
+        /// <summary>
+        /// Puts this season's eggs in the world: a wild nest block at the nest site showing the eggs being sat on (up to 4),
+        /// kept in step with the record, and cleared when the season is over. Never in a land claim, never over anything solid.
+        /// </summary>
+        public void Nest(Herd h, SpeciesProfile p)
+        {
+            int eggs = 0;
+            foreach (var m in h.M) if (!m.Male && m.DueDay > 0 && !m.Taken) eggs += Math.Max(0, m.LitterDue);
+            if (h.NestPlaced)
+            {
+                var at = new BlockPos(h.NX, h.NY, h.NZ);
+                if (sapi.WorldManager.GetMapChunk(h.NX / 32, h.NZ / 32) == null) return;
+                var b = Ba.GetBlock(at);
+                if (b?.Code?.Domain != "livingwild" || !(b.Code.Path.StartsWith("wildnest"))) { h.NestPlaced = false; return; }
+                if (!h.HasDen || eggs == 0 && h.Mode != "den")
+                {
+                    Ba.SetBlock(0, at);
+                    h.NestPlaced = false;
+                    return;
+                }
+                string want = Math.Min(4, eggs).ToString();
+                if (b.Variant["eggs"] != want)
+                {
+                    var nb = sapi.World.GetBlock(new AssetLocation("livingwild:wildnest-" + want));
+                    if (nb != null) Ba.ExchangeBlock(nb.Id, at);
+                }
+                return;
+            }
+            if (eggs == 0 || !h.HasDen || !h.DenPlaced) return;
+            if (sapi.WorldManager.GetMapChunk((int)Math.Floor(h.DX / 32), (int)Math.Floor(h.DZ / 32)) == null) return;
+            var block = sapi.World.GetBlock(new AssetLocation("livingwild:wildnest-" + Math.Min(4, eggs)));
+            if (block == null) return;
+            var pos = new BlockPos((int)Math.Floor(h.DX), (int)Math.Round(h.DY), (int)Math.Floor(h.DZ));
+            for (int k = 0; k < 6; k++)
+            {
+                var below = pos.DownCopy();
+                var under = Ba.GetBlock(below);
+                bool standable = under != null && under.Id != 0 && !under.IsLiquid() && (under.SideSolid[BlockFacing.UP.Index] || (under.Code?.Path ?? "").StartsWith("leaves"));
+                if (Air(pos) && standable && !mod.Bodies.InClaim(pos))
+                {
+                    Ba.SetBlock(block.Id, pos);
+                    h.NX = pos.X; h.NY = pos.Y; h.NZ = pos.Z; h.NestPlaced = true;
+                    return;
+                }
+                if (!standable) pos.Y--; else pos.Y++;
+            }
         }
 
         BlockPos High(double x0, double z0, int r)

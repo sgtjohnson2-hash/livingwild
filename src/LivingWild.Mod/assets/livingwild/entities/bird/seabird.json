@@ -1,0 +1,968 @@
+{
+ "code": "seabird",
+ "class": "EntityAgent",
+ "variantgroups": [
+  {
+   "code": "type",
+   "states": [
+    "gull",
+    "tern",
+    "puffin",
+    "gannet",
+    "cormorant"
+   ]
+  },
+  {
+   "code": "age",
+   "states": [
+    "adult",
+    "chick"
+   ]
+  },
+  {
+   "code": "gender",
+   "states": [
+    "male",
+    "female"
+   ]
+  }
+ ],
+ "tags": [
+  "animal",
+  "huntable",
+  "habitat-land",
+  "livingwild-flier"
+ ],
+ "weight": 2,
+ "hitboxSizeByType": {
+  "*-gull-chick-*": {
+   "x": 0.33,
+   "y": 0.275
+  },
+  "*-gull-*": {
+   "x": 0.6,
+   "y": 0.5
+  },
+  "*-tern-chick-*": {
+   "x": 0.198,
+   "y": 0.165
+  },
+  "*-tern-*": {
+   "x": 0.36,
+   "y": 0.3
+  },
+  "*-puffin-chick-*": {
+   "x": 0.215,
+   "y": 0.179
+  },
+  "*-puffin-*": {
+   "x": 0.39,
+   "y": 0.325
+  },
+  "*-gannet-chick-*": {
+   "x": 0.429,
+   "y": 0.358
+  },
+  "*-gannet-*": {
+   "x": 0.78,
+   "y": 0.65
+  },
+  "*-cormorant-chick-*": {
+   "x": 0.38,
+   "y": 0.316
+  },
+  "*-cormorant-*": {
+   "x": 0.69,
+   "y": 0.575
+  }
+ },
+ "deadHitboxSizeByType": {
+  "*-gull-chick-*": {
+   "x": 0.33,
+   "y": 0.138
+  },
+  "*-gull-*": {
+   "x": 0.6,
+   "y": 0.25
+  },
+  "*-tern-chick-*": {
+   "x": 0.198,
+   "y": 0.083
+  },
+  "*-tern-*": {
+   "x": 0.36,
+   "y": 0.15
+  },
+  "*-puffin-chick-*": {
+   "x": 0.215,
+   "y": 0.089
+  },
+  "*-puffin-*": {
+   "x": 0.39,
+   "y": 0.163
+  },
+  "*-gannet-chick-*": {
+   "x": 0.429,
+   "y": 0.179
+  },
+  "*-gannet-*": {
+   "x": 0.78,
+   "y": 0.325
+  },
+  "*-cormorant-chick-*": {
+   "x": 0.38,
+   "y": 0.158
+  },
+  "*-cormorant-*": {
+   "x": 0.69,
+   "y": 0.287
+  }
+ },
+ "eyeHeight": 0.4,
+ "attributes": {
+  "livingwildFlight": {
+   "speed": 0.03,
+   "cruise": 14,
+   "soars": true,
+   "landsOnWater": true,
+   "nocturnal": false,
+   "fleeRange": 9,
+   "flightChance": 0.5,
+   "glideAnim": "glide"
+  },
+  "livingwildPlan": "seabird",
+  "creatureDiet": {
+   "foodCategories": [
+    "Grain",
+    "Fruit",
+    "Protein"
+   ],
+   "foodTags": [
+    "seed",
+    "berry"
+   ]
+  }
+ },
+ "client": {
+  "renderer": "Shape",
+  "shape": {
+   "base": "livingwild:entity/bird/seabird"
+  },
+  "texturesByType": {
+   "*-gull-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/seabird/gull-chick"
+    }
+   },
+   "*-tern-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/seabird/tern-chick"
+    }
+   },
+   "*-puffin-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/seabird/puffin-chick"
+    }
+   },
+   "*-gannet-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/seabird/gannet-chick"
+    }
+   },
+   "*-cormorant-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/seabird/cormorant-chick"
+    }
+   },
+   "*-gull-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/seabird/gull"
+    }
+   },
+   "*-gull-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/seabird/gull"
+    }
+   },
+   "*-tern-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/seabird/tern"
+    }
+   },
+   "*-tern-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/seabird/tern"
+    }
+   },
+   "*-puffin-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/seabird/puffin"
+    }
+   },
+   "*-puffin-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/seabird/puffin"
+    }
+   },
+   "*-gannet-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/seabird/gannet"
+    }
+   },
+   "*-gannet-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/seabird/gannet"
+    }
+   },
+   "*-cormorant-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/seabird/cormorant"
+    }
+   },
+   "*-cormorant-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/seabird/cormorant"
+    }
+   }
+  },
+  "sizeByType": {
+   "*-gull-chick-*": 0.55,
+   "*-gull-*": 1.0,
+   "*-tern-chick-*": 0.33,
+   "*-tern-*": 0.6,
+   "*-puffin-chick-*": 0.358,
+   "*-puffin-*": 0.65,
+   "*-gannet-chick-*": 0.715,
+   "*-gannet-*": 1.3,
+   "*-cormorant-chick-*": 0.632,
+   "*-cormorant-*": 1.15
+  },
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 1.1251
+   },
+   {
+    "code": "floatupwhenstuck",
+    "onlyWhenDead": true
+   },
+   {
+    "code": "interpolateposition"
+   },
+   {
+    "code": "harvestable"
+   },
+   {
+    "code": "health"
+   }
+  ],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "blendMode": "AddAverage",
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   },
+   {
+    "code": "walk",
+    "animation": "walk",
+    "blendMode": "Average",
+    "animationSpeed": 1.5
+   },
+   {
+    "code": "hop",
+    "animation": "hop",
+    "blendMode": "Average",
+    "animationSpeed": 1.5
+   },
+   {
+    "code": "fly",
+    "animation": "fly",
+    "blendMode": "Average",
+    "weight": 10,
+    "supressDefaultAnimation": true
+   },
+   {
+    "code": "glide",
+    "animation": "glide",
+    "blendMode": "Average",
+    "weight": 10,
+    "supressDefaultAnimation": true
+   },
+   {
+    "code": "peck",
+    "animation": "peck",
+    "blendMode": "Average"
+   },
+   {
+    "code": "sleep",
+    "animation": "sleep",
+    "blendMode": "Average",
+    "easeInSpeed": 4,
+    "easeOutSpeed": 4,
+    "weight": 5
+   },
+   {
+    "code": "swim",
+    "animation": "swim",
+    "blendMode": "Average",
+    "triggeredBy": {
+     "onControls": [
+      "swim"
+     ]
+    }
+   },
+   {
+    "code": "hurt",
+    "animation": "hurt",
+    "blendMode": "AddAverage",
+    "weight": 10,
+    "animationSpeed": 2
+   },
+   {
+    "code": "die",
+    "animation": "die",
+    "blendMode": "Average",
+    "weight": 20,
+    "triggeredBy": {
+     "onControls": [
+      "dead"
+     ]
+    }
+   }
+  ]
+ },
+ "server": {
+  "behaviorsByType": {
+   "*-adult-*": [
+    {
+     "code": "repulseagents"
+    },
+    {
+     "code": "controlledphysics",
+     "stepHeight": 1.1251
+    },
+    {
+     "code": "health",
+     "currenthealthByType": {
+      "*-gull-chick-*": 1.8,
+      "*-gull-*": 4.5,
+      "*-tern-chick-*": 1,
+      "*-tern-*": 2.1,
+      "*-puffin-chick-*": 1,
+      "*-puffin-*": 2.3,
+      "*-gannet-chick-*": 3.2,
+      "*-gannet-*": 8.1,
+      "*-cormorant-chick-*": 2.4,
+      "*-cormorant-*": 6.1
+     },
+     "maxhealthByType": {
+      "*-gull-chick-*": 1.8,
+      "*-gull-*": 4.5,
+      "*-tern-chick-*": 1,
+      "*-tern-*": 2.1,
+      "*-puffin-chick-*": 1,
+      "*-puffin-*": 2.3,
+      "*-gannet-chick-*": 3.2,
+      "*-gannet-*": 8.1,
+      "*-cormorant-chick-*": 2.4,
+      "*-cormorant-*": 6.1
+     }
+    },
+    {
+     "code": "deaddecay",
+     "hoursToDecay": 48
+    },
+    {
+     "code": "floatupwhenstuck",
+     "onlyWhenDead": true
+    },
+    {
+     "code": "harvestable",
+     "dropsByType": {
+      "*-gull-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.36,
+         "var": 0
+        }
+       }
+      ],
+      "*-gull-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.2,
+         "var": 0.24
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 10.0,
+         "var": 2
+        }
+       }
+      ],
+      "*-tern-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-tern-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.26,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.9,
+         "var": 2
+        }
+       }
+      ],
+      "*-puffin-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-puffin-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.33,
+         "var": 0.07
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 7.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-gannet-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.792,
+         "var": 0
+        }
+       }
+      ],
+      "*-gannet-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 2.64,
+         "var": 0.53
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 14.8,
+         "var": 2
+        }
+       }
+      ],
+      "*-cormorant-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.549,
+         "var": 0
+        }
+       }
+      ],
+      "*-cormorant-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.83,
+         "var": 0.37
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 12.1,
+         "var": 2
+        }
+       }
+      ]
+     }
+    },
+    {
+     "code": "emotionstates",
+     "states": [
+      {
+       "code": "fleeondamage",
+       "chance": 1,
+       "slot": 0,
+       "priority": 2,
+       "accumType": "max"
+      },
+      {
+       "code": "alarmherdondamage",
+       "chance": 1,
+       "slot": 1,
+       "priority": 1,
+       "accumType": "max"
+      }
+     ]
+    },
+    {
+     "code": "taskai",
+     "aiCreatureType": "LandCreature",
+     "aitasks": [
+      {
+       "code": "fleeentity",
+       "entityCodes": [
+        "player",
+        "wolf-*",
+        "fox-*",
+        "hyena-*",
+        "bear-*",
+        "livingwild:raptor-*",
+        "livingwild:owl-*"
+       ],
+       "priority": 1.6,
+       "movespeed": 0.035,
+       "seekingRange": 6,
+       "animation": "walk",
+       "animationSpeed": 2
+      },
+      {
+       "code": "idle",
+       "animation": "sleep",
+       "priority": 1.4,
+       "priorityForCancel": 1.5,
+       "minduration": 30000,
+       "maxduration": 120000,
+       "mincooldown": 2000,
+       "maxcooldown": 8000,
+       "duringDayTimeFrames": [
+        {
+         "fromHour": 21,
+         "toHour": 24
+        },
+        {
+         "fromHour": 0,
+         "toHour": 5
+        }
+       ],
+       "stopOnHurt": true
+      },
+      {
+       "code": "idle",
+       "animation": "peck",
+       "priority": 1.2,
+       "minduration": 1500,
+       "maxduration": 5000,
+       "mincooldown": 3000,
+       "maxcooldown": 12000,
+       "stopOnHurt": true
+      },
+      {
+       "code": "wander",
+       "animation": "walk",
+       "priority": 1.0,
+       "movespeed": 0.006,
+       "animationSpeed": 1.4,
+       "preferredLightLevel": 15,
+       "maxDistanceToSpawn": 12
+      },
+      {
+       "code": "lookaround",
+       "priority": 0.5
+      }
+     ]
+    },
+    {
+     "code": "livingwild.flight"
+    }
+   ],
+   "*": [
+    {
+     "code": "repulseagents"
+    },
+    {
+     "code": "controlledphysics",
+     "stepHeight": 1.1251
+    },
+    {
+     "code": "health",
+     "currenthealthByType": {
+      "*-gull-chick-*": 1.8,
+      "*-gull-*": 4.5,
+      "*-tern-chick-*": 1,
+      "*-tern-*": 2.1,
+      "*-puffin-chick-*": 1,
+      "*-puffin-*": 2.3,
+      "*-gannet-chick-*": 3.2,
+      "*-gannet-*": 8.1,
+      "*-cormorant-chick-*": 2.4,
+      "*-cormorant-*": 6.1
+     },
+     "maxhealthByType": {
+      "*-gull-chick-*": 1.8,
+      "*-gull-*": 4.5,
+      "*-tern-chick-*": 1,
+      "*-tern-*": 2.1,
+      "*-puffin-chick-*": 1,
+      "*-puffin-*": 2.3,
+      "*-gannet-chick-*": 3.2,
+      "*-gannet-*": 8.1,
+      "*-cormorant-chick-*": 2.4,
+      "*-cormorant-*": 6.1
+     }
+    },
+    {
+     "code": "deaddecay",
+     "hoursToDecay": 24
+    },
+    {
+     "code": "floatupwhenstuck",
+     "onlyWhenDead": true
+    },
+    {
+     "code": "harvestable",
+     "dropsByType": {
+      "*-gull-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.36,
+         "var": 0
+        }
+       }
+      ],
+      "*-gull-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.2,
+         "var": 0.24
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 10.0,
+         "var": 2
+        }
+       }
+      ],
+      "*-tern-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-tern-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.26,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.9,
+         "var": 2
+        }
+       }
+      ],
+      "*-puffin-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-puffin-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.33,
+         "var": 0.07
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 7.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-gannet-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.792,
+         "var": 0
+        }
+       }
+      ],
+      "*-gannet-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 2.64,
+         "var": 0.53
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 14.8,
+         "var": 2
+        }
+       }
+      ],
+      "*-cormorant-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.549,
+         "var": 0
+        }
+       }
+      ],
+      "*-cormorant-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 1.83,
+         "var": 0.37
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 12.1,
+         "var": 2
+        }
+       }
+      ]
+     }
+    },
+    {
+     "code": "breathe"
+    },
+    {
+     "code": "grow",
+     "hoursToGrow": 320,
+     "adultEntityCodesByType": {
+      "*-gull-*-male": [
+       "livingwild:seabird-gull-adult-male"
+      ],
+      "*-gull-*-female": [
+       "livingwild:seabird-gull-adult-female"
+      ],
+      "*-tern-*-male": [
+       "livingwild:seabird-tern-adult-male"
+      ],
+      "*-tern-*-female": [
+       "livingwild:seabird-tern-adult-female"
+      ],
+      "*-puffin-*-male": [
+       "livingwild:seabird-puffin-adult-male"
+      ],
+      "*-puffin-*-female": [
+       "livingwild:seabird-puffin-adult-female"
+      ],
+      "*-gannet-*-male": [
+       "livingwild:seabird-gannet-adult-male"
+      ],
+      "*-gannet-*-female": [
+       "livingwild:seabird-gannet-adult-female"
+      ],
+      "*-cormorant-*-male": [
+       "livingwild:seabird-cormorant-adult-male"
+      ],
+      "*-cormorant-*-female": [
+       "livingwild:seabird-cormorant-adult-female"
+      ]
+     }
+    },
+    {
+     "code": "emotionstates",
+     "states": [
+      {
+       "code": "fleeondamage",
+       "chance": 1,
+       "slot": 0,
+       "priority": 2,
+       "accumType": "max"
+      }
+     ]
+    },
+    {
+     "code": "taskai",
+     "aiCreatureType": "LandCreature",
+     "aitasks": [
+      {
+       "code": "fleeentity",
+       "entityCodes": [
+        "player",
+        "wolf-*",
+        "fox-*",
+        "hyena-*",
+        "bear-*",
+        "livingwild:raptor-*",
+        "livingwild:owl-*"
+       ],
+       "priority": 1.6,
+       "movespeed": 0.02,
+       "seekingRange": 5,
+       "animation": "walk",
+       "animationSpeed": 2.5
+      },
+      {
+       "code": "getoutofwater",
+       "priority": 1.5,
+       "movespeed": 0.015,
+       "animation": "walk",
+       "animationSpeed": 1.5
+      },
+      {
+       "code": "stayclosetoentity",
+       "priority": 1.4,
+       "entityCode": "livingwild:seabird-*-adult-female",
+       "movespeed": 0.012,
+       "maxDistance": 4,
+       "searchRange": 20,
+       "animation": "walk",
+       "animationSpeed": 2
+      },
+      {
+       "code": "idle",
+       "animation": "sleep",
+       "priority": 1.2,
+       "minduration": 20000,
+       "maxduration": 60000,
+       "mincooldown": 5000,
+       "maxcooldown": 20000,
+       "stopOnHurt": true
+      },
+      {
+       "code": "idle",
+       "animation": "peck",
+       "priority": 1.1,
+       "minduration": 1500,
+       "maxduration": 4000,
+       "mincooldown": 4000,
+       "maxcooldown": 10000
+      },
+      {
+       "code": "wander",
+       "animation": "walk",
+       "priority": 1.0,
+       "movespeed": 0.005,
+       "animationSpeed": 1.6,
+       "maxDistanceToSpawn": 6
+      }
+     ]
+    }
+   ]
+  },
+  "spawnconditionsByType": {
+   "*-gull-adult-*": {
+    "climate": {
+     "minTemp": -10,
+     "maxTemp": 26,
+     "minRain": 0.1
+    }
+   },
+   "*-tern-adult-*": {
+    "climate": {
+     "minTemp": -15,
+     "maxTemp": 14,
+     "minRain": 0.1
+    }
+   },
+   "*-puffin-adult-*": {
+    "climate": {
+     "minTemp": -12,
+     "maxTemp": 12,
+     "minRain": 0.2
+    }
+   },
+   "*-gannet-adult-*": {
+    "climate": {
+     "minTemp": -6,
+     "maxTemp": 18,
+     "minRain": 0.2
+    }
+   },
+   "*-cormorant-adult-*": {
+    "climate": {
+     "minTemp": -8,
+     "maxTemp": 30,
+     "minRain": 0.15
+    }
+   },
+   "*": null
+  }
+ },
+ "sounds": {}
+}

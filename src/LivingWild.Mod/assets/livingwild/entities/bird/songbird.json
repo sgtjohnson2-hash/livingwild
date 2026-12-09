@@ -1,0 +1,1651 @@
+{
+ "code": "songbird",
+ "class": "EntityAgent",
+ "variantgroups": [
+  {
+   "code": "type",
+   "states": [
+    "sparrow",
+    "finch",
+    "robin",
+    "blackbird",
+    "thrush",
+    "lark",
+    "swallow",
+    "warbler",
+    "starling",
+    "bunting",
+    "tit"
+   ]
+  },
+  {
+   "code": "age",
+   "states": [
+    "adult",
+    "chick"
+   ]
+  },
+  {
+   "code": "gender",
+   "states": [
+    "male",
+    "female"
+   ]
+  }
+ ],
+ "tags": [
+  "animal",
+  "huntable",
+  "habitat-land",
+  "livingwild-flier"
+ ],
+ "weight": 2,
+ "hitboxSizeByType": {
+  "*-sparrow-chick-*": {
+   "x": 0.165,
+   "y": 0.165
+  },
+  "*-sparrow-*": {
+   "x": 0.3,
+   "y": 0.3
+  },
+  "*-finch-chick-*": {
+   "x": 0.165,
+   "y": 0.165
+  },
+  "*-finch-*": {
+   "x": 0.3,
+   "y": 0.3
+  },
+  "*-robin-chick-*": {
+   "x": 0.165,
+   "y": 0.165
+  },
+  "*-robin-*": {
+   "x": 0.3,
+   "y": 0.3
+  },
+  "*-blackbird-chick-*": {
+   "x": 0.215,
+   "y": 0.215
+  },
+  "*-blackbird-*": {
+   "x": 0.39,
+   "y": 0.39
+  },
+  "*-thrush-chick-*": {
+   "x": 0.198,
+   "y": 0.198
+  },
+  "*-thrush-*": {
+   "x": 0.36,
+   "y": 0.36
+  },
+  "*-lark-chick-*": {
+   "x": 0.173,
+   "y": 0.173
+  },
+  "*-lark-*": {
+   "x": 0.315,
+   "y": 0.315
+  },
+  "*-swallow-chick-*": {
+   "x": 0.165,
+   "y": 0.165
+  },
+  "*-swallow-*": {
+   "x": 0.3,
+   "y": 0.3
+  },
+  "*-warbler-chick-*": {
+   "x": 0.149,
+   "y": 0.149
+  },
+  "*-warbler-*": {
+   "x": 0.27,
+   "y": 0.27
+  },
+  "*-starling-chick-*": {
+   "x": 0.206,
+   "y": 0.206
+  },
+  "*-starling-*": {
+   "x": 0.375,
+   "y": 0.375
+  },
+  "*-bunting-chick-*": {
+   "x": 0.173,
+   "y": 0.173
+  },
+  "*-bunting-*": {
+   "x": 0.315,
+   "y": 0.315
+  },
+  "*-tit-chick-*": {
+   "x": 0.157,
+   "y": 0.157
+  },
+  "*-tit-*": {
+   "x": 0.285,
+   "y": 0.285
+  }
+ },
+ "deadHitboxSizeByType": {
+  "*-sparrow-chick-*": {
+   "x": 0.165,
+   "y": 0.083
+  },
+  "*-sparrow-*": {
+   "x": 0.3,
+   "y": 0.15
+  },
+  "*-finch-chick-*": {
+   "x": 0.165,
+   "y": 0.083
+  },
+  "*-finch-*": {
+   "x": 0.3,
+   "y": 0.15
+  },
+  "*-robin-chick-*": {
+   "x": 0.165,
+   "y": 0.083
+  },
+  "*-robin-*": {
+   "x": 0.3,
+   "y": 0.15
+  },
+  "*-blackbird-chick-*": {
+   "x": 0.215,
+   "y": 0.107
+  },
+  "*-blackbird-*": {
+   "x": 0.39,
+   "y": 0.195
+  },
+  "*-thrush-chick-*": {
+   "x": 0.198,
+   "y": 0.099
+  },
+  "*-thrush-*": {
+   "x": 0.36,
+   "y": 0.18
+  },
+  "*-lark-chick-*": {
+   "x": 0.173,
+   "y": 0.086
+  },
+  "*-lark-*": {
+   "x": 0.315,
+   "y": 0.158
+  },
+  "*-swallow-chick-*": {
+   "x": 0.165,
+   "y": 0.083
+  },
+  "*-swallow-*": {
+   "x": 0.3,
+   "y": 0.15
+  },
+  "*-warbler-chick-*": {
+   "x": 0.149,
+   "y": 0.074
+  },
+  "*-warbler-*": {
+   "x": 0.27,
+   "y": 0.135
+  },
+  "*-starling-chick-*": {
+   "x": 0.206,
+   "y": 0.103
+  },
+  "*-starling-*": {
+   "x": 0.375,
+   "y": 0.188
+  },
+  "*-bunting-chick-*": {
+   "x": 0.173,
+   "y": 0.086
+  },
+  "*-bunting-*": {
+   "x": 0.315,
+   "y": 0.158
+  },
+  "*-tit-chick-*": {
+   "x": 0.157,
+   "y": 0.079
+  },
+  "*-tit-*": {
+   "x": 0.285,
+   "y": 0.142
+  }
+ },
+ "eyeHeight": 0.24,
+ "attributes": {
+  "livingwildFlight": {
+   "speed": 0.022,
+   "cruise": 6,
+   "soars": false,
+   "landsOnWater": false,
+   "nocturnal": false,
+   "fleeRange": 9,
+   "flightChance": 0.6,
+   "glideAnim": "fly"
+  },
+  "livingwildPlan": "songbird",
+  "creatureDiet": {
+   "foodCategories": [
+    "Grain",
+    "Fruit",
+    "Protein"
+   ],
+   "foodTags": [
+    "seed",
+    "berry"
+   ]
+  }
+ },
+ "client": {
+  "renderer": "Shape",
+  "shape": {
+   "base": "livingwild:entity/bird/songbird"
+  },
+  "texturesByType": {
+   "*-sparrow-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/sparrow-chick"
+    }
+   },
+   "*-finch-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/finch-chick"
+    }
+   },
+   "*-robin-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/robin-chick"
+    }
+   },
+   "*-blackbird-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/blackbird-chick"
+    }
+   },
+   "*-thrush-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/thrush-chick"
+    }
+   },
+   "*-lark-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/lark-chick"
+    }
+   },
+   "*-swallow-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/swallow-chick"
+    }
+   },
+   "*-warbler-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/warbler-chick"
+    }
+   },
+   "*-starling-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/starling-chick"
+    }
+   },
+   "*-bunting-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/bunting-chick"
+    }
+   },
+   "*-tit-chick-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/tit-chick"
+    }
+   },
+   "*-sparrow-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/sparrow-female"
+    }
+   },
+   "*-sparrow-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/sparrow"
+    }
+   },
+   "*-finch-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/finch-female"
+    }
+   },
+   "*-finch-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/finch"
+    }
+   },
+   "*-robin-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/robin"
+    }
+   },
+   "*-robin-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/robin"
+    }
+   },
+   "*-blackbird-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/blackbird-female"
+    }
+   },
+   "*-blackbird-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/blackbird"
+    }
+   },
+   "*-thrush-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/thrush"
+    }
+   },
+   "*-thrush-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/thrush"
+    }
+   },
+   "*-lark-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/lark"
+    }
+   },
+   "*-lark-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/lark"
+    }
+   },
+   "*-swallow-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/swallow"
+    }
+   },
+   "*-swallow-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/swallow"
+    }
+   },
+   "*-warbler-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/warbler"
+    }
+   },
+   "*-warbler-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/warbler"
+    }
+   },
+   "*-starling-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/starling"
+    }
+   },
+   "*-starling-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/starling"
+    }
+   },
+   "*-bunting-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/bunting-female"
+    }
+   },
+   "*-bunting-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/bunting"
+    }
+   },
+   "*-tit-*-female": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/tit"
+    }
+   },
+   "*-tit-*": {
+    "skin": {
+     "base": "livingwild:entity/bird/songbird/tit"
+    }
+   }
+  },
+  "sizeByType": {
+   "*-sparrow-chick-*": 0.55,
+   "*-sparrow-*": 1.0,
+   "*-finch-chick-*": 0.55,
+   "*-finch-*": 1.0,
+   "*-robin-chick-*": 0.55,
+   "*-robin-*": 1.0,
+   "*-blackbird-chick-*": 0.715,
+   "*-blackbird-*": 1.3,
+   "*-thrush-chick-*": 0.66,
+   "*-thrush-*": 1.2,
+   "*-lark-chick-*": 0.578,
+   "*-lark-*": 1.05,
+   "*-swallow-chick-*": 0.55,
+   "*-swallow-*": 1.0,
+   "*-warbler-chick-*": 0.495,
+   "*-warbler-*": 0.9,
+   "*-starling-chick-*": 0.688,
+   "*-starling-*": 1.25,
+   "*-bunting-chick-*": 0.578,
+   "*-bunting-*": 1.05,
+   "*-tit-chick-*": 0.522,
+   "*-tit-*": 0.95
+  },
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 1.1251
+   },
+   {
+    "code": "floatupwhenstuck",
+    "onlyWhenDead": true
+   },
+   {
+    "code": "interpolateposition"
+   },
+   {
+    "code": "harvestable"
+   },
+   {
+    "code": "health"
+   }
+  ],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "blendMode": "AddAverage",
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   },
+   {
+    "code": "walk",
+    "animation": "walk",
+    "blendMode": "Average",
+    "animationSpeed": 1.5
+   },
+   {
+    "code": "hop",
+    "animation": "hop",
+    "blendMode": "Average",
+    "animationSpeed": 1.5
+   },
+   {
+    "code": "fly",
+    "animation": "fly",
+    "blendMode": "Average",
+    "weight": 10,
+    "supressDefaultAnimation": true
+   },
+   {
+    "code": "glide",
+    "animation": "glide",
+    "blendMode": "Average",
+    "weight": 10,
+    "supressDefaultAnimation": true
+   },
+   {
+    "code": "peck",
+    "animation": "peck",
+    "blendMode": "Average"
+   },
+   {
+    "code": "sleep",
+    "animation": "sleep",
+    "blendMode": "Average",
+    "easeInSpeed": 4,
+    "easeOutSpeed": 4,
+    "weight": 5
+   },
+   {
+    "code": "swim",
+    "animation": "swim",
+    "blendMode": "Average",
+    "triggeredBy": {
+     "onControls": [
+      "swim"
+     ]
+    }
+   },
+   {
+    "code": "hurt",
+    "animation": "hurt",
+    "blendMode": "AddAverage",
+    "weight": 10,
+    "animationSpeed": 2
+   },
+   {
+    "code": "die",
+    "animation": "die",
+    "blendMode": "Average",
+    "weight": 20,
+    "triggeredBy": {
+     "onControls": [
+      "dead"
+     ]
+    }
+   }
+  ]
+ },
+ "server": {
+  "behaviorsByType": {
+   "*-adult-*": [
+    {
+     "code": "repulseagents"
+    },
+    {
+     "code": "controlledphysics",
+     "stepHeight": 1.1251
+    },
+    {
+     "code": "health",
+     "currenthealthByType": {
+      "*-sparrow-chick-*": 1,
+      "*-sparrow-*": 1.6,
+      "*-finch-chick-*": 1,
+      "*-finch-*": 1.6,
+      "*-robin-chick-*": 1,
+      "*-robin-*": 1.6,
+      "*-blackbird-chick-*": 1,
+      "*-blackbird-*": 1.7,
+      "*-thrush-chick-*": 1,
+      "*-thrush-*": 1.7,
+      "*-lark-chick-*": 1,
+      "*-lark-*": 1.6,
+      "*-swallow-chick-*": 1,
+      "*-swallow-*": 1.6,
+      "*-warbler-chick-*": 1,
+      "*-warbler-*": 1.6,
+      "*-starling-chick-*": 1,
+      "*-starling-*": 1.7,
+      "*-bunting-chick-*": 1,
+      "*-bunting-*": 1.6,
+      "*-tit-chick-*": 1,
+      "*-tit-*": 1.6
+     },
+     "maxhealthByType": {
+      "*-sparrow-chick-*": 1,
+      "*-sparrow-*": 1.6,
+      "*-finch-chick-*": 1,
+      "*-finch-*": 1.6,
+      "*-robin-chick-*": 1,
+      "*-robin-*": 1.6,
+      "*-blackbird-chick-*": 1,
+      "*-blackbird-*": 1.7,
+      "*-thrush-chick-*": 1,
+      "*-thrush-*": 1.7,
+      "*-lark-chick-*": 1,
+      "*-lark-*": 1.6,
+      "*-swallow-chick-*": 1,
+      "*-swallow-*": 1.6,
+      "*-warbler-chick-*": 1,
+      "*-warbler-*": 1.6,
+      "*-starling-chick-*": 1,
+      "*-starling-*": 1.7,
+      "*-bunting-chick-*": 1,
+      "*-bunting-*": 1.6,
+      "*-tit-chick-*": 1,
+      "*-tit-*": 1.6
+     }
+    },
+    {
+     "code": "deaddecay",
+     "hoursToDecay": 48
+    },
+    {
+     "code": "floatupwhenstuck",
+     "onlyWhenDead": true
+    },
+    {
+     "code": "harvestable",
+     "dropsByType": {
+      "*-sparrow-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-sparrow-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-finch-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-finch-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-robin-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-robin-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-blackbird-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-blackbird-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.3,
+         "var": 2
+        }
+       }
+      ],
+      "*-thrush-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-thrush-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.2,
+         "var": 2
+        }
+       }
+      ],
+      "*-lark-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-lark-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-swallow-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-swallow-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-warbler-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-warbler-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-starling-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-starling-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.2,
+         "var": 2
+        }
+       }
+      ],
+      "*-bunting-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-bunting-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-tit-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-tit-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ]
+     }
+    },
+    {
+     "code": "breathe"
+    },
+    {
+     "code": "emotionstates",
+     "states": [
+      {
+       "code": "fleeondamage",
+       "chance": 1,
+       "slot": 0,
+       "priority": 2,
+       "accumType": "max"
+      },
+      {
+       "code": "alarmherdondamage",
+       "chance": 1,
+       "slot": 1,
+       "priority": 1,
+       "accumType": "max"
+      }
+     ]
+    },
+    {
+     "code": "taskai",
+     "aiCreatureType": "LandCreature",
+     "aitasks": [
+      {
+       "code": "fleeentity",
+       "entityCodes": [
+        "player",
+        "wolf-*",
+        "fox-*",
+        "hyena-*",
+        "bear-*",
+        "livingwild:raptor-*",
+        "livingwild:owl-*"
+       ],
+       "priority": 1.6,
+       "movespeed": 0.035,
+       "seekingRange": 6,
+       "animation": "walk",
+       "animationSpeed": 2
+      },
+      {
+       "code": "getoutofwater",
+       "priority": 1.5,
+       "movespeed": 0.02,
+       "animation": "walk",
+       "animationSpeed": 1.5
+      },
+      {
+       "code": "idle",
+       "animation": "sleep",
+       "priority": 1.4,
+       "priorityForCancel": 1.5,
+       "minduration": 30000,
+       "maxduration": 120000,
+       "mincooldown": 2000,
+       "maxcooldown": 8000,
+       "duringDayTimeFrames": [
+        {
+         "fromHour": 21,
+         "toHour": 24
+        },
+        {
+         "fromHour": 0,
+         "toHour": 5
+        }
+       ],
+       "stopOnHurt": true
+      },
+      {
+       "code": "idle",
+       "animation": "peck",
+       "priority": 1.2,
+       "minduration": 1500,
+       "maxduration": 5000,
+       "mincooldown": 3000,
+       "maxcooldown": 12000,
+       "stopOnHurt": true
+      },
+      {
+       "code": "wander",
+       "animation": "hop",
+       "priority": 1.0,
+       "movespeed": 0.01,
+       "animationSpeed": 1.4,
+       "preferredLightLevel": 15,
+       "maxDistanceToSpawn": 12
+      },
+      {
+       "code": "lookaround",
+       "priority": 0.5
+      }
+     ]
+    },
+    {
+     "code": "livingwild.flight"
+    }
+   ],
+   "*": [
+    {
+     "code": "repulseagents"
+    },
+    {
+     "code": "controlledphysics",
+     "stepHeight": 1.1251
+    },
+    {
+     "code": "health",
+     "currenthealthByType": {
+      "*-sparrow-chick-*": 1,
+      "*-sparrow-*": 1.6,
+      "*-finch-chick-*": 1,
+      "*-finch-*": 1.6,
+      "*-robin-chick-*": 1,
+      "*-robin-*": 1.6,
+      "*-blackbird-chick-*": 1,
+      "*-blackbird-*": 1.7,
+      "*-thrush-chick-*": 1,
+      "*-thrush-*": 1.7,
+      "*-lark-chick-*": 1,
+      "*-lark-*": 1.6,
+      "*-swallow-chick-*": 1,
+      "*-swallow-*": 1.6,
+      "*-warbler-chick-*": 1,
+      "*-warbler-*": 1.6,
+      "*-starling-chick-*": 1,
+      "*-starling-*": 1.7,
+      "*-bunting-chick-*": 1,
+      "*-bunting-*": 1.6,
+      "*-tit-chick-*": 1,
+      "*-tit-*": 1.6
+     },
+     "maxhealthByType": {
+      "*-sparrow-chick-*": 1,
+      "*-sparrow-*": 1.6,
+      "*-finch-chick-*": 1,
+      "*-finch-*": 1.6,
+      "*-robin-chick-*": 1,
+      "*-robin-*": 1.6,
+      "*-blackbird-chick-*": 1,
+      "*-blackbird-*": 1.7,
+      "*-thrush-chick-*": 1,
+      "*-thrush-*": 1.7,
+      "*-lark-chick-*": 1,
+      "*-lark-*": 1.6,
+      "*-swallow-chick-*": 1,
+      "*-swallow-*": 1.6,
+      "*-warbler-chick-*": 1,
+      "*-warbler-*": 1.6,
+      "*-starling-chick-*": 1,
+      "*-starling-*": 1.7,
+      "*-bunting-chick-*": 1,
+      "*-bunting-*": 1.6,
+      "*-tit-chick-*": 1,
+      "*-tit-*": 1.6
+     }
+    },
+    {
+     "code": "deaddecay",
+     "hoursToDecay": 24
+    },
+    {
+     "code": "floatupwhenstuck",
+     "onlyWhenDead": true
+    },
+    {
+     "code": "harvestable",
+     "dropsByType": {
+      "*-sparrow-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-sparrow-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-finch-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-finch-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-robin-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-robin-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-blackbird-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-blackbird-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.3,
+         "var": 2
+        }
+       }
+      ],
+      "*-thrush-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-thrush-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.2,
+         "var": 2
+        }
+       }
+      ],
+      "*-lark-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-lark-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-swallow-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-swallow-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-warbler-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-warbler-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-starling-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-starling-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.2,
+         "var": 2
+        }
+       }
+      ],
+      "*-bunting-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-bunting-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ],
+      "*-tit-chick-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0
+        }
+       }
+      ],
+      "*-tit-*": [
+       {
+        "type": "item",
+        "code": "game:poultry-raw",
+        "quantity": {
+         "avg": 0.25,
+         "var": 0.05
+        }
+       },
+       {
+        "type": "item",
+        "code": "game:feather",
+        "quantity": {
+         "avg": 6.1,
+         "var": 2
+        }
+       }
+      ]
+     }
+    },
+    {
+     "code": "breathe"
+    },
+    {
+     "code": "grow",
+     "hoursToGrow": 114,
+     "adultEntityCodesByType": {
+      "*-sparrow-*-male": [
+       "livingwild:songbird-sparrow-adult-male"
+      ],
+      "*-sparrow-*-female": [
+       "livingwild:songbird-sparrow-adult-female"
+      ],
+      "*-finch-*-male": [
+       "livingwild:songbird-finch-adult-male"
+      ],
+      "*-finch-*-female": [
+       "livingwild:songbird-finch-adult-female"
+      ],
+      "*-robin-*-male": [
+       "livingwild:songbird-robin-adult-male"
+      ],
+      "*-robin-*-female": [
+       "livingwild:songbird-robin-adult-female"
+      ],
+      "*-blackbird-*-male": [
+       "livingwild:songbird-blackbird-adult-male"
+      ],
+      "*-blackbird-*-female": [
+       "livingwild:songbird-blackbird-adult-female"
+      ],
+      "*-thrush-*-male": [
+       "livingwild:songbird-thrush-adult-male"
+      ],
+      "*-thrush-*-female": [
+       "livingwild:songbird-thrush-adult-female"
+      ],
+      "*-lark-*-male": [
+       "livingwild:songbird-lark-adult-male"
+      ],
+      "*-lark-*-female": [
+       "livingwild:songbird-lark-adult-female"
+      ],
+      "*-swallow-*-male": [
+       "livingwild:songbird-swallow-adult-male"
+      ],
+      "*-swallow-*-female": [
+       "livingwild:songbird-swallow-adult-female"
+      ],
+      "*-warbler-*-male": [
+       "livingwild:songbird-warbler-adult-male"
+      ],
+      "*-warbler-*-female": [
+       "livingwild:songbird-warbler-adult-female"
+      ],
+      "*-starling-*-male": [
+       "livingwild:songbird-starling-adult-male"
+      ],
+      "*-starling-*-female": [
+       "livingwild:songbird-starling-adult-female"
+      ],
+      "*-bunting-*-male": [
+       "livingwild:songbird-bunting-adult-male"
+      ],
+      "*-bunting-*-female": [
+       "livingwild:songbird-bunting-adult-female"
+      ],
+      "*-tit-*-male": [
+       "livingwild:songbird-tit-adult-male"
+      ],
+      "*-tit-*-female": [
+       "livingwild:songbird-tit-adult-female"
+      ]
+     }
+    },
+    {
+     "code": "emotionstates",
+     "states": [
+      {
+       "code": "fleeondamage",
+       "chance": 1,
+       "slot": 0,
+       "priority": 2,
+       "accumType": "max"
+      }
+     ]
+    },
+    {
+     "code": "taskai",
+     "aiCreatureType": "LandCreature",
+     "aitasks": [
+      {
+       "code": "fleeentity",
+       "entityCodes": [
+        "player",
+        "wolf-*",
+        "fox-*",
+        "hyena-*",
+        "bear-*",
+        "livingwild:raptor-*",
+        "livingwild:owl-*"
+       ],
+       "priority": 1.6,
+       "movespeed": 0.02,
+       "seekingRange": 5,
+       "animation": "walk",
+       "animationSpeed": 2.5
+      },
+      {
+       "code": "getoutofwater",
+       "priority": 1.5,
+       "movespeed": 0.015,
+       "animation": "walk",
+       "animationSpeed": 1.5
+      },
+      {
+       "code": "stayclosetoentity",
+       "priority": 1.4,
+       "entityCode": "livingwild:songbird-*-adult-female",
+       "movespeed": 0.012,
+       "maxDistance": 4,
+       "searchRange": 20,
+       "animation": "walk",
+       "animationSpeed": 2
+      },
+      {
+       "code": "idle",
+       "animation": "sleep",
+       "priority": 1.2,
+       "minduration": 20000,
+       "maxduration": 60000,
+       "mincooldown": 5000,
+       "maxcooldown": 20000,
+       "stopOnHurt": true
+      },
+      {
+       "code": "idle",
+       "animation": "peck",
+       "priority": 1.1,
+       "minduration": 1500,
+       "maxduration": 4000,
+       "mincooldown": 4000,
+       "maxcooldown": 10000
+      },
+      {
+       "code": "wander",
+       "animation": "walk",
+       "priority": 1.0,
+       "movespeed": 0.005,
+       "animationSpeed": 1.6,
+       "maxDistanceToSpawn": 6
+      }
+     ]
+    }
+   ]
+  },
+  "spawnconditionsByType": {
+   "*-sparrow-adult-*": {
+    "climate": {
+     "minTemp": -8,
+     "maxTemp": 30,
+     "minRain": 0.15
+    }
+   },
+   "*-finch-adult-*": {
+    "climate": {
+     "minTemp": -6,
+     "maxTemp": 24,
+     "minRain": 0.3,
+     "minForest": 0.2
+    }
+   },
+   "*-robin-adult-*": {
+    "climate": {
+     "minTemp": -6,
+     "maxTemp": 22,
+     "minRain": 0.3,
+     "minForestOrShrubs": 0.3
+    }
+   },
+   "*-blackbird-adult-*": {
+    "climate": {
+     "minTemp": -6,
+     "maxTemp": 24,
+     "minRain": 0.3,
+     "minForestOrShrubs": 0.3
+    }
+   },
+   "*-thrush-adult-*": {
+    "climate": {
+     "minTemp": -6,
+     "maxTemp": 22,
+     "minRain": 0.35,
+     "minForest": 0.3
+    }
+   },
+   "*-lark-adult-*": {
+    "climate": {
+     "minTemp": -6,
+     "maxTemp": 26,
+     "minRain": 0.15,
+     "maxForest": 0.3
+    }
+   },
+   "*-swallow-adult-*": {
+    "climate": {
+     "minTemp": 2,
+     "maxTemp": 30,
+     "minRain": 0.25
+    }
+   },
+   "*-warbler-adult-*": {
+    "climate": {
+     "minTemp": 0,
+     "maxTemp": 28,
+     "minRain": 0.35,
+     "minForestOrShrubs": 0.3
+    }
+   },
+   "*-starling-adult-*": {
+    "climate": {
+     "minTemp": -6,
+     "maxTemp": 28,
+     "minRain": 0.2
+    }
+   },
+   "*-bunting-adult-*": {
+    "climate": {
+     "minTemp": -20,
+     "maxTemp": 4,
+     "minRain": 0.1
+    }
+   },
+   "*-tit-adult-*": {
+    "climate": {
+     "minTemp": -8,
+     "maxTemp": 24,
+     "minRain": 0.3,
+     "minForest": 0.3
+    }
+   },
+   "*": null
+  }
+ },
+ "sounds": {}
+}

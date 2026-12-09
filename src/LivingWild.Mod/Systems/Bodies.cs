@@ -94,6 +94,7 @@ namespace LivingWild.Mod.Systems
             if (e.WatchedAttributes.GetInt("generation", 0) > 0) return false;
             if (e.WatchedAttributes.HasAttribute("ownedby") || e.Attributes.HasAttribute("totalDaysReleased")) return false;
             if (e.WatchedAttributes.HasAttribute("wyrmbondTamed") || e.WatchedAttributes.HasAttribute("wyrmbondCaptiveOf")) return false;
+            if (Blight.IsTurned(e)) return false;
             string code = e.Code?.Path ?? "";
             if (code.Contains("tamed")) return false;
             if (InClaim(e.Pos.AsBlockPos)) return false;
@@ -218,6 +219,7 @@ namespace LivingWild.Mod.Systems
                 case EnumDespawnReason.Unload:
                     // Saved with its chunk; it comes back when the chunk loads (and is checked against the record then).
                     m.Loaded = m.Active = false;
+                    m.Blight = Math.Max(m.Blight, Blight.BodyInfection(e));
                     m.BX = e.Pos.X; m.BY = e.Pos.Y; m.BZ = e.Pos.Z;
                     break;
                 default:
@@ -271,7 +273,7 @@ namespace LivingWild.Mod.Systems
             if (p == null || Cfg.Disabled.Contains(h.Sp) || !Cat.Has(h.Sp, h.Type)) return;
             // 1. Where are the bodies, and is the game simulating them?
             double sx = 0, sy = 0, sz = 0; int active = 0;
-            foreach (var m in h.M)
+            foreach (var m in h.M.ToList())
             {
                 m.Loaded = m.Active = false;
                 if (m.EntityId == 0) continue;
@@ -287,14 +289,17 @@ namespace LivingWild.Mod.Systems
                 // Members change groups and numbers on paper (leaving home, merging, splitting): keep the body's label true.
                 if (e.Attributes.GetLong(AttrHerd, 0) != h.Id || e.Attributes.GetInt(AttrMember) != m.Id) { Label(e, h, m); if (e is EntityAgent ag) ag.HerdId = h.Id; }
                 m.BX = e.Pos.X; m.BY = e.Pos.Y; m.BZ = e.Pos.Z;
+                if (mod.Blight != null && mod.Blight.Sync(e, h, m)) continue;
                 if (m.Active) { sx += m.BX; sy += m.BY; sz += m.BZ; active++; }
             }
+            if (!Eco.Herds.ContainsKey(h.Id) || h.M.Count == 0) { if (h.M.Count == 0) Eco.RemoveHerd(h); return; }
             if (active > 0)
             {
                 // The game is living this herd's life right now: the record follows the bodies.
                 Eco.MoveHerd(h, sx / active, sz / active);
                 h.Y = sy / active;
             }
+            if (p.LaysEggs) mod.Dens.Nest(h, p);
             if (!ColumnLoaded(h.X, h.Z)) return;
             bool denTime = h.Mode is "den" or "hibernate" || Resting(p, sapi.World.Calendar.HourOfDay);
             double cx = h.HasDen && h.DenPlaced && denTime ? h.DX : h.X, cz = h.HasDen && h.DenPlaced && denTime ? h.DZ : h.Z;
@@ -302,8 +307,8 @@ namespace LivingWild.Mod.Systems
 
             foreach (var m in h.M)
             {
-                // 2. Hibernating: the animal is in its den; take its body away where nobody sees.
-                if (h.Mode == "hibernate")
+                // 2. Hibernating in its den, or away for the winter: take its body away where nobody sees.
+                if (h.Mode is "hibernate" or "away")
                 {
                     if (m.Loaded && !m.Active && !NearPlayer(players, m.BX, m.BZ, Cfg.NoPopRadius)) { var e = sapi.World.GetEntityById(m.EntityId); if (e != null) Remove(e); m.EntityId = 0; m.Loaded = false; }
                     continue;
@@ -325,6 +330,7 @@ namespace LivingWild.Mod.Systems
                     continue;
                 }
                 if (m.Loaded || made >= allowed) continue;
+                if (p.Flies && h.M.IndexOf(m) >= Math.Ceiling(h.M.Count * Cfg.FlyerBodyShare)) continue;
                 // 4. A member with no body here: make one (if its stored body is far away, that copy is retired when it loads).
                 if (m.EntityId != 0 && !ColumnLoaded(m.BX, m.BZ) && (m.BX - h.X) * (m.BX - h.X) + (m.BZ - h.Z) * (m.BZ - h.Z) < 64 * 64) continue;
                 string code = Cat.CodeFor(Eco, h, m, today);
@@ -464,6 +470,7 @@ namespace LivingWild.Mod.Systems
             var e = sapi.World.GetEntityById(m.EntityId);
             m.EntityId = 0;
             if (e == null || !e.Alive) return;
+            if (cause.StartsWith("rose as")) return; // the blight's now: Blight.Sync already let it go
             if (cause.StartsWith("killed"))
             {
                 // A kill leaves a carcass for scavengers and knights to butcher.
